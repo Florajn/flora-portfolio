@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FLORA · 档案袋</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#24231f;background:#fcfafb;font:16px system-ui,sans-serif}main{position:relative;height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center;perspective:1200px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #787519;outline-offset:5px}
+.skip{position:absolute;right:20px;top:18px;background:white;border:1px solid #ccc7c0;padding:8px 16px;border-radius:30px;z-index:10}
+.hint{position:absolute;bottom:4%;margin:0;padding:.6em 1.1em;background:#fffc;border:1px solid #dbd6cf;border-radius:22px;font-size:14px;z-index:5}
+.shadow{position:absolute;top:79%;width:min(27vw,245px);height:10px;background:#34262236;filter:blur(6px);border-radius:50%;transition:opacity .6s}
+.rig{--w:min(44vw,35vh,300px);--depth:clamp(9px,1.2vw,16px);width:var(--w);aspect-ratio:740/1140;position:relative;transform-style:preserve-3d;transform:rotateX(-5deg) rotateY(-16deg);touch-action:none;cursor:grab;user-select:none;outline-offset:14px}
+.rig.drag{cursor:grabbing}.rig img,.desk img{pointer-events:none;user-select:none;-webkit-user-drag:none}.rig *{box-sizing:border-box}
+.side,.front,.back{position:absolute;transform-style:preserve-3d}.front,.back{inset:0;backface-visibility:hidden}
+.front{transform:translateZ(calc(var(--depth)/2));background:url(front.webp) center/100% 100%}
+.back{transform:rotateY(180deg) translateZ(calc(var(--depth)/2))}
+.side{top:0;bottom:0;width:var(--depth);left:0;transform:translateX(-50%) rotateY(-90deg);background:linear-gradient(90deg,#885d38,#c99b67 30%,#dfb985 44%,#976b46 50%,#c79c70 67%,#875f41);border-radius:4px}
+.side.r{left:100%}.edge{position:absolute;left:0;right:0;height:var(--depth);top:0;transform:translateY(-50%) rotateX(90deg);background:repeating-linear-gradient(#b68e60 0 2px,#dbc7a6 2px 4px,#eee3cf 4px 5px)}.edge.low{top:100%}
+.art{position:absolute;left:-27.43%;top:-12.28%;width:151.62%;height:122.98%;background:url(back.webp) center/100% 100%;pointer-events:none}
+.closed{transform:translateZ(2px)}.bagbase{position:absolute;inset:0;background:#c2976c;border-radius:2%}
+.pocket{clip-path:polygon(0 21.6%,100% 21.6%,100% 100%,0 100%);transform:translateZ(1px)}
+.flap{clip-path:polygon(18.2% 10%,72% 10%,72% 21.6%,24% 21.6%,20% 20%);transform-origin:50% 10%;transform:translateZ(1.4px);transition:transform .6s}
+.open .closed{visibility:hidden}.open .flap{transform:rotateX(155deg)}.packet{position:absolute;inset:3% 4%;background:#f6f2e8;box-shadow:0 2px 5px #6548;transform:translateY(0);transition:transform .7s}
+.open .packet{transform:translateY(-27%)}.pulling .packet{transition:none}.packet img{position:absolute;left:50%;top:50%;width:144%;height:62%;transform:translate(-50%,-50%) rotate(90deg);object-fit:fill}
+.desk{position:absolute;display:flex;align-items:center;gap:1%;width:min(90vw,105vh,980px);aspect-ratio:1.5;background:#d2ac81;padding:1.4%;border-radius:1%;box-shadow:0 3px 2px #a47a50,0 16px 35px #39271428;opacity:0;visibility:hidden}
+.desk img{object-fit:contain;width:100%;height:100%}.desk button{border:0;background:transparent;padding:0}.left,.right{position:relative;width:49.5%;height:100%}.desk button:hover img{filter:drop-shadow(0 3px 3px #30241944)}.desk .charm{position:absolute;width:41%;height:88%;left:28%;top:3%;transform:rotate(-5deg);filter:drop-shadow(0 9px 7px #473c3266);pointer-events:none}.view .desk{visibility:visible;opacity:1;transition:opacity .45s}.view .shadow,.view .rig{visibility:hidden}.next{position:absolute;bottom:3.5%;background:#282720;color:white;border:0;border-radius:24px;padding:.65em 1.4em}.view .hint{bottom:10%;border:0;background:transparent}
+@media(max-width:600px){.rig{--w:min(50vw,34vh)}.view .hint{bottom:17%}.next{bottom:9%}.skip{font-size:14px}}
+</style>
+<main><button class="skip">直接看简历</button><div class="shadow"></div>
+<div class="rig" role="button" tabindex="0" aria-label="翻转档案袋"><div class="side"></div><div class="side r"></div><div class="edge"></div><div class="edge low"></div><div class="front"></div><div class="back"><div class="bagbase"></div><div class="packet"><img src="spread.webp" alt=""></div><div class="art pocket"></div><div class="art flap"></div><div class="art closed"></div></div></div>
+<div class="desk"><button class="left" aria-label="查看或收起挂件"><img src="profile.webp" alt="傅秀叶个人档案"></button><button class="right" aria-label="翻看下一张作品卡"><img src="book.webp" alt="作品集封面"></button><img class="charm" src="charm.webp" alt="" hidden></div>
+<p class="hint" aria-live="polite"></p><button class="next" hidden>进入在线简历</button></main>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),rig=$('.rig'),packet=$('.packet'),hint=$('.hint');
+let angle=-16,tilt=-5,phase='closed',gesture=null,card=0,locked=false;
+const cards=[['book.webp','作品集封面'],['arcade.webp','街机作品卡'],['badge.webp','Flora 工牌']];
+const back=()=>Math.cos(angle*Math.PI/180)<0;
+function pose(){rig.style.transform='rotateX('+tilt+'deg) rotateY('+angle+'deg)'}
+function label(){hint.textContent=phase==='desk'?'点左页查看挂件 · 点右页翻卡':phase==='open'?'向上抽出内页，或轻点展开':back()?'点击绳扣开袋 · 拖动可继续旋转':'拖动旋转 · 点击翻面';rig.setAttribute('aria-label',hint.textContent)}
+function settle(target){angle=target;tilt=-3;rig.style.transition='transform .44s ease-out';pose();label()}
+function openBag(){phase='open';rig.classList.add('open');settle(Math.round((angle-180)/360)*360+180)}
+async function extract(){
+ if(locked)return;locked=true;phase='extract';hint.textContent='';rig.classList.remove('pulling');
+ const face='rotateY('+angle+'deg)',begin=getComputedStyle(rig).transform;
+ const packetStart=getComputedStyle(packet).transform;
+ const spin=rig.animate([{transform:begin},{transform:'translateX(18%) rotateZ(-90deg) '+face,offset:.55},{transform:'translateX(58%) rotateZ(-90deg) '+face,opacity:1,offset:.83},{transform:'translateX(66%) rotateZ(-90deg) '+face,opacity:0}],{duration:1250,easing:'ease-in-out',fill:'forwards'});
+ packet.animate([{transform:packetStart},{transform:'translateY(-34%)',offset:.5},{transform:'translateY(-102%)'}],{duration:1150,fill:'forwards'});
+ await spin.finished;phase='desk';main.classList.add('view');$('.next').hidden=false;$('.left').focus({preventScroll:true});label();locked=false;
+}
+function activate(){if(locked)return;if(phase==='open')extract();else if(phase==='closed'){if(back())openBag();else settle(Math.round(angle/360)*360+180)}}
+rig.onpointerdown=e=>{if(locked||gesture||e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,a:angle,moved:false};rig.setPointerCapture(e.pointerId);rig.style.transition='none';rig.classList.add('drag')};
+rig.onpointermove=e=>{if(!gesture||e.pointerId!==gesture.id)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture.moved ||= Math.hypot(dx,dy)>6;if(!gesture.moved)return;
+ if(phase==='closed'){angle=gesture.a+dx*180/rig.offsetWidth;tilt=Math.max(-20,Math.min(20,-5-dy*.12));pose();label()}
+ if(phase==='open'){rig.classList.add('pulling');packet.style.transform='translateY(-'+Math.min(75,27+Math.max(0,-dy)*100/rig.offsetHeight)+'%)'}};
+function release(e,cancel){if(!gesture||gesture.id!==e.pointerId)return;const g=gesture;gesture=null;rig.classList.remove('drag','pulling');if(cancel){packet.style.transform='';if(phase==='closed')settle(Math.round(angle/180)*180);return}
+ if(!g.moved)activate();else if(phase==='closed')settle(Math.round(angle/180)*180);else if(phase==='open'){if(g.y-e.clientY>rig.offsetHeight*.12)extract();else packet.style.transform=''}}
+rig.onpointerup=e=>release(e,false);rig.onpointercancel=e=>release(e,true);
+rig.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)activate()}else if(phase==='closed'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();settle(Math.round(angle/180)*180+(e.key==='ArrowLeft'?-180:180))}};
+$('.left').onclick=()=>{$('.charm').hidden=!$('.charm').hidden};$('.right').onclick=()=>{card=(card+1)%cards.length;const img=$('.right img');[img.src,img.alt]=cards[card];img.animate([{transform:'rotateY(-25deg)',opacity:.4},{transform:'none',opacity:1}],{duration:220})};
+function finish(){if(parent!==window){parent.postMessage('flora-archive:done',location.origin==='null'?'*':location.origin)}else if(location.protocol==='http:'||location.protocol==='https:'){location.assign('./#/resume')}else{location.href='https://www.flora-fxy.com/#/resume'}}
+$('.next').onclick=$('.skip').onclick=finish;document.onkeydown=e=>{if(e.key==='Escape')finish()};label();
+</script></html>
