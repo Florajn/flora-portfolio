@@ -22,9 +22,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 .open .closed,.open .edge,.open .cord{visibility:hidden}
 .open .pocket{visibility:visible}
 .cord{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.cord path{fill:none;stroke:#f0ddbd;stroke-width:1.05;stroke-linecap:round;filter:drop-shadow(.3px .6px .35px #65442a);stroke-dasharray:100}
-.untying .cord path{animation:unwind .64s ease-in forwards}
-@keyframes unwind{to{stroke-dashoffset:100}}
+.cord path{fill:none;stroke:#f0ddbd;stroke-width:1.05;stroke-linecap:round;filter:drop-shadow(.3px .6px .35px #65442a)}
 .packet{position:absolute;inset:3% 4%;background:#f6f2e8;box-shadow:0 2px 5px #6548;transform:translateY(0);transition:transform .7s}
 .open .packet{transform:translateY(-27%)}.pulling .packet{transition:none}.packet{background:none;box-shadow:none}.packet .desk{opacity:1;visibility:visible;left:50%;top:50%;width:153%;height:66%;transform:translate(-50%,-50%) rotate(90deg);pointer-events:none;padding:2%}.packet .desk button{visibility:hidden}.packet .desk button img{visibility:visible}
 .desk{position:absolute;display:flex;align-items:center;gap:1%;width:min(90vw,105vh,980px);aspect-ratio:1.5;background:#efe9de;padding:1.4%;border-radius:1%;box-shadow:0 3px 2px #a47a50,0 16px 35px #39271428;opacity:0;visibility:hidden}
@@ -32,7 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 @media(max-width:600px){.rig{--w:min(50vw,34vh)}.view .hint{bottom:17%}.next{bottom:9%}.skip{font-size:14px}}
 </style>
 <main><button class="skip">直接看简历</button><div class="shadow"></div>
-<div class="rig" role="button" tabindex="0" aria-label="翻转档案袋"><div class="side"></div><div class="side r"></div><div class="edge"></div><div class="edge low"></div><div class="front"></div><div class="back"><div class="bagbase"></div><div class="packet"><div class="desk"><button class="left" aria-label="查看或收起挂件"><img src="profile.webp" alt="傅秀叶个人档案"></button><button class="right" aria-label="翻看下一张作品卡"><img src="book.webp" alt="作品集封面"></button><img class="charm" src="charm.webp" alt="" hidden></div></div><div class="art pocket"></div><div class="art closed"></div><svg class="cord" viewBox="0 0 100 156" aria-hidden="true"><path pathLength="100" d="M48.5 32.3 Q50 26 51 21.5 M55.5 21.5 Q54 26 53.5 32.3"/></svg></div></div>
+<div class="rig" role="button" tabindex="0" aria-label="翻转档案袋"><div class="side"></div><div class="side r"></div><div class="edge"></div><div class="edge low"></div><div class="front"></div><div class="back"><div class="bagbase"></div><div class="packet"><div class="desk"><button class="left" aria-label="查看或收起挂件"><img src="profile.webp" alt="傅秀叶个人档案"></button><button class="right" aria-label="翻看下一张作品卡"><img src="book.webp" alt="作品集封面"></button><img class="charm" src="charm.webp" alt="" hidden></div></div><div class="art pocket"></div><div class="art closed"></div><svg class="cord" viewBox="0 0 100 156" aria-hidden="true"><path pathLength="100" d="M51 21.5 C50 26 48.5 32.3 48.5 32.3 M53.5 32.3 C54 26 55.5 21.5 55.5 21.5"/></svg></div></div>
 
 <p class="hint" aria-live="polite"></p><button class="next" hidden>进入在线简历</button></main>
 <script>
@@ -43,14 +41,36 @@ const back=()=>Math.cos(angle*Math.PI/180)<0;
 function pose(){rig.style.transform='rotateX('+tilt+'deg) rotateY('+angle+'deg)'}
 function label(){hint.textContent=phase==='desk'?'点左页查看挂件 · 点右页翻卡':phase==='open'?'向上抽出内页，或轻点展开':back()?'点击绳扣开袋 · 拖动可继续旋转':'拖动旋转 · 点击翻面';rig.setAttribute('aria-label',hint.textContent)}
 function settle(target){angle=target;tilt=-3;rig.style.transition='transform .44s ease-out';pose();label()}
+function pullClosureCord(){
+ const cord = $('.cord path');
+ // Two strands share a moving tail as the loop slips off the lower button.
+ const poses = [
+   [51,21.5, 50,26, 48.5,32.3, 48.5,32.3, 53.5,32.3, 54,26, 55.5,21.5, 55.5,21.5],
+   [51,21.5, 45,27, 45,36, 53,37, 53,37, 62,35, 62,29, 68,31],
+   [51,21.5, 48,30, 63,36, 72,30, 72,30, 76,27, 82,26, 89,28],
+   [97,27, 101,24, 107,23, 112,24, 112,24, 118,25, 125,24, 132,22],
+ ];
+ return new Promise(resolve => {
+   const started = performance.now();
+   function draw(now){
+     const progress = Math.min(1,(now-started)/900);
+     const step = Math.min(2,Math.floor(progress*3));
+     const fraction = progress*3-step;
+     const eased = fraction*fraction*(3-2*fraction);
+     const p = poses[step].map((value,i) => value+(poses[step+1][i]-value)*eased);
+     cord.setAttribute('d','M'+p.slice(0,2).join(' ')+' C'+p.slice(2,8).join(' ')+' M'+p.slice(8,10).join(' ')+' C'+p.slice(10,16).join(' '));
+     if(progress<1) requestAnimationFrame(draw);
+     else resolve();
+   }
+   requestAnimationFrame(draw);
+ });
+}
 async function openBag(){
  locked=true;
  hint.textContent='正在解开封口绳';
  settle(Math.round((angle-180)/360)*360+180);
  hint.textContent='正在解开封口绳';
- rig.classList.add('untying');
- const cord = $('.cord path');
- await Promise.all(cord.getAnimations().map(animation => animation.finished));
+ await pullClosureCord();
  await $('.closed').animate([
    { clipPath:'inset(0 0 0 0)' },
    { clipPath:'inset(16% 0 0 0)' },
