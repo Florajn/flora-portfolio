@@ -1,0 +1,196 @@
+.game-design-lab,
+.game-design-lab .gdl-hero,
+.game-design-lab .gdl-footer {
+  background: #fff;
+}
+
+.game-design-lab .gdl-grid-bg {
+  display: none;
+}
+
+.game-design-lab .gdl-hero h1 {
+  font-size: clamp(2rem, 6.1vw, 6.5rem);
+  font-weight: 900;
+  letter-spacing: -.06em;
+}
+
+.game-design-lab .gdl-hero h1 > span {
+  padding: .12em .32em .18em;
+}
+
+.game-design-lab .gdl-hero h1 path {
+  d: path("M 16 9 L 398 2 L 385 96 L 0 100 Z");
+  fill: #8ff5fa;
+}
+
+.game-design-lab .gdl-hero p {
+  border: 2px solid #19191d;
+  border-radius: 0;
+  color: #19191d;
+  font-weight: 700;
+  box-shadow: 3px 3px #19191d;
+}
+
+.gdl-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 38px);
+  padding: 8px 9px 14px 3px;
+}
+
+.game-design-lab .gdl-card {
+  --card-cut: polygon(8% 0, 93% 0, 100% 7%, 100% 92%, 93% 100%, 6% 100%, 0 94%, 0 8%);
+  --card-ink: #19191d;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  padding: 6px;
+  color: var(--card-ink);
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+  transform: rotate(-1.8deg);
+  transition: transform .2s ease;
+}
+
+.game-design-lab .gdl-card:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+
+.game-design-lab .gdl-card::before,
+.game-design-lab .gdl-card::after {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--card-cut);
+  content: "";
+}
+
+.game-design-lab .gdl-card::before {
+  z-index: -3;
+  background: var(--card-accent);
+  transform: translate(6px, 7px);
+}
+
+.game-design-lab .gdl-card::after {
+  z-index: -2;
+  background: #fff;
+}
+
+.gdl-card-frame {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  background: var(--card-ink);
+  clip-path: var(--card-cut);
+}
+
+.game-design-lab .gdl-card:hover,
+.game-design-lab .gdl-card:focus-visible {
+  box-shadow: none;
+  transform: translateY(-7px);
+}
+
+.game-design-lab .gdl-card:focus-visible {
+  outline: 3px solid #17171c;
+  outline-offset: 8px;
+}
+
+.gdl-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  clip-path: var(--card-cut);
+}
+
+.gdl-card-top {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 3.25rem;
+  padding: .5rem .8rem .5rem 9%;
+  background: var(--card-ink);
+  color: white;
+  font: italic 800 clamp(.69rem, .9vw, .95rem)/1.1 "Arial Narrow", Arial, sans-serif;
+}
+
+.gdl-card-number {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 2.6rem;
+  padding: .24rem .38rem;
+  clip-path: polygon(10% 0, 100% 0, 94% 100%, 0 100%);
+  background: var(--card-accent);
+  color: var(--card-ink);
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.gdl-card-label {
+  border-left: 1px solid #ffffff70;
+  padding-left: .65rem;
+}
+
+.gdl-card-art {
+  aspect-ratio: 3 / 2;
+  border-bottom: 3px solid var(--card-ink);
+  background-color: var(--card-wash);
+  background-blend-mode: multiply;
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+}
+
+.gdl-card-copy {
+  flex: 1;
+  padding: .75rem 5.5% 1.15rem;
+  background: #fff;
+}
+
+.gdl-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem;
+}
+
+.gdl-card-heading h3 {
+  margin: 0;
+  font-size: clamp(1.16rem, 1.83vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -.05em;
+}
+
+.gdl-card-link {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 1.65rem;
+  border: 2px solid var(--card-ink);
+  background: #fff551;
+  transform: skewX(-7deg);
+}
+
+.gdl-card-copy p {
+  margin: .55rem 0 0;
+  color: #38383d;
+  font-size: clamp(.8rem, 1vw, 1rem);
+  line-height: 1.5;
+}
+
+@media (max-width: 1023px) {
+  .gdl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gdl-card-heading h3 { font-size: clamp(1.22rem, 3.3vw, 2rem); }
+}
+
+@media (max-width: 520px) {
+  .gdl-cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-design-lab .gdl-card { transition: none; }
+}
