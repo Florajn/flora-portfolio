@@ -65,7 +65,7 @@ export function mountArcade(root) {
   let viewer;
   let disposed = false;
   let progress = 0;
-  import("./cabinet-viewer.js?v=horizontal-1").then(({ createCabinetViewer }) => {
+  import("./cabinet-viewer.js?v=horizontal-2").then(({ createCabinetViewer }) => {
     if (disposed) return;
     viewer = createCabinetViewer(modelHost, channels);
     viewer?.setProgress(progress);

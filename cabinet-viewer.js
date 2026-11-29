@@ -119,6 +119,17 @@ export function createCabinetViewer(host, channels) {
   loadUploadedCabinet(request.signal).then(gltf => {
     if (destroyed) { unload(gltf.scene); return; }
     model = gltf.scene;
+    const studioFloor = model.getObjectByName("Studio_White_Shadow_Catcher");
+    if (studioFloor) {
+      studioFloor.removeFromParent();
+      unload(studioFloor);
+    }
+    const glass = model.getObjectByName("CRT_Glass");
+    if (glass?.material) {
+      glass.material.transparent = true;
+      glass.material.opacity = .12;
+      glass.material.depthWrite = false;
+    }
     const bounds = new THREE.Box3().setFromObject(model);
     const center = bounds.getCenter(new THREE.Vector3());
     const scale = 3.08 / (bounds.max.y - bounds.min.y);
