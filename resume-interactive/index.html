@@ -32,18 +32,38 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 .desk{position:absolute;display:flex;align-items:center;gap:1%;width:min(90vw,105vh,980px);aspect-ratio:1.5;background:#efe9de;padding:1.4%;border-radius:1%;box-shadow:0 3px 2px #a47a50,0 16px 35px #39271428;opacity:0;visibility:hidden}
 .desk img{object-fit:contain;width:100%;height:100%}.desk button{border:0;background:transparent;padding:0}.left,.right{position:relative;width:49.5%;height:100%}.desk button:hover img{filter:drop-shadow(0 3px 3px #30241944)}.desk .charm{position:absolute;width:41%;height:88%;left:28%;top:3%;transform:rotate(-5deg);filter:drop-shadow(0 9px 7px #473c3266);pointer-events:none}.view .desk{visibility:visible;opacity:1}.view .shadow{opacity:0}.view .rig{pointer-events:none}.next{position:absolute;bottom:3.5%;background:#282720;color:white;border:0;border-radius:24px;padding:.65em 1.4em}.view .hint{bottom:10%;border:0;background:transparent}
 @media(max-width:600px){.rig{--w:min(50vw,34vh)}.view .hint{bottom:17%}.next{bottom:9%}.skip{font-size:14px}}
+.archive-controls{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;white-space:nowrap;z-index:6}
+.archive-controls[hidden]{display:none}
+.archive-controls button{min-height:42px;padding:8px 13px;border:1px solid #d7c9b8;border-radius:24px;background:#fffcf6;font-size:14px}
+.archive-controls .open-bag{background:#282720;color:#fff;border-color:#282720;font-weight:700}
+main:has(.archive-controls:not([hidden])) .hint{bottom:calc(3% + 49px)}
+@media(max-height:640px){.rig{--w:min(44vw,33vh,300px)}.hint{font-size:12px}.archive-controls button{min-height:36px;padding:6px 9px}.archive-controls{gap:5px}}
 </style>
 <main><button class="skip">直接看简历</button><div class="shadow"></div>
 <div class="rig" role="button" tabindex="0" aria-label="翻转档案袋"><div class="side"></div><div class="side r"></div><div class="edge"></div><div class="edge low"></div><div class="front"></div><div class="back"><div class="bagbase"></div><div class="packet"><div class="desk"><button class="left" aria-label="查看或收起挂件"><img src="profile.webp" alt="傅秀叶个人档案"></button><button class="right" aria-label="翻看下一张作品卡"><img src="book.webp" alt="作品集封面"></button><img class="charm" src="charm.webp" alt="" hidden></div></div><div class="art pocket"></div><div class="art closed"></div><svg class="cord" viewBox="0 0 100 156" aria-hidden="true"><path pathLength="100" d="M48 17 C48 20 47 25 46.5 28 M52 28 C52 24 51.5 20 51 17"/></svg></div></div>
 
-<p class="hint" aria-live="polite"></p><button class="next" hidden>进入在线简历</button></main>
+<p class="hint" aria-live="polite"></p>
+<div class="archive-controls" role="group" aria-label="查看档案袋">
+  <button type="button" data-turn="-45" aria-label="向左转动档案袋">↶</button>
+  <button type="button" data-turn="45" aria-label="向右转动档案袋">↷</button>
+  <button type="button" class="flip-bag">翻面</button>
+  <button type="button" class="open-bag">打开档案袋</button>
+</div><button class="next" hidden>进入在线简历</button></main>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),rig=$('.rig'),packet=$('.packet'),hint=$('.hint');
 let angle=-16,tilt=-5,phase='closed',gesture=null,card=0,locked=false;
 const cards=[['book.webp','作品集封面'],['arcade.webp','街机作品卡'],['badge.webp','Flora 工牌']];
-const back=()=>Math.cos(angle*Math.PI/180)<0;
 function pose(){rig.style.transform='rotateX('+tilt+'deg) rotateY('+angle+'deg)'}
-function label(){hint.textContent=phase==='desk'?'点左页查看挂件 · 点右页翻卡':phase==='open'?'向上抽出内页，或轻点展开':back()?'点击绳扣开袋 · 拖动可继续旋转':'拖动旋转 · 点击翻面';rig.setAttribute('aria-label',hint.textContent)}
+const controls = $('.archive-controls');
+function label(){
+ hint.textContent=phase==='desk'?'点左页查看挂件 · 点右页翻卡':phase==='open'?'向上抽出内页，或轻点展开':'横向或上下拖动查看 · 点击可翻面';
+ rig.setAttribute('aria-label',phase==='open'?'抽出内页':'转动或翻面查看档案袋');
+}
+function turnBy(delta){if(!locked&&phase==='closed')settle(angle+delta)}
+function flip(){if(!locked&&phase==='closed')settle(Math.round(angle/180)*180+180)}
+controls.querySelectorAll('[data-turn]').forEach(button=>{button.onclick=()=>turnBy(Number(button.dataset.turn))});
+$('.flip-bag').onclick=flip;
+$('.open-bag').onclick=openBag;
 function settle(target){angle=target;tilt=-3;rig.style.transition='transform .44s ease-out';pose();label()}
 function pullClosureCord(){
  const cord = $('.cord path');
@@ -70,10 +90,16 @@ function pullClosureCord(){
  });
 }
 async function openBag(){
+ if(locked||phase!=='closed')return;
  locked=true;
+ controls.hidden=true;
+ rig.focus({preventScroll:true});
  hint.textContent='正在解开封口绳';
- settle(Math.round((angle-180)/360)*360+180);
+ const closureAngle=Math.round((angle-180)/360)*360+180;
+ const needsTurn=Math.abs(angle-closureAngle)>1||Math.abs(tilt+3)>1;
+ settle(closureAngle);
  hint.textContent='正在解开封口绳';
+ if(needsTurn)await new Promise(resolve=>setTimeout(resolve,450));
  rig.classList.add('untying');
  await pullClosureCord();
  await $('.closed').animate([
@@ -120,15 +146,15 @@ async function extract(){
  label();
  locked=false;
 }
-function activate(){if(locked)return;if(phase==='open')extract();else if(phase==='closed'){if(back())openBag();else settle(Math.round(angle/360)*360+180)}}
-rig.onpointerdown=e=>{if(locked||gesture||e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,a:angle,moved:false};rig.setPointerCapture(e.pointerId);rig.style.transition='none';rig.classList.add('drag')};
+function activate(){if(locked)return;if(phase==='open')extract();else if(phase==='closed')flip()}
+rig.onpointerdown=e=>{if(locked||gesture||e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,a:angle,t:tilt,moved:false};rig.setPointerCapture(e.pointerId);rig.style.transition='none';rig.classList.add('drag')};
 rig.onpointermove=e=>{if(!gesture||e.pointerId!==gesture.id)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture.moved ||= Math.hypot(dx,dy)>6;if(!gesture.moved)return;
- if(phase==='closed'){angle=gesture.a+dx*180/rig.offsetWidth;tilt=Math.max(-20,Math.min(20,-5-dy*.12));pose();label()}
+ if(phase==='closed'){angle=gesture.a+dx*180/rig.offsetWidth;tilt=Math.max(-30,Math.min(30,gesture.t-dy*.18));pose();label()}
  if(phase==='open'){rig.classList.add('pulling');packet.style.transform='translateY(-'+Math.min(75,27+Math.max(0,-dy)*100/rig.offsetHeight)+'%)'}};
-function release(e,cancel){if(!gesture||gesture.id!==e.pointerId)return;const g=gesture;gesture=null;rig.classList.remove('drag','pulling');if(cancel){packet.style.transform='';if(phase==='closed')settle(Math.round(angle/180)*180);return}
- if(!g.moved)activate();else if(phase==='closed')settle(Math.round(angle/180)*180);else if(phase==='open'){if(g.y-e.clientY>rig.offsetHeight*.12)extract();else packet.style.transform=''}}
+function release(e,cancel){if(!gesture||gesture.id!==e.pointerId)return;const g=gesture;gesture=null;rig.classList.remove('drag','pulling');if(cancel){packet.style.transform='';if(phase==='closed'){angle=g.a;tilt=g.t;pose()}return}
+ if(!g.moved)activate();else if(phase==='open'){if(g.y-e.clientY>rig.offsetHeight*.12)extract();else packet.style.transform=''}}
 rig.onpointerup=e=>release(e,false);rig.onpointercancel=e=>release(e,true);
-rig.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)activate()}else if(phase==='closed'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();settle(Math.round(angle/180)*180+(e.key==='ArrowLeft'?-180:180))}};
+rig.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)activate()}else if(phase==='closed'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turnBy(e.key==='ArrowLeft'?-45:45)}};
 $('.left').onclick=()=>{$('.charm').hidden=!$('.charm').hidden};$('.right').onclick=()=>{card=(card+1)%cards.length;const img=$('.right img');[img.src,img.alt]=cards[card];img.animate([{transform:'rotateY(-25deg)',opacity:.4},{transform:'none',opacity:1}],{duration:220})};
 function finish(){if(parent!==window){parent.postMessage('flora-archive:done',location.origin==='null'?'*':location.origin)}else if(location.protocol==='http:'||location.protocol==='https:'){location.assign('../#/resume')}else{location.href='https://www.flora-fxy.com/#/resume'}}
 $('.next').onclick=$('.skip').onclick=finish;document.onkeydown=e=>{if(e.key==='Escape')finish()};label();
