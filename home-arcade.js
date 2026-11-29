@@ -22,11 +22,10 @@ export function mountArcade(root) {
             <button type="button" class="cabinet-start">进入展台 <span aria-hidden="true">↓</span></button>
           </div>
           <div class="cabinet-bay">
-            <div class="cabinet-machine">
-              <img class="cabinet-art" src="/images/home-cabinet.webp" alt="贴满游戏开发工具徽标的霓虹街机">
-              <div class="cabinet-screen" aria-hidden="true">
-                ${channels.map(channel => `<div class="screen-slide arcade-${channel.theme}"><small>${channel.label}</small><strong>${channel.title}</strong></div>`).join("")}
-              </div>
+            <div class="cabinet-model">
+              <canvas tabindex="0" aria-label="3D 街机，拖动或用方向键旋转"></canvas>
+              <p class="cabinet-render-status" role="status">正在加载 3D 街机…</p>
+              <div class="cabinet-model-controls"><span>拖动旋转 · 360°</span><button type="button" class="cabinet-reset">重置视角</button></div>
             </div>
           </div>
         </div>
@@ -57,12 +56,23 @@ export function mountArcade(root) {
   const journey = root.querySelector(".cabinet-journey");
   const gallery = root.querySelector(".cabinet-gallery");
   const cards = [...root.querySelectorAll(".channel-card")];
-  const slides = [...root.querySelectorAll(".screen-slide")];
+  const modelHost = root.querySelector(".cabinet-model");
   const status = root.querySelector(".channel-controls output");
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let active = 0;
   let screen = -1;
   let frame = 0;
+  let viewer;
+  let disposed = false;
+  let progress = 0;
+  import("./cabinet-viewer.js").then(({ createCabinetViewer }) => {
+    if (disposed) return;
+    viewer = createCabinetViewer(modelHost, channels);
+    viewer?.setProgress(progress);
+    viewer?.setScreen(screen);
+  }).catch(() => {
+    if (!disposed) modelHost.querySelector(".cabinet-render-status").textContent = "3D 街机暂时无法加载，可继续进入作品展台。";
+  });
 
   function select(index) {
     active = (index + channels.length) % channels.length;
@@ -74,15 +84,12 @@ export function mountArcade(root) {
     status.textContent = `${channels[active].title} · ${active + 1} / ${channels.length}`;
   }
 
-  function showScreen(index) {
-    slides.forEach((slide, i) => slide.classList.toggle("is-playing", i === index));
-  }
-
   function updateScroll() {
     frame = 0;
     const range = Math.max(1, journey.offsetHeight - journey.firstElementChild.offsetHeight);
-    const progress = motion.matches ? 0 : Math.max(0, Math.min(1, -journey.getBoundingClientRect().top / range));
+    progress = motion.matches ? 0 : Math.max(0, Math.min(1, -journey.getBoundingClientRect().top / range));
     journey.style.setProperty("--cabinet-progress", progress.toFixed(4));
+    viewer?.setProgress(progress);
   }
 
   function onScroll() {
@@ -108,7 +115,7 @@ export function mountArcade(root) {
   const timer = window.setInterval(() => {
     if (motion.matches) return;
     screen = screen === channels.length - 1 ? -1 : screen + 1;
-    showScreen(screen);
+    viewer?.setScreen(screen);
   }, 2700);
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
@@ -116,6 +123,8 @@ export function mountArcade(root) {
   select(0);
   updateScroll();
   return () => {
+    disposed = true;
+    viewer?.dispose();
     window.clearInterval(timer);
     window.cancelAnimationFrame(frame);
     window.removeEventListener("scroll", onScroll);

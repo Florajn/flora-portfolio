@@ -12,17 +12,17 @@
 .cabinet-copy > p:nth-of-type(2) { color:#c1c9be; max-width:29ch; margin:24px 0; font-size:1rem; line-height:1.75; }
 .cabinet-start { display:inline-flex; gap:24px; align-items:center; padding:10px 16px; border:0; background:var(--acid); color:#172410; font-weight:900; box-shadow:4px 4px #677d36; }
 .cabinet-bay { display:grid; place-items:center; min-width:0; transform:translateX(calc(-25vw * var(--cabinet-progress))); }
-.cabinet-machine { position:relative; width:min(100%,calc((100vh - 100px) * .8),510px); transform-origin:50% 38%; transform:scale(calc(1 + var(--cabinet-progress) * 4.3)); }
-.cabinet-art { width:100%; display:block; border-radius:clamp(8px,1.4vw,18px); }
-.cabinet-screen { position:absolute; inset:24.1% 24.4% 48% 24.5%; overflow:hidden; border-radius:7%; transform:perspective(400px) rotateX(1deg); }
-.screen-slide { position:absolute; inset:0; display:grid; align-content:center; justify-items:center; gap:6%; opacity:0; transition:opacity .42s ease; color:#fff; text-align:center; }
-.screen-slide.is-playing { opacity:1; }
-.screen-slide small { font:800 clamp(.55rem,1vw,.8rem)/1 ui-monospace,monospace; letter-spacing:.13em; color:var(--acid); }
-.screen-slide strong { font-size:clamp(.83rem,2.1vw,1.7rem); letter-spacing:-.045em; }
+ .cabinet-model { position:relative; width:100%; height:min(calc(100vh - 104px),720px); }
+.cabinet-model canvas { display:block; width:100%; height:100%; cursor:grab; touch-action:none; border-radius:8px; }
+.cabinet-model canvas.is-dragging { cursor:grabbing; }
+.cabinet-model canvas:focus-visible { outline:2px solid #9de8ff; outline-offset:-3px; }
+.cabinet-render-status:not([hidden]) { position:absolute; inset:0; display:grid; place-content:center; margin:0; pointer-events:none; color:#d8e8cb; text-align:center; }
+.cabinet-model-controls { position:absolute; bottom:4px; left:50%; translate:-50% 0; display:flex; gap:10px; align-items:center; white-space:nowrap; color:#d5decb; font-size:.78rem; opacity:clamp(0,calc(1 - var(--cabinet-progress) * 2),1); }
+.cabinet-model-controls:focus-within { opacity:1; }
+.cabinet-model-controls button { padding:4px 8px; border:1px solid #55734d; border-radius:5px; background:#172219; color:#e8f6d8; }
 .arcade-games { --channel:#d1ff52; --panel:radial-gradient(circle at 67% 25%,#3b6836,#182b2a 58%,#121f1d); }
 .arcade-lab { --channel:#90f3fb; --panel:radial-gradient(circle at 67% 25%,#2c6996,#1e325a 60%,#151e38); }
 .arcade-resume { --channel:#ffa6d5; --panel:radial-gradient(circle at 67% 25%,#8a497d,#4a284d 60%,#221727); }
-.screen-slide,.channel-art { background:repeating-linear-gradient(0deg,#18192130 0 1px,transparent 1px 5px),var(--panel); }
 .cabinet-gallery { scroll-margin-top:55px; background:radial-gradient(ellipse at 50% 56%,#233451,#0d121a 66%); padding:clamp(36px,6vw,80px) 16px 46px; overflow:hidden; }
 .cabinet-gallery-inner { width:min(1040px,100%); margin:auto; }
 .cabinet-gallery h2 { margin:0; text-align:center; color:#f6f7f4; font-size:clamp(1.7rem,4.4vw,3.5rem); letter-spacing:-.035em; font-weight:900; }
@@ -58,16 +58,16 @@
  .cabinet-copy > p:nth-of-type(2) { margin:8px 0; }
  .cabinet-start { padding:6px 10px; }
  .cabinet-bay { transform:translateY(calc(-17vh * var(--cabinet-progress))); }
- .cabinet-machine { width:min(57vw,calc((100vh - 290px) * .8),320px); }
+ .cabinet-model { height:clamp(245px,calc(100vh - 276px),540px); }
+
  .cabinet-skills { grid-template-columns:1fr; }
 }
 @media(prefers-reduced-motion:reduce) {
  .cabinet-journey { height:auto; }
  .cabinet-sticky { position:relative; top:auto; }
- .channel-card,.screen-slide { transition:none; }
+ .channel-card { transition:none; }
 }
 .channel-card.arcade-games .channel-art { background:linear-gradient(90deg,#10291bd9,#10291b24),url("/images/home-cabinet.webp") center 41% / 132% auto; }
 .channel-card.arcade-lab .channel-art { background:linear-gradient(90deg,#182644d9,#18264415),url("/images/design-lab/category-art.png") left 38% / cover,#263d64; }
 .channel-card.arcade-resume .channel-art { background:linear-gradient(90deg,#392132e8,#39213225),url("/resume-interactive/envelope-front.webp?v=clean") 70% 48% / auto 185% no-repeat,#533349; }
 .channel-art span { background:#101626dc; }
-.cabinet-art { aspect-ratio:4 / 5; object-fit:contain; }
