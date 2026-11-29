@@ -18,7 +18,7 @@
   padding: .12em .32em .18em;
 }
 
-.game-design-lab .gdl-hero h1 path {
+.game-design-lab .gdl-hero h1 > span > svg:first-child path {
   d: path("M 16 9 L 398 2 L 385 96 L 0 100 Z");
   fill: #8ff5fa;
 }
