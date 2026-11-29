@@ -23,9 +23,9 @@ export function mountArcade(root) {
           </div>
           <div class="cabinet-bay">
             <div class="cabinet-model">
-              <canvas tabindex="0" aria-label="3D 街机，拖动或用方向键旋转"></canvas>
+              <canvas tabindex="0" aria-label="3D 街机，左右拖动或用左右方向键旋转"></canvas>
               <p class="cabinet-render-status" role="status">正在加载 3D 街机…</p>
-              <div class="cabinet-model-controls"><span>拖动旋转 · 360°</span><button type="button" class="cabinet-reset">重置视角</button></div>
+              <div class="cabinet-model-controls"><span>左右拖动 · 360°</span><button type="button" class="cabinet-reset">重置视角</button></div>
             </div>
           </div>
         </div>
@@ -65,7 +65,7 @@ export function mountArcade(root) {
   let viewer;
   let disposed = false;
   let progress = 0;
-  import("./cabinet-viewer.js").then(({ createCabinetViewer }) => {
+  import("./cabinet-viewer.js?v=horizontal-1").then(({ createCabinetViewer }) => {
     if (disposed) return;
     viewer = createCabinetViewer(modelHost, channels);
     viewer?.setProgress(progress);

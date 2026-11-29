@@ -1,6 +1,18 @@
 import * as THREE from "./vendor/three.min.js";
 import { GLTFLoader } from "./vendor/GLTFLoader.js";
 
+const cabinetParts = ["00", "01", "02"];
+async function loadUploadedCabinet(signal) {
+  const parts = await Promise.all(cabinetParts.map(async part => {
+    const response = await fetch(`/models/arcade-upload.glb.gz.${part}`, { signal });
+    if (!response.ok) throw new Error(`Cabinet part ${part} returned ${response.status}`);
+    return response.arrayBuffer();
+  }));
+  const stream = new Blob(parts).stream().pipeThrough(new DecompressionStream("gzip"));
+  const data = await new Response(stream).arrayBuffer();
+  return new GLTFLoader().parseAsync(data, "/models/");
+}
+
 const palettes = [["#263b20", "#101a13"], ["#254b83", "#161a31"], ["#703969", "#251225"]];
 
 export function createCabinetViewer(host, channels) {
@@ -45,7 +57,7 @@ export function createCabinetViewer(host, channels) {
   let originalScreen;
   let destroyed = false;
   let angle = -.22;
-  let pitch = 0;
+  const request = new AbortController();
   let drag = null;
   let progress = 0;
   let index = -1;
@@ -56,10 +68,11 @@ export function createCabinetViewer(host, channels) {
     renderer.setSize(view.width, view.height, false);
     camera.aspect = view.width / view.height;
     camera.fov = (camera.aspect < .8 ? 36 : 32) - progress * 13;
-    camera.position.set(0, 1.92 + progress * .27, 6.65 - progress * 2.05);
-    camera.lookAt(0, 1.58 + progress * .60, 0);
+    const eyeLevel = 1.54 + progress * .54;
+    camera.position.set(0, eyeLevel, 6.65 - progress * 2.05);
+    camera.lookAt(0, eyeLevel, 0);
     camera.updateProjectionMatrix();
-    pivot.rotation.set(pitch, angle, 0, "YXZ");
+    pivot.rotation.y = angle;
     renderer.render(scene, camera);
   }
 
@@ -103,18 +116,22 @@ export function createCabinetViewer(host, channels) {
     materials.forEach(material => material.dispose());
   }
 
-  new GLTFLoader().load("/models/flora-cabinet.glb", gltf => {
+  loadUploadedCabinet(request.signal).then(gltf => {
     if (destroyed) { unload(gltf.scene); return; }
     model = gltf.scene;
-    model.position.y = -1.58;
-    pivot.position.y = 1.58;
+    const bounds = new THREE.Box3().setFromObject(model);
+    const center = bounds.getCenter(new THREE.Vector3());
+    const scale = 3.08 / (bounds.max.y - bounds.min.y);
+    model.scale.setScalar(scale);
+    model.position.copy(center.multiplyScalar(-scale));
+    pivot.position.y = 1.54;
     pivot.add(model);
-    screen = model.getObjectByName("ArcadeScreen");
+    screen = model.getObjectByName("Game_Display");
     originalScreen = screen?.material;
     feedback.hidden = true;
     canvas.dataset.ready = "true";
     setScreen(index);
-  }, undefined, () => {
+  }).catch(() => {
     if (!destroyed) feedback.textContent = "3D 模型加载失败，可继续进入作品展台。";
   });
 
@@ -124,19 +141,17 @@ export function createCabinetViewer(host, channels) {
   }
   function reset() {
     angle = -.22;
-    pitch = 0;
     render();
   }
   canvas.addEventListener("pointerdown", event => {
     if (!event.isPrimary || event.button !== 0) return;
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, angle, pitch };
+    drag = { id: event.pointerId, x: event.clientX, angle };
     canvas.setPointerCapture(event.pointerId);
     canvas.classList.add("is-dragging");
   });
   canvas.addEventListener("pointermove", event => {
     if (event.pointerId !== drag?.id) return;
     angle = drag.angle + (event.clientX - drag.x) * .011;
-    pitch = THREE.MathUtils.clamp(drag.pitch + (event.clientY - drag.y) * .008, -.48, .55);
     render();
   });
   function endDrag(event) {
@@ -162,6 +177,7 @@ export function createCabinetViewer(host, channels) {
     setProgress(value) { if (progress !== value) { progress = value; render(); } },
     dispose() {
       destroyed = true;
+      request.abort();
       resize.disconnect();
       if (model) unload(model);
       displayTexture.dispose();
