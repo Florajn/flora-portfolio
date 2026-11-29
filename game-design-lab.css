@@ -8,14 +8,20 @@
   display: none;
 }
 
+.game-design-lab .gdl-hero > .container {
+  padding-top: clamp(1.7rem, 3.1vw, 3.25rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.75rem);
+}
+
 .game-design-lab .gdl-hero h1 {
-  font-size: clamp(2rem, 6.1vw, 6.5rem);
+  font-size: clamp(2rem, 6.8vw, 7rem);
   font-weight: 900;
   letter-spacing: -.06em;
 }
 
 .game-design-lab .gdl-hero h1 > span {
-  padding: .12em .32em .18em;
+  padding: .12em .36em .18em;
+  transform: rotate(-2deg) skewX(-5deg);
 }
 
 .game-design-lab .gdl-hero h1 > span > svg:first-child path {
@@ -34,12 +40,12 @@
 .gdl-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(20px, 2.4vw, 38px);
-  padding: 8px 9px 14px 3px;
+  gap: clamp(14px, 1.8vw, 30px);
+  padding: 12px 13px 14px 5px;
 }
 
 .game-design-lab .gdl-card {
-  --card-cut: polygon(8% 0, 93% 0, 100% 7%, 100% 92%, 93% 100%, 6% 100%, 0 94%, 0 8%);
+  --card-cut: polygon(8% 0, 93% 0, 100% 8%, 100% 93%, 92% 100%, 6% 100%, 0 94%, 0 9%);
   --card-ink: #19191d;
   position: relative;
   isolation: isolate;
@@ -47,18 +53,19 @@
   flex-direction: column;
   min-width: 0;
   height: 100%;
-  padding: 6px;
+  padding: 9px;
   color: var(--card-ink);
   background: transparent;
   box-shadow: none;
   text-align: left;
-  transform: rotate(-1.8deg);
+  transform: rotate(-4deg) skewX(-5deg);
+  filter: drop-shadow(0 0 1px #17171c) drop-shadow(2px 4px 1px #17171c29);
   transition: transform .2s ease;
 }
 
-.game-design-lab .gdl-card:nth-child(even) {
-  transform: rotate(1.2deg);
-}
+.game-design-lab .gdl-card:nth-child(2) { --card-panel: #8cecf3; }
+.game-design-lab .gdl-card:nth-child(3) { --card-panel: #252338; }
+.game-design-lab .gdl-card:nth-child(4) { --card-panel: #bb86ef; }
 
 .game-design-lab .gdl-card::before,
 .game-design-lab .gdl-card::after {
@@ -71,7 +78,7 @@
 .game-design-lab .gdl-card::before {
   z-index: -3;
   background: var(--card-accent);
-  transform: translate(6px, 7px);
+  transform: translate(7px, 7px);
 }
 
 .game-design-lab .gdl-card::after {
@@ -82,7 +89,7 @@
 .gdl-card-frame {
   position: absolute;
   z-index: -1;
-  inset: 3px;
+  inset: 5px;
   background: var(--card-ink);
   clip-path: var(--card-cut);
 }
@@ -90,7 +97,7 @@
 .game-design-lab .gdl-card:hover,
 .game-design-lab .gdl-card:focus-visible {
   box-shadow: none;
-  transform: translateY(-7px);
+  transform: translateY(-7px) rotate(-3deg) skewX(-4deg);
 }
 
 .game-design-lab .gdl-card:focus-visible {
@@ -109,11 +116,11 @@
   display: flex;
   align-items: center;
   gap: .65rem;
-  min-height: 3.25rem;
+  min-height: 3.1rem;
   padding: .5rem .8rem .5rem 9%;
   background: var(--card-ink);
   color: white;
-  font: italic 800 clamp(.69rem, .9vw, .95rem)/1.1 "Arial Narrow", Arial, sans-serif;
+  font: italic 800 clamp(.7rem, 1.05vw, 1.05rem)/1.1 "Arial Narrow", Arial, sans-serif;
 }
 
 .gdl-card-number {
@@ -137,15 +144,15 @@
 .gdl-card-art {
   aspect-ratio: 3 / 2;
   border-bottom: 3px solid var(--card-ink);
-  background-color: var(--card-wash);
-  background-blend-mode: multiply;
-  background-repeat: no-repeat;
-  background-size: 200% 200%;
+  background-color: var(--card-panel, #fa76ad);
+  background-image: url("/images/design-lab/category-art.png"), radial-gradient(#120e2924 12%, transparent 28%) !important;
+  background-repeat: no-repeat, repeat;
+  background-size: 200% 200%, 5px 5px;
 }
 
 .gdl-card-copy {
   flex: 1;
-  padding: .75rem 5.5% 1.15rem;
+  padding: .65rem 6% 1rem;
   background: #fff;
 }
 
@@ -158,7 +165,8 @@
 
 .gdl-card-heading h3 {
   margin: 0;
-  font-size: clamp(1.16rem, 1.83vw, 2.25rem);
+  font-size: clamp(1.2rem, 2.06vw, 2.5rem);
+  font-style: italic;
   font-weight: 900;
   line-height: 1.18;
   letter-spacing: -.05em;
@@ -168,8 +176,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 2rem;
-  height: 1.65rem;
+  width: clamp(1.8rem, 2.8vw, 2.6rem);
+  height: clamp(1.55rem, 2.2vw, 2rem);
   border: 2px solid var(--card-ink);
   background: #fff551;
   transform: skewX(-7deg);
@@ -177,18 +185,20 @@
 
 .gdl-card-copy p {
   margin: .55rem 0 0;
-  color: #38383d;
+  color: #28282d;
+  font-weight: 600;
   font-size: clamp(.8rem, 1vw, 1rem);
   line-height: 1.5;
 }
 
 @media (max-width: 1023px) {
-  .gdl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gdl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px; }
   .gdl-card-heading h3 { font-size: clamp(1.22rem, 3.3vw, 2rem); }
 }
 
 @media (max-width: 520px) {
   .gdl-cards { grid-template-columns: minmax(0, 1fr); }
+  .game-design-lab .gdl-card { transform: rotate(-2deg) skewX(-2deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
