@@ -11,12 +11,12 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 .side,.front,.back{position:absolute;transform-style:preserve-3d}.front,.back{inset:0;backface-visibility:hidden}
 .front{transform-style:flat;transform:translateZ(calc(var(--depth)/2))}
 .front::before,.art::before{content:"";position:absolute;background-repeat:no-repeat;background-size:100% 100%;pointer-events:none}
-.front::before{inset:-5.91% -13.73% -3.56% -13.49%;background-image:url(envelope-front.webp)}
+.front::before{inset:-5.91% -13.73% -3.56% -13.49%;background-image:url(envelope-front.webp?v=clean)}
 .back{transform-style:flat;transform:rotateY(180deg) translateZ(calc(var(--depth)/2))}
 .side{top:0;bottom:0;width:var(--depth);left:0;transform:translateX(-50%) rotateY(-90deg);background:linear-gradient(90deg,#885d38,#c99b67 30%,#dfb985 44%,#976b46 50%,#c79c70 67%,#875f41);border-radius:4px}
 .side.r{left:100%}.edge{position:absolute;left:0;right:0;height:var(--depth);top:0;transform:translateY(-50%) rotateX(90deg);background:repeating-linear-gradient(#b68e60 0 2px,#dbc7a6 2px 4px,#eee3cf 4px 5px)}.edge.low{top:100%}
  .art{position:absolute;inset:0;pointer-events:none;background-size:100% 100%}
-.art::before,.closed::after{inset:-12.46% -23.78% -10.35% -27.70%;background-image:url(envelope-back.webp)}
+.art::before,.closed::after{inset:-12.46% -23.78% -10.35% -27.70%;background-image:url(envelope-back.webp?v=clean)}
 .pocket{visibility:hidden}
 .pocket::before{clip-path:polygon(0 21.5%,100% 21.5%,100% 100%,0 100%)}
 .closed::after{content:"";position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:106% 100%;background-position:100% 0;clip-path:polygon(49.4% 19.2%,51.7% 19.2%,52.8% 24.5%,48.2% 24.5%);visibility:hidden}
