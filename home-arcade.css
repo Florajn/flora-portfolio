@@ -49,3 +49,61 @@
   .island-arrival p { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .island-boat { transition: none; } }
+
+.island-heading {
+  position: relative;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(14px, 2.6vw, 32px) clamp(15px, 3.4vw, 42px);
+  margin-bottom: 12px;
+  border: 1px solid #d8ebe3;
+  border-radius: 19px;
+  background-color: #f2faf1;
+  background-image: radial-gradient(#4c947b33 1px, transparent 1px), linear-gradient(110deg, #f2fae5, #edf9f7 70%, #dbf3ff);
+  background-size: 12px 12px, auto;
+}
+.island-brand p { display: flex; align-items: center; gap: 9px; color: #305752; }
+.island-brand p span { padding: 4px 10px; border-radius: 4px; background: #244f45; color: white; }
+.island-brand h1 { margin-top: 10px; color: #173e38; }
+.island-brand h1 > span {
+  display: inline-block;
+  margin-left: .12em;
+  padding: 0 .17em;
+  border-radius: 4px 11px 5px 7px;
+  background: #ffe284;
+  box-shadow: 2px 3px #e5b550;
+  transform: rotate(-3deg);
+}
+.voyage-log { display: flex; align-items: center; gap: 12px; flex: 0 1 290px; padding: 11px 14px; border: 1px solid #cfe7df; border-radius: 11px; background: #fffc; }
+.voyage-log strong { display: block; color: #285851; }
+.voyage-log p { margin-top: 3px; font-size: .82rem; }
+.voyage-compass { position: relative; flex: none; width: 40px; aspect-ratio: 1; border: 2px solid #418877; border-radius: 50%; background: #d7f1e9; }
+.voyage-compass::after { content: ""; position: absolute; inset: 6px 12px; background: linear-gradient(#f87e69 50%, #235d56 50%); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); transform: rotate(28deg); }
+.island-treasure {
+  position: absolute;
+  left: var(--pin-x);
+  top: var(--pin-y);
+  z-index: 2;
+  width: clamp(27px, 3.2vw, 42px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff6be;
+  border-radius: 50%;
+  background: #ffc84d;
+  color: #694119;
+  font-size: 1.1rem;
+  box-shadow: 0 3px #bb722f, 0 0 0 4px #fff7be70;
+}
+.island-treasure:hover, .island-treasure:focus-visible { background: #ffe896; outline: 2px solid #734822; outline-offset: 3px; }
+.treasure-hud { position: absolute; top: 12px; right: 12px; z-index: 3; display: flex; align-items: center; gap: 9px; padding: 4px 5px 4px 10px; border-radius: 99px; background: #fffcf1; box-shadow: 0 3px 0 #216b794d; font-weight: 800; font-size: .85rem; }
+.treasure-hud button { padding: 4px 8px; border-radius: 99px; background: #e3f0e7; color: #225c49; }
+.treasure-message:not(:empty) { position: absolute; z-index: 3; inset: auto 10px 13px; width: fit-content; max-width: calc(100% - 20px); margin: auto; padding: 6px 12px; border-radius: 99px; background: #fff4c6; color: #593817; font-size: .85rem; font-weight: 800; box-shadow: 0 3px #216b794d; pointer-events: none; }
+@media (max-width: 650px) {
+  .island-heading { display: grid; }
+  .voyage-log { padding: 5px 8px; gap: 8px; }
+  .voyage-compass { width: 25px; }
+  .voyage-compass::after { inset: 3px 7px; }
+  .voyage-log strong { font-size: .85rem; }
+  .treasure-hud { top: 5px; right: 5px; font-size: .72rem; }
+  .treasure-message:not(:empty) { bottom: 4px; padding: 3px 8px; font-size: .72rem; }
+}

@@ -4,6 +4,13 @@ const islands = [
   { title: "在线简历", description: "查看傅秀叶的个人经历与技能。", href: "#/resume", x: 80, y: 53, dockX: 61, dockY: 82, color: "peach", symbol: "✹" },
 ];
 
+const treasures = [
+  { x: 48, y: 79, name: "玩法罗盘" },
+  { x: 30, y: 25, name: "关卡蓝图" },
+  { x: 89, y: 26, name: "开发徽章" },
+];
+const harbor = { x: 45, y: 87 };
+
 const skills = [
   { icon: "✥", title: "游戏策划能力", items: ["核心玩法设计", "系统策划", "关卡策划", "任务流程设计", "数值与经济设计", "剧情与叙事设计", "交互体验设计"] },
   { icon: "‹›", title: "软件与开发工具", items: ["Unity", "UE5", "Excel", "PowerPoint", "XMind", "Figma", "Blender", "GPT", "Codex", "Trae"] },
@@ -14,8 +21,11 @@ export function mountArcade(root) {
   root.innerHTML = `
     <section class="flora-islands" aria-labelledby="island-title">
       <header class="island-heading">
-        <div><p>FLORA / 傅秀叶</p><h1 id="island-title">游戏策划与开发</h1></div>
-        <p>点击岛屿登船探索。也可以直接打开栏目。</p>
+        <div class="island-brand"><p><span>FLORA</span> 傅秀叶</p><h1 id="island-title">游戏策划<span>与开发</span></h1></div>
+        <div class="voyage-log">
+          <span class="voyage-compass" aria-hidden="true"></span>
+          <div><strong>航海寻宝</strong><p>点海面驾驶小船，靠近浮标收集宝物。</p></div>
+        </div>
       </header>
       <div class="island-map">
         <button type="button" class="island-water" aria-label="航行地图，使用方向键驾驶小船"></button>
@@ -23,6 +33,9 @@ export function mountArcade(root) {
           <button type="button" class="island-pin island-${island.color}" style="--pin-x:${island.x}%;--pin-y:${island.y}%" data-island="${index}" aria-pressed="false">
             <span aria-hidden="true">${island.symbol}</span><b>${island.title}</b>
           </button>`).join("")}
+        ${treasures.map((treasure, index) => `<button type="button" class="island-treasure" style="--pin-x:${treasure.x}%;--pin-y:${treasure.y}%" aria-label="前往宝物浮标 ${index + 1}">✦</button>`).join("")}
+        <div class="treasure-hud"><output aria-live="polite">宝物 0 / 3</output><button type="button" aria-label="重新开始寻宝">重玩</button></div>
+        <div class="treasure-message" role="status"></div>
         <div class="island-boat" aria-hidden="true"><i></i></div>
         <aside class="island-arrival" hidden>
           <div role="status"><strong></strong><p></p></div>
@@ -41,17 +54,43 @@ export function mountArcade(root) {
   const boat = root.querySelector(".island-boat");
   const arrival = root.querySelector(".island-arrival");
   const pins = [...root.querySelectorAll(".island-pin")];
-  let x = 45;
-  let y = 87;
+  const markers = [...root.querySelectorAll(".island-treasure")];
+  const counter = root.querySelector(".treasure-hud output");
+  const message = root.querySelector(".treasure-message");
+  const collected = new Set();
+  let x = harbor.x;
+  let y = harbor.y;
+  let sailTimer;
+  let messageTimer;
+
+  function announce(text) {
+    window.clearTimeout(messageTimer);
+    message.textContent = text;
+    messageTimer = window.setTimeout(() => { message.textContent = ""; }, 4400);
+  }
+
+  function collectNearby() {
+    treasures.forEach((treasure, index) => {
+      if (collected.has(index) || Math.hypot(x - treasure.x, y - treasure.y) > 5) return;
+      collected.add(index);
+      if (document.activeElement === markers[index]) water.focus({ preventScroll: true });
+      markers[index].hidden = true;
+      counter.textContent = `宝物 ${collected.size} / ${treasures.length}`;
+      announce(collected.size === treasures.length ? "寻宝完成！获得群岛探索家称号。" : `发现「${treasure.name}」`);
+    });
+  }
 
   function sail(nextX, nextY) {
     const targetX = Math.max(6, Math.min(94, nextX));
-    const targetY = Math.max(30, Math.min(95, nextY));
+    const targetY = Math.max(20, Math.min(95, nextY));
     if (targetX !== x) boat.dataset.direction = targetX < x ? "left" : "right";
     x = targetX;
     y = targetY;
     boat.style.setProperty("--boat-x", `${x}%`);
     boat.style.setProperty("--boat-y", `${y}%`);
+    window.clearTimeout(sailTimer);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sailTimer = window.setTimeout(collectNearby, reducedMotion ? 0 : 720);
   }
 
   function clearDestination() {
@@ -70,6 +109,20 @@ export function mountArcade(root) {
     arrival.hidden = false;
   }));
 
+  markers.forEach((marker, index) => marker.addEventListener("click", () => {
+    clearDestination();
+    sail(treasures[index].x, treasures[index].y);
+  }));
+
+  root.querySelector(".treasure-hud button").addEventListener("click", () => {
+    clearDestination();
+    collected.clear();
+    markers.forEach(marker => { marker.hidden = false; });
+    counter.textContent = "宝物 0 / 3";
+    announce("新一轮寻宝开始");
+    sail(harbor.x, harbor.y);
+  });
+
   water.addEventListener("click", event => {
     if (!event.detail) return;
     const bounds = water.getBoundingClientRect();
@@ -86,5 +139,9 @@ export function mountArcade(root) {
     sail(x + movement[0], y + movement[1]);
   });
 
-  return () => root.replaceChildren();
+  return () => {
+    window.clearTimeout(sailTimer);
+    window.clearTimeout(messageTimer);
+    root.replaceChildren();
+  };
 }
