@@ -95,7 +95,7 @@
   width:100%; padding-bottom:12px; border-bottom:1px solid #48614d;
 }
 .cabinet-exhibit-bar h1 { margin:0; font-size:clamp(1.2rem,3vw,1.8rem); }
-.cabinet-exhibit-bar a,.cabinet-boot { min-height:44px; display:inline-flex; align-items:center; padding:6px 10px; border:1px solid #5f805d; background:#172219; color:#eaf7df; }
+.cabinet-exhibit-bar a { min-height:44px; display:inline-flex; align-items:center; padding:6px 10px; border:1px solid #5f805d; background:#172219; color:#eaf7df; }
 .channel-card.is-current { transform:none; }
 
 
@@ -134,8 +134,8 @@
 .menu-icon.arcade-resume { clip-path:polygon(17% 0,69% 0,88% 20%,88% 100%,17% 100%,17% 76%,67% 76%,67% 63%,17% 63%,17% 44%,67% 44%,67% 31%,17% 31%); }
 .menu-icon.arcade-games { clip-path:polygon(31% 0,69% 0,69% 31%,100% 31%,100% 69%,69% 69%,69% 100%,31% 100%,31% 69%,0 69%,0 31%,31% 31%); }
 .menu-icon.arcade-lab { clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%,22% 50%,50% 78%,78% 50%,50% 22%,22% 50%,0 50%); }
-.cabinet-key-guide { display:none; }
-.home-arcade[data-view="exhibit"] .cabinet-key-guide { display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:7px; font-size:.8rem; color:#d3ded7; margin:10px 0 1px; }
+.cabinet-key-guide { display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:7px 14px; font-size:.85rem; color:#e8f1ea; margin:10px 0 1px; }
+.cabinet-key-guide > span { white-space:nowrap; }
 .cabinet-key-guide kbd { border:1px solid #4c6759; padding:2px 5px; border-radius:3px; }
 @media(max-width:680px) {
   .cabinet-copy h1 { font-size:clamp(2rem,9vw,4rem); }

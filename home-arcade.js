@@ -9,7 +9,7 @@ const directions = {
 };
 
 const tones = {
-  boot: [196, 330, 494], select: [392], confirm: [440, 660, 880], click: [262],
+  select: [392], confirm: [440, 660, 880], click: [262],
 };
 
 let muted = false;
@@ -34,14 +34,13 @@ export function mountArcade(root) {
             <div class="cabinet-exhibit-bar">
               <a href="#/home">返回主菜单</a>
               <h1>街机展台</h1>
-              <button type="button" class="cabinet-boot">启动街机</button>
             </div>
             <div class="cabinet-model">
               <canvas tabindex="0" aria-label="3D 街机。拖动机身旋转，方向键选频道，Enter 确认，Escape 返回"></canvas>
               <p class="cabinet-render-status" role="status">正在加载 3D 街机…</p>
               <div class="cabinet-model-controls"><span>拖动机身平转</span><button type="button" class="cabinet-reset">重置视角</button></div>
             </div>
-            <p class="cabinet-key-guide"><kbd>↑ ↓ ← →</kbd> 选择 <kbd>Enter</kbd> 确认 <kbd>Esc</kbd> 返回</p>
+            <div class="cabinet-key-guide" aria-label="街机操作提示"><span>红色摇杆 / <kbd>方向键</kbd> 选频道</span><span>黄色按钮 / <kbd>Enter</kbd> 确认</span><span>蓝色按钮 / <kbd>Esc</kbd> 返回</span><span>也可直接点击屏幕卡片</span></div>
             <div class="cabinet-inputs" aria-label="街机操作">
               <button type="button" data-action="previous" aria-label="上一个频道">←</button>
               <button type="button" data-action="next" aria-label="下一个频道">→</button>
@@ -75,7 +74,6 @@ export function mountArcade(root) {
   const cards = [...root.querySelectorAll(".channel-card")];
   const modelHost = root.querySelector(".cabinet-model");
   const dialog = root.querySelector(".cabinet-developer");
-  const start = root.querySelector(".cabinet-boot");
   const infoButton = root.querySelector('[data-action="info"]');
   const muteButton = root.querySelector('[data-action="mute"]');
   const status = document.createElement("p");
@@ -86,12 +84,10 @@ export function mountArcade(root) {
   const isExhibit = () => window.location.hash === "#/home?arcade=1";
   root.dataset.view = isExhibit() ? "exhibit" : "menu";
   let active = returnToSelection ? lastChannel : 0;
-  let power = returnToSelection ? "on" : "off";
   returnToSelection = false;
   let info = false;
   let viewer;
   let audio;
-  let bootTimer;
   let confirmTimer;
   let disposed = false;
 
@@ -124,33 +120,15 @@ export function mountArcade(root) {
       else card.removeAttribute("aria-current");
     });
     const channel = channels[active];
-    status.textContent = power === "booting" ? "街机启动中…" : power === "on"
-      ? `LEVEL 0${active + 1} — ${channel.label} · ${channel.title}${info ? ` · ${channel.description}` : ""}`
-      : "点击投币口启动街机";
-    start.textContent = power === "on" ? "操作街机" : "启动街机";
+    status.textContent = `LEVEL 0${active + 1} — ${channel.label} · ${channel.title}${info ? ` · ${channel.description}` : ""}`;
     infoButton.setAttribute("aria-expanded", String(info));
-    infoButton.disabled = power !== "on";
     muteButton.setAttribute("aria-pressed", String(muted));
     muteButton.textContent = muted ? "开启音效" : "静音";
-    root.dataset.power = power;
-    viewer?.setScreen(power, active, info);
-  }
-
-  function boot() {
-    if (power !== "off") return;
-    power = motion.matches ? "on" : "booting";
-    sound("boot");
-    update();
-    if (power === "booting") {
-      bootTimer = setTimeout(() => {
-        power = "on";
-        update();
-      }, 400);
-    }
+    root.dataset.power = "on";
+    viewer?.setScreen("on", active, info);
   }
 
   function move(x, y) {
-    if (power === "off") boot();
     active = (active + (x || y) + channels.length) % channels.length;
     viewer?.nudge(x, y);
     sound("select");
@@ -176,9 +154,6 @@ export function mountArcade(root) {
 
   function action(name) {
     switch (name) {
-      case "boot":
-        boot();
-        break;
       case "previous":
         move(-1, 0);
         break;
@@ -186,26 +161,19 @@ export function mountArcade(root) {
         move(1, 0);
         break;
       case "confirm":
-        if (power === "on") openChannel(active);
-        else {
-          viewer?.press("confirm");
-          boot();
-        }
+        openChannel(active);
         break;
       case "back":
         viewer?.press("back");
         sound("click");
-        clearTimeout(bootTimer);
         clearTimeout(confirmTimer);
         confirmTimer = undefined;
         info = false;
-        power = "off";
         update();
         if (isExhibit()) window.location.hash = "#/home";
         window.scrollTo({ top: 0, behavior: "instant" });
         break;
       case "info":
-        if (power !== "on") break;
         viewer?.press("info");
         sound("click");
         info = !info;
@@ -224,7 +192,7 @@ export function mountArcade(root) {
     }
   }
 
-  import("./cabinet-viewer.js?v=arcade-exhibit-1").then(({ createCabinetViewer }) => {
+  import("./cabinet-viewer.js?v=direct-play-20261130").then(({ createCabinetViewer }) => {
     if (disposed) return;
     viewer = createCabinetViewer(modelHost, channels, { action, move, openChannel, motion });
     update();
@@ -232,10 +200,6 @@ export function mountArcade(root) {
     if (!disposed) modelHost.querySelector(".cabinet-render-status").textContent = "3D 街机暂时无法加载，可使用下方按钮和频道卡片。";
   });
 
-  start.addEventListener("click", () => {
-    boot();
-    modelHost.querySelector("canvas").focus({ preventScroll: true });
-  });
   root.querySelectorAll("[data-action]").forEach(button => {
     button.addEventListener("click", () => action(button.dataset.action));
   });
@@ -250,11 +214,11 @@ export function mountArcade(root) {
     if (root.dataset.view === next) return;
     root.dataset.view = next;
     window.scrollTo({ top: 0, behavior: "instant" });
-    if (next === "exhibit") start.focus({ preventScroll: true });
+    if (next === "exhibit") modelHost.querySelector("canvas").focus({ preventScroll: true });
   }
 
   function onKey(event) {
-    if (!isExhibit()) return;
+    if (!isExhibit() && event.target !== modelHost.querySelector("canvas")) return;
     if (dialog.open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target;
     if (!root.contains(target) && target !== document.body) return;
@@ -276,7 +240,6 @@ export function mountArcade(root) {
   return () => {
     disposed = true;
     viewer?.dispose();
-    clearTimeout(bootTimer);
     clearTimeout(confirmTimer);
     if (audio) void audio.close().catch(() => {});
     window.removeEventListener("keydown", onKey);

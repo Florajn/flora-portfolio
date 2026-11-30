@@ -280,7 +280,6 @@ export function createCabinetViewer(host, channels, controls) {
       const { name } = node;
       if (name === "CRT_Glass" || name === "COL_Coin_Door") return;
       if (/^(?:Joystick_(?:Red_Ball|Chrome_Shaft|Rubber_Boot)|COL_Joystick_Ball)$/.test(name)) hitParts.set(name, "stick");
-      if (/^Coin_(?:Module|Insert_Slot|Slot_Internal_Chute)/.test(name)) hitParts.set(name, "boot");
       if (/^(?:Side_Panel_|Side_Neon_)/.test(name)) hitParts.set(name, "developer");
       if (name === "Lower_Decorative_Kick_Plate" || name.startsWith("Front_Vent_")) hitParts.set(name, "mute");
       if (name === "Game_Display") hitParts.set(name, "screen");
@@ -362,7 +361,6 @@ export function createCabinetViewer(host, channels, controls) {
         const item = screenCards.findIndex(card => uv.x * 640 >= card.x && uv.x * 640 <= card.x + card.width &&
           uv.y * 400 >= card.y && uv.y * 400 <= card.y + card.height);
         if (power === "on" && item >= 0) controls.openChannel(item);
-        else if (power === "off") controls.action("boot");
       } else {
         controls.action(drag.action);
       }
