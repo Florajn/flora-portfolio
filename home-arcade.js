@@ -199,7 +199,7 @@ export function mountArcade(root) {
         info = false;
         power = "off";
         update();
-        window.scrollTo({ top: 0, behavior: motion.matches ? "instant" : "smooth" });
+        window.scrollTo({ top: 0, behavior: "instant" });
         break;
       case "info":
         if (power !== "on") break;
@@ -221,7 +221,7 @@ export function mountArcade(root) {
     }
   }
 
-  import("./cabinet-viewer.js?v=channel-controls-1").then(({ createCabinetViewer }) => {
+  import("./cabinet-viewer.js?v=channel-controls-2").then(({ createCabinetViewer }) => {
     if (disposed) return;
     viewer = createCabinetViewer(modelHost, channels, { action, move, openChannel, motion });
     update();

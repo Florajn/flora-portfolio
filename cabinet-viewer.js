@@ -70,6 +70,7 @@ export function createCabinetViewer(host, channels, controls) {
   let info = false;
   let bootStart = 0;
   let frame = 0;
+  let lastFrame = 0;
   let joystick;
   let stickX = 0;
   let stickY = 0;
@@ -172,24 +173,27 @@ export function createCabinetViewer(host, channels, controls) {
 
   function animate(now) {
     frame = 0;
-    const immediate = controls.motion.matches;
+    const elapsed = lastFrame ? now - lastFrame : 17;
+    lastFrame = now;
+    const fraction = controls.motion.matches ? 1 : 1 - Math.exp(-elapsed / 26);
     let moving = false;
     if (joystick) {
       const x = now < releaseStick ? stickY * .23 : 0;
       const z = now < releaseStick ? -stickX * .23 : 0;
-      joystick.rotation.x = THREE.MathUtils.lerp(joystick.rotation.x, x, immediate ? 1 : .45);
-      joystick.rotation.z = THREE.MathUtils.lerp(joystick.rotation.z, z, immediate ? 1 : .45);
+      joystick.rotation.x = THREE.MathUtils.lerp(joystick.rotation.x, x, fraction);
+      joystick.rotation.z = THREE.MathUtils.lerp(joystick.rotation.z, z, fraction);
       moving = Math.abs(joystick.rotation.x - x) + Math.abs(joystick.rotation.z - z) > .001;
     }
     caps.forEach(({ mesh, rest }) => {
       const down = now < (pressedUntil.get(mesh) ?? 0);
       const y = rest - (down ? .008 : 0);
-      mesh.position.y = THREE.MathUtils.lerp(mesh.position.y, y, immediate ? 1 : .55);
+      mesh.position.y = THREE.MathUtils.lerp(mesh.position.y, y, fraction);
       moving ||= down || Math.abs(mesh.position.y - y) > .0001;
     });
     if (power === "booting") refresh(now);
     else render();
     if (moving || (Number.isFinite(releaseStick) && now < releaseStick) || power === "booting") schedule();
+    else lastFrame = 0;
   }
 
   function schedule() {
@@ -204,9 +208,12 @@ export function createCabinetViewer(host, channels, controls) {
   }
 
   function press(action) {
-    const cap = caps.get(drag?.target?.object?.name) ?? caps.get(buttons[action][0]);
+    const hitName = drag?.target?.object?.name;
+    const cap = caps.get(hitParts.get(hitName) === action ? hitName : buttons[action][0]);
     if (!cap) return;
+    cap.mesh.position.y = cap.rest - .008;
     pressedUntil.set(cap.mesh, performance.now() + 93);
+    render();
     schedule();
   }
 
