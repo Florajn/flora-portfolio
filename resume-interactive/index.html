@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FLORA · 档案袋</title>
+<link rel="preload" as="image" href="envelope-front.webp?v=clean" fetchpriority="high">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#24231f;background:#fcfafb;font:16px system-ui,sans-serif}main{position:relative;height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center;perspective:1200px}
 button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #787519;outline-offset:5px}
@@ -40,7 +41,7 @@ main:has(.archive-controls:not([hidden])) .hint{bottom:calc(3% + 49px)}
 @media(max-height:640px){.rig{--w:min(44vw,33vh,300px)}.hint{font-size:12px}.archive-controls button{min-height:36px;padding:6px 9px}.archive-controls{gap:5px}}
 </style>
 <main><button class="skip">直接看简历</button><div class="shadow"></div>
-<div class="rig" role="button" tabindex="0" aria-label="翻转档案袋"><div class="side"></div><div class="side r"></div><div class="edge"></div><div class="edge low"></div><div class="front"></div><div class="back"><div class="bagbase"></div><div class="packet"><div class="desk"><button class="left" aria-label="查看或收起挂件"><img src="profile.webp" alt="傅秀叶个人档案"></button><button class="right" aria-label="翻看下一张作品卡"><img src="book.webp" alt="作品集封面"></button><img class="charm" src="charm.webp" alt="" hidden></div></div><div class="art pocket"></div><div class="art closed"></div><svg class="cord" viewBox="0 0 100 156" aria-hidden="true"><path pathLength="100" d="M48 17 C48 20 47 25 46.5 28 M52 28 C52 24 51.5 20 51 17"/></svg></div></div>
+<div class="rig" role="button" tabindex="0" aria-label="翻转档案袋"><div class="side"></div><div class="side r"></div><div class="edge"></div><div class="edge low"></div><div class="front"></div><div class="back"><div class="bagbase"></div><div class="packet"><div class="desk"><button class="left" aria-label="查看或收起挂件"><img data-src="profile.webp" decoding="async" alt="傅秀叶个人档案"></button><button class="right" aria-label="翻看下一张作品卡"><img data-src="book.webp" decoding="async" alt="作品集封面"></button><img class="charm" data-src="charm.webp" decoding="async" alt="" hidden></div></div><div class="art pocket"></div><div class="art closed"></div><svg class="cord" viewBox="0 0 100 156" aria-hidden="true"><path pathLength="100" d="M48 17 C48 20 47 25 46.5 28 M52 28 C52 24 51.5 20 51 17"/></svg></div></div>
 
 <p class="hint" aria-live="polite"></p>
 <div class="archive-controls" role="group" aria-label="查看档案袋">
@@ -89,11 +90,17 @@ function pullClosureCord(){
    requestAnimationFrame(draw);
  });
 }
+function loadImage(img){
+ if(!img.dataset.src)return;
+ img.src=img.dataset.src;
+ delete img.dataset.src;
+}
 async function openBag(){
  if(locked||phase!=='closed')return;
  locked=true;
  controls.hidden=true;
  rig.focus({preventScroll:true});
+ document.querySelectorAll('.desk button img').forEach(loadImage);
  hint.textContent='正在解开封口绳';
  const closureAngle=Math.round((angle-180)/360)*360+180;
  const needsTurn=Math.abs(angle-closureAngle)>1||Math.abs(tilt+3)>1;
@@ -155,7 +162,7 @@ function release(e,cancel){if(!gesture||gesture.id!==e.pointerId)return;const g=
  if(!g.moved)activate();else if(phase==='open'){if(g.y-e.clientY>rig.offsetHeight*.12)extract();else packet.style.transform=''}}
 rig.onpointerup=e=>release(e,false);rig.onpointercancel=e=>release(e,true);
 rig.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)activate()}else if(phase==='closed'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turnBy(e.key==='ArrowLeft'?-45:45)}};
-$('.left').onclick=()=>{$('.charm').hidden=!$('.charm').hidden};$('.right').onclick=()=>{card=(card+1)%cards.length;const img=$('.right img');[img.src,img.alt]=cards[card];img.animate([{transform:'rotateY(-25deg)',opacity:.4},{transform:'none',opacity:1}],{duration:220})};
+$('.left').onclick=()=>{const charm=$('.charm');loadImage(charm);charm.hidden=!charm.hidden};$('.right').onclick=()=>{card=(card+1)%cards.length;const img=$('.right img');[img.src,img.alt]=cards[card];img.animate([{transform:'rotateY(-25deg)',opacity:.4},{transform:'none',opacity:1}],{duration:220})};
 function finish(){if(parent!==window){parent.postMessage('flora-archive:done',location.origin==='null'?'*':location.origin)}else if(location.protocol==='http:'||location.protocol==='https:'){location.assign('../#/resume')}else{location.href='https://www.flora-fxy.com/#/resume'}}
 $('.next').onclick=$('.skip').onclick=finish;document.onkeydown=e=>{if(e.key==='Escape')finish()};label();
 </script></html>
