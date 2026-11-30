@@ -1,9 +1,3 @@
-const skills = [
-  { icon: "✥", title: "游戏策划能力", items: ["核心玩法设计", "系统策划", "关卡策划", "任务流程设计", "数值与经济设计", "剧情与叙事设计", "交互体验设计"] },
-  { icon: "‹›", title: "软件与开发工具", items: ["Unity", "UE5", "Excel", "PowerPoint", "XMind", "Figma", "Blender", "GPT", "Codex", "Trae"] },
-  { icon: "◇", title: "项目落地能力", items: ["策划文档撰写", "流程图设计", "原型搭建", "玩法测试与迭代", "需求拆解", "Bug 跟进", "团队协作"] },
-];
-
 const channels = [
   { title: "在线简历", label: "RESUME", href: "#/resume", theme: "resume", description: "傅秀叶的项目经历与专业能力", image: "/resume-interactive/envelope-front.webp?v=clean" },
   { title: "游戏作品", label: "GAMES", href: "#/projects", theme: "games", description: "游戏项目与开发实录", image: "/images/home-cabinet.webp" },
@@ -76,10 +70,7 @@ export function mountArcade(root) {
       <h2 id="cabinet-developer-title">FLORA / 傅秀叶</h2>
       <p>Game Developer &amp; Designer</p>
       <form method="dialog"><button>关闭</button></form>
-    </dialog>
-    <section class="cabinet-skills" aria-label="专业能力">
-      ${skills.map(group => `<article><h2><span aria-hidden="true">${group.icon}</span> ${group.title}</h2><ul>${group.items.map(item => `<li>${item}</li>`).join("")}</ul></article>`).join("")}
-    </section>`;
+    </dialog>`;
 
   const cards = [...root.querySelectorAll(".channel-card")];
   const modelHost = root.querySelector(".cabinet-model");
