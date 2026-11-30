@@ -23,8 +23,8 @@ export function mountArcade(root) {
         <div class="cabinet-layout">
           <div class="cabinet-copy">
             <p class="cabinet-brand"><strong>FLORA</strong><span>傅秀叶</span></p>
-            <h1 lang="en">GAME DESIGN<br><span>&amp; DEVELOPMENT</span></h1>
-            <p>游戏策划与开发 · 玩法原型、系统设计与关卡制作</p>
+            <h1>游戏策划<span>与开发</span></h1>
+            <p>玩法原型、系统设计与关卡制作</p>
             <a class="cabinet-start" href="#/home?arcade=1">进入街机展台</a>
             <nav class="cabinet-main-menu" aria-label="作品集主菜单">
               ${channels.map((channel, index) => `<a href="${channel.href}"><i class="menu-icon arcade-${channel.theme}" aria-hidden="true"></i><span>LEVEL 0${index + 1} / ${channel.label}</span><b>${channel.title}</b></a>`).join("")}
