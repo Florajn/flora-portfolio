@@ -5,10 +5,22 @@ const skills = [
 ];
 
 const channels = [
-  { title: "游戏作品", label: "GAMES", href: "#/projects", theme: "games", description: "游戏项目与开发实录" },
-  { title: "游戏策划", label: "DESIGN LAB", href: "#/teardown", theme: "lab", description: "玩法设计、系统研究与作品拆解" },
-  { title: "在线简历", label: "RÉSUMÉ", href: "#/resume", theme: "resume", description: "傅秀叶的项目经历与专业能力" },
+  { title: "在线简历", label: "RESUME", href: "#/resume", theme: "resume", description: "傅秀叶的项目经历与专业能力", image: "/resume-interactive/envelope-front.webp?v=clean" },
+  { title: "游戏作品", label: "GAMES", href: "#/projects", theme: "games", description: "游戏项目与开发实录", image: "/images/home-cabinet.webp" },
+  { title: "游戏策划", label: "DESIGN LAB", href: "#/teardown", theme: "lab", description: "玩法设计、系统研究与作品拆解", image: "/images/design-lab/category-art.png" },
 ];
+
+const directions = {
+  ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1],
+};
+
+const tones = {
+  boot: [196, 330, 494], select: [392], confirm: [440, 660, 880], click: [262],
+};
+
+let muted = false;
+let lastChannel = 0;
+let returnToSelection = false;
 
 export function mountArcade(root) {
   root.innerHTML = `
@@ -19,13 +31,21 @@ export function mountArcade(root) {
             <p class="cabinet-brand">FLORA <span>傅秀叶</span></p>
             <h1>游戏策划<br><span>与开发.</span></h1>
             <p>从玩法原型、系统策划到关卡落地。把作品集装进一台街机。</p>
-            <button type="button" class="cabinet-start">进入展台 <span aria-hidden="true">↓</span></button>
+            <button type="button" class="cabinet-start">启动街机</button>
           </div>
           <div class="cabinet-bay">
             <div class="cabinet-model">
-              <canvas tabindex="0" aria-label="3D 街机，左右拖动或用左右方向键旋转"></canvas>
+              <canvas tabindex="0" aria-label="3D 街机。拖动机身旋转，方向键选频道，Enter 确认，Escape 返回"></canvas>
               <p class="cabinet-render-status" role="status">正在加载 3D 街机…</p>
-              <div class="cabinet-model-controls"><span>左右拖动 · 360°</span><button type="button" class="cabinet-reset">重置视角</button></div>
+              <div class="cabinet-model-controls"><span>拖动机身平转</span><button type="button" class="cabinet-reset">重置视角</button></div>
+            </div>
+            <div class="cabinet-inputs" aria-label="街机操作">
+              <button type="button" data-action="previous" aria-label="上一个频道">←</button>
+              <button type="button" data-action="next" aria-label="下一个频道">→</button>
+              <button type="button" data-action="confirm">确认</button>
+              <button type="button" data-action="back">返回</button>
+              <button type="button" data-action="info" aria-expanded="false">介绍</button>
+              <button type="button" data-action="mute" aria-pressed="false">静音</button>
             </div>
           </div>
         </div>
@@ -33,103 +53,220 @@ export function mountArcade(root) {
     </section>
     <section class="cabinet-gallery" aria-labelledby="cabinet-gallery-title">
       <div class="cabinet-gallery-inner">
-        <h2 id="cabinet-gallery-title">选择游玩频道</h2>
+        <h2 id="cabinet-gallery-title">选择游戏频道</h2>
         <div class="channel-deck" aria-label="作品集频道">
           ${channels.map((channel, index) => `
-            <article class="channel-card arcade-${channel.theme}" data-channel="${index}">
-              <div class="channel-art"><span>${channel.label}</span></div>
-              <div class="channel-copy"><h3>${channel.title}</h3><p>${channel.description}</p><a href="${channel.href}">进入${channel.title}</a></div>
-            </article>`).join("")}
+            <a class="channel-card arcade-${channel.theme}" data-channel="${index}" href="${channel.href}">
+              <div class="channel-art"><span><small>LEVEL 0${index + 1}</small>${channel.label}</span></div>
+              <div class="channel-copy"><h3>${channel.title}</h3><p>${channel.description}</p><span>进入${channel.title}</span></div>
+            </a>`).join("")}
         </div>
-        <div class="channel-controls">
-          <button type="button" data-step="-1" aria-label="上一个频道">←</button>
-          <output aria-live="polite"></output>
-          <button type="button" data-step="1" aria-label="下一个频道">→</button>
-        </div>
-        <nav class="channel-links" aria-label="直接进入作品集栏目">${channels.map(channel => `<a href="${channel.href}">${channel.title}</a>`).join("")}</nav>
       </div>
     </section>
+    <dialog class="cabinet-developer" aria-labelledby="cabinet-developer-title">
+      <h2 id="cabinet-developer-title">FLORA / 傅秀叶</h2>
+      <p>Game Developer &amp; Designer</p>
+      <form method="dialog"><button>关闭</button></form>
+    </dialog>
     <section class="cabinet-skills" aria-label="专业能力">
       ${skills.map(group => `<article><h2><span aria-hidden="true">${group.icon}</span> ${group.title}</h2><ul>${group.items.map(item => `<li>${item}</li>`).join("")}</ul></article>`).join("")}
     </section>`;
 
-  const journey = root.querySelector(".cabinet-journey");
-  const gallery = root.querySelector(".cabinet-gallery");
   const cards = [...root.querySelectorAll(".channel-card")];
   const modelHost = root.querySelector(".cabinet-model");
-  const status = root.querySelector(".channel-controls output");
+  const dialog = root.querySelector(".cabinet-developer");
+  const start = root.querySelector(".cabinet-start");
+  const infoButton = root.querySelector('[data-action="info"]');
+  const muteButton = root.querySelector('[data-action="mute"]');
+  const status = document.createElement("p");
+  status.className = "cabinet-selection";
+  status.setAttribute("role", "status");
+  root.querySelector(".cabinet-bay").append(status);
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let active = 0;
-  let screen = -1;
-  let frame = 0;
+  let active = returnToSelection ? lastChannel : 0;
+  let power = returnToSelection ? "on" : "off";
+  returnToSelection = false;
+  let info = false;
   let viewer;
+  let audio;
+  let bootTimer;
+  let confirmTimer;
   let disposed = false;
-  let progress = 0;
-  import("./cabinet-viewer.js?v=horizontal-2").then(({ createCabinetViewer }) => {
-    if (disposed) return;
-    viewer = createCabinetViewer(modelHost, channels);
-    viewer?.setProgress(progress);
-    viewer?.setScreen(screen);
-  }).catch(() => {
-    if (!disposed) modelHost.querySelector(".cabinet-render-status").textContent = "3D 街机暂时无法加载，可继续进入作品展台。";
-  });
 
-  function select(index) {
-    active = (index + channels.length) % channels.length;
-    cards.forEach((card, i) => {
-      const offset = (i - active + channels.length) % channels.length;
-      card.dataset.position = offset === 2 ? "left" : offset === 1 ? "right" : "center";
-      card.querySelector("a").tabIndex = offset ? -1 : 0;
+  function sound(name) {
+    if (muted || !window.AudioContext) return;
+    try {
+      audio ??= new AudioContext();
+      void audio.resume().catch(() => {});
+      tones[name].forEach((frequency, index) => {
+        const time = audio.currentTime + index * .075;
+        const note = audio.createOscillator();
+        const volume = audio.createGain();
+        note.type = "triangle";
+        note.frequency.value = frequency;
+        volume.gain.setValueAtTime(.048, time);
+        volume.gain.exponentialRampToValueAtTime(.001, time + .07);
+        note.connect(volume).connect(audio.destination);
+        note.start(time);
+        note.stop(time + .075);
+      });
+    } catch {
+      // Navigation still works when audio is unavailable.
+    }
+  }
+
+  function update() {
+    cards.forEach((card, index) => {
+      card.classList.toggle("is-current", index === active);
+      if (index === active) card.setAttribute("aria-current", "true");
+      else card.removeAttribute("aria-current");
     });
-    status.textContent = `${channels[active].title} · ${active + 1} / ${channels.length}`;
+    const channel = channels[active];
+    status.textContent = power === "booting" ? "街机启动中…" : power === "on"
+      ? `LEVEL 0${active + 1} — ${channel.label} · ${channel.title}${info ? ` · ${channel.description}` : ""}`
+      : "点击投币口启动街机";
+    start.textContent = power === "on" ? "操作街机" : "启动街机";
+    infoButton.setAttribute("aria-expanded", String(info));
+    infoButton.disabled = power !== "on";
+    muteButton.setAttribute("aria-pressed", String(muted));
+    muteButton.textContent = muted ? "开启音效" : "静音";
+    root.dataset.power = power;
+    viewer?.setScreen(power, active, info);
   }
 
-  function updateScroll() {
-    frame = 0;
-    const range = Math.max(1, journey.offsetHeight - journey.firstElementChild.offsetHeight);
-    progress = motion.matches ? 0 : Math.max(0, Math.min(1, -journey.getBoundingClientRect().top / range));
-    journey.style.setProperty("--cabinet-progress", progress.toFixed(4));
-    viewer?.setProgress(progress);
+  function boot() {
+    if (power !== "off") return;
+    power = motion.matches ? "on" : "booting";
+    sound("boot");
+    update();
+    if (power === "booting") {
+      bootTimer = setTimeout(() => {
+        power = "on";
+        update();
+      }, 400);
+    }
   }
 
-  function onScroll() {
-    if (!frame) frame = window.requestAnimationFrame(updateScroll);
+  function move(x, y) {
+    if (power === "off") boot();
+    active = (active + (x || y) + channels.length) % channels.length;
+    viewer?.nudge(x, y);
+    sound("select");
+    update();
   }
 
-  root.querySelector(".cabinet-start").addEventListener("click", () => {
-    gallery.scrollIntoView({ behavior: motion.matches ? "instant" : "smooth" });
+  function rememberChannel(index) {
+    lastChannel = index;
+    returnToSelection = true;
+  }
+
+  function openChannel(index) {
+    if (confirmTimer) return;
+    active = index;
+    update();
+    viewer?.press("confirm");
+    sound("confirm");
+    confirmTimer = setTimeout(() => {
+      rememberChannel(index);
+      window.location.hash = channels[index].href;
+    }, motion.matches ? 0 : 135);
+  }
+
+  function action(name) {
+    switch (name) {
+      case "boot":
+        boot();
+        break;
+      case "previous":
+        move(-1, 0);
+        break;
+      case "next":
+        move(1, 0);
+        break;
+      case "confirm":
+        if (power === "on") openChannel(active);
+        else {
+          viewer?.press("confirm");
+          boot();
+        }
+        break;
+      case "back":
+        viewer?.press("back");
+        sound("click");
+        clearTimeout(bootTimer);
+        clearTimeout(confirmTimer);
+        confirmTimer = undefined;
+        info = false;
+        power = "off";
+        update();
+        window.scrollTo({ top: 0, behavior: motion.matches ? "instant" : "smooth" });
+        break;
+      case "info":
+        if (power !== "on") break;
+        viewer?.press("info");
+        sound("click");
+        info = !info;
+        update();
+        break;
+      case "mute":
+        muted = !muted;
+        if (audio && muted) void audio.suspend().catch(() => {});
+        sound("click");
+        update();
+        break;
+      case "developer":
+        sound("click");
+        dialog.showModal();
+        break;
+    }
+  }
+
+  import("./cabinet-viewer.js?v=channel-controls-1").then(({ createCabinetViewer }) => {
+    if (disposed) return;
+    viewer = createCabinetViewer(modelHost, channels, { action, move, openChannel, motion });
+    update();
+  }).catch(() => {
+    if (!disposed) modelHost.querySelector(".cabinet-render-status").textContent = "3D 街机暂时无法加载，可使用下方按钮和频道卡片。";
   });
-  root.querySelectorAll("[data-step]").forEach(button => {
-    button.addEventListener("click", () => select(active + Number(button.dataset.step)));
+
+  start.addEventListener("click", () => {
+    boot();
+    modelHost.querySelector("canvas").focus({ preventScroll: true });
+  });
+  root.querySelectorAll("[data-action]").forEach(button => {
+    button.addEventListener("click", () => action(button.dataset.action));
   });
   cards.forEach((card, index) => card.addEventListener("click", event => {
-    if (index === active) return;
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    select(index);
+    openChannel(index);
   }));
-  gallery.addEventListener("keydown", event => {
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-    event.preventDefault();
-    select(active + (event.key === "ArrowLeft" ? -1 : 1));
-  });
-  const timer = window.setInterval(() => {
-    if (motion.matches) return;
-    screen = screen === channels.length - 1 ? -1 : screen + 1;
-    viewer?.setScreen(screen);
-  }, 2700);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  motion.addEventListener("change", onScroll);
-  select(0);
-  updateScroll();
+
+  function onKey(event) {
+    if (dialog.open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const target = event.target;
+    if (!root.contains(target) && target !== document.body) return;
+    if (target.closest("input, textarea, select, [contenteditable]")) return;
+    if (event.key === "Enter" && target.closest("a, button")) return;
+    const direction = directions[event.key];
+    if (direction) {
+      event.preventDefault();
+      move(...direction);
+    } else if (event.key === "Enter" || event.key === "Escape") {
+      event.preventDefault();
+      if (!event.repeat) action(event.key === "Enter" ? "confirm" : "back");
+    }
+  }
+
+  window.addEventListener("keydown", onKey);
+  update();
   return () => {
     disposed = true;
     viewer?.dispose();
-    window.clearInterval(timer);
-    window.cancelAnimationFrame(frame);
-    window.removeEventListener("scroll", onScroll);
-    window.removeEventListener("resize", onScroll);
-    motion.removeEventListener("change", onScroll);
+    clearTimeout(bootTimer);
+    clearTimeout(confirmTimer);
+    if (audio) void audio.close().catch(() => {});
+    window.removeEventListener("keydown", onKey);
     root.replaceChildren();
   };
 }

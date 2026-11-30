@@ -13,16 +13,22 @@ async function loadUploadedCabinet(signal) {
   return new GLTFLoader().parseAsync(data, "/models/");
 }
 
-const palettes = [["#263b20", "#101a13"], ["#254b83", "#161a31"], ["#703969", "#251225"]];
+const buttons = {
+  back: ["Button_01_Blue_Cap", "COL_Button_01"],
+  confirm: ["Button_02_Yellow_Cap", "COL_Button_02", "Button_07_Yellow_Cap", "COL_Button_07", "Button_11_Yellow_Cap", "COL_Button_11", "Button_12_Yellow_Cap", "COL_Button_12"],
+  info: ["Button_03_Green_Cap", "COL_Button_03", "Button_06_Green_Cap", "COL_Button_06", "Button_09_Green_Cap", "COL_Button_09"],
+};
 
-export function createCabinetViewer(host, channels) {
+const screenCards = [22, 227, 432].map(x => ({ x, y: 110, width: 186, height: 188 }));
+
+export function createCabinetViewer(host, channels, controls) {
   const canvas = host.querySelector("canvas");
   const feedback = host.querySelector(".cabinet-render-status");
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   } catch {
-    feedback.textContent = "当前浏览器无法显示 3D 模型，可继续进入作品展台。";
+    feedback.textContent = "当前浏览器无法显示 3D 模型，可使用下方按钮和频道卡片。";
     return null;
   }
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
@@ -59,44 +65,158 @@ export function createCabinetViewer(host, channels) {
   let angle = -.22;
   const request = new AbortController();
   let drag = null;
-  let progress = 0;
-  let index = -1;
+  let power = "off";
+  let index = 0;
+  let info = false;
+  let bootStart = 0;
+  let frame = 0;
+  let joystick;
+  let stickX = 0;
+  let stickY = 0;
+  let releaseStick = 0;
+  let width = 0;
+  let height = 0;
+  const caps = new Map();
+  const pressedUntil = new Map();
+  const hitParts = new Map();
+  const pickable = [];
+  const ray = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  const images = channels.map(channel => {
+    const image = new Image();
+    image.onload = () => { if (!destroyed) refresh(); };
+    image.src = channel.image;
+    return image;
+  });
 
   function render() {
-    const view = host.getBoundingClientRect();
-    if (view.width < 1 || view.height < 1) return;
-    renderer.setSize(view.width, view.height, false);
-    camera.aspect = view.width / view.height;
-    camera.fov = (camera.aspect < .8 ? 36 : 32) - progress * 13;
-    const eyeLevel = 1.54 + progress * .54;
-    camera.position.set(0, eyeLevel, 6.65 - progress * 2.05);
-    camera.lookAt(0, eyeLevel, 0);
-    camera.updateProjectionMatrix();
-    pivot.rotation.y = angle;
     renderer.render(scene, camera);
   }
 
-  function setScreen(next) {
-    index = next;
+  function layout() {
+    const view = host.getBoundingClientRect();
+    if (view.width < 1 || view.height < 1 || (width === view.width && height === view.height)) return;
+    width = view.width;
+    height = view.height;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.fov = camera.aspect < .8 ? 36 : 32;
+    camera.position.set(0, 1.54, Math.max(6.15, 2.8 / camera.aspect));
+    camera.lookAt(0, 1.54, 0);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    render();
+  }
+
+  function refresh(now = performance.now()) {
     if (!screen) return;
-    screen.material = next < 0 ? originalScreen : displayMaterial;
-    if (next >= 0) {
-      const gradient = paint.createRadialGradient(328, 130, 12, 320, 200, 380);
-      palettes[next].forEach((color, i) => gradient.addColorStop(i, color));
-      paint.fillStyle = gradient;
+    screen.material = power === "off" ? originalScreen : displayMaterial;
+    if (power !== "off") {
+      paint.fillStyle = "#090f0c";
       paint.fillRect(0, 0, 640, 400);
-      paint.fillStyle = "#0003";
-      for (let y = 0; y < 400; y += 5) paint.fillRect(0, y, 640, 1);
-      paint.textAlign = "center";
-      paint.fillStyle = "#d1ff52";
-      paint.font = "800 24px monospace";
-      paint.fillText(channels[next].label, 320, 151);
-      paint.fillStyle = "#fff";
-      paint.font = "900 62px system-ui, sans-serif";
-      paint.fillText(channels[next].title, 320, 237);
+      if (power === "booting") {
+        const progress = Math.min(1, (now - bootStart) / 400);
+        paint.fillStyle = "#d1ff52";
+        paint.shadowColor = "#d1ff52";
+        paint.shadowBlur = 18;
+        const length = Math.min(640, 30 + progress * 660);
+        paint.fillRect((640 - length) / 2, 199, length, 2 + progress * 9);
+        paint.shadowBlur = 0;
+      } else {
+        paint.textAlign = "center";
+        paint.fillStyle = "#e7f1df";
+        paint.font = "bold 28px system-ui, sans-serif";
+        paint.fillText("选择游戏频道", 320, 65);
+        screenCards.forEach(({ x, y, width, height }, item) => {
+          const channel = channels[item];
+          const selected = item === index;
+          paint.save();
+          paint.translate(x + width / 2, y + height / 2);
+          paint.scale(selected ? 1 : .9, selected ? 1 : .9);
+          paint.translate(-width / 2, -height / 2);
+          paint.globalAlpha = selected ? 1 : .58;
+          paint.fillStyle = "#18241e";
+          paint.fillRect(0, 0, width, height);
+          const image = images[item];
+          if (image.naturalWidth) {
+            const scale = Math.max(width / image.naturalWidth, 105 / image.naturalHeight);
+            paint.save();
+            paint.beginPath();
+            paint.rect(0, 0, width, 105);
+            paint.clip();
+            const w = image.naturalWidth * scale;
+            const h = image.naturalHeight * scale;
+            paint.drawImage(image, (width - w) / 2, (105 - h) / 2, w, h);
+            paint.restore();
+          }
+          paint.strokeStyle = selected ? "#d1ff52" : "#687870";
+          paint.lineWidth = selected ? 4 : 2;
+          paint.strokeRect(0, 0, width, height);
+          paint.fillStyle = selected ? "#d1ff52" : "#edf5ea";
+          paint.font = "bold 16px monospace";
+          paint.fillText(`LEVEL 0${item + 1}`, width / 2, 130);
+          paint.font = "bold 21px system-ui, sans-serif";
+          paint.fillText(channel.label, width / 2, 155, width - 14);
+          paint.font = "17px system-ui, sans-serif";
+          paint.fillText(channel.title, width / 2, 177);
+          paint.restore();
+        });
+        paint.fillStyle = "#d5e4d6";
+        paint.font = "22px system-ui, sans-serif";
+        paint.fillText(info ? channels[index].description : "摇杆选择 · 黄色按钮确认", 320, 354);
+      }
       displayTexture.needsUpdate = true;
     }
     render();
+  }
+
+  function animate(now) {
+    frame = 0;
+    const immediate = controls.motion.matches;
+    let moving = false;
+    if (joystick) {
+      const x = now < releaseStick ? stickY * .23 : 0;
+      const z = now < releaseStick ? -stickX * .23 : 0;
+      joystick.rotation.x = THREE.MathUtils.lerp(joystick.rotation.x, x, immediate ? 1 : .45);
+      joystick.rotation.z = THREE.MathUtils.lerp(joystick.rotation.z, z, immediate ? 1 : .45);
+      moving = Math.abs(joystick.rotation.x - x) + Math.abs(joystick.rotation.z - z) > .001;
+    }
+    caps.forEach(({ mesh, rest }) => {
+      const down = now < (pressedUntil.get(mesh) ?? 0);
+      const y = rest - (down ? .008 : 0);
+      mesh.position.y = THREE.MathUtils.lerp(mesh.position.y, y, immediate ? 1 : .55);
+      moving ||= down || Math.abs(mesh.position.y - y) > .0001;
+    });
+    if (power === "booting") refresh(now);
+    else render();
+    if (moving || (Number.isFinite(releaseStick) && now < releaseStick) || power === "booting") schedule();
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(animate);
+  }
+
+  function tilt(x, y, until) {
+    stickX = x;
+    stickY = y;
+    releaseStick = until;
+    schedule();
+  }
+
+  function press(action) {
+    const cap = caps.get(drag?.target?.object?.name) ?? caps.get(buttons[action][0]);
+    if (!cap) return;
+    pressedUntil.set(cap.mesh, performance.now() + 93);
+    schedule();
+  }
+
+  function setScreen(nextPower, nextIndex, nextInfo) {
+    if (nextPower === "booting" && power !== nextPower) bootStart = performance.now();
+    power = nextPower;
+    index = nextIndex;
+    info = nextInfo;
+    refresh();
+    if (power === "booting" && screen) schedule();
   }
 
   function unload(object) {
@@ -137,57 +257,133 @@ export function createCabinetViewer(host, channels) {
     model.position.copy(center.multiplyScalar(-scale));
     pivot.position.y = 1.54;
     pivot.add(model);
+    joystick = model.getObjectByName("Joystick_Pivot");
+    for (const [action, names] of Object.entries(buttons)) {
+      for (let i = 0; i < names.length; i += 2) {
+        const mesh = model.getObjectByName(names[i]);
+        if (!mesh) continue;
+        const cap = { mesh, rest: mesh.position.y };
+        for (const name of names.slice(i, i + 2)) {
+          caps.set(name, cap);
+          hitParts.set(name, action);
+        }
+      }
+    }
+    model.traverse(node => {
+      if (!node.isMesh) return;
+      const { name } = node;
+      if (name === "CRT_Glass" || name === "COL_Coin_Door") return;
+      if (/^(?:Joystick_(?:Red_Ball|Chrome_Shaft|Rubber_Boot)|COL_Joystick_Ball)$/.test(name)) hitParts.set(name, "stick");
+      if (/^Coin_(?:Module|Insert_Slot|Slot_Internal_Chute)/.test(name)) hitParts.set(name, "boot");
+      if (/^(?:Side_Panel_|Side_Neon_)/.test(name)) hitParts.set(name, "developer");
+      if (name === "Lower_Decorative_Kick_Plate" || name.startsWith("Front_Vent_")) hitParts.set(name, "mute");
+      if (name === "Game_Display") hitParts.set(name, "screen");
+      pickable.push(node);
+    });
     screen = model.getObjectByName("Game_Display");
     originalScreen = screen?.material;
     feedback.hidden = true;
     canvas.dataset.ready = "true";
-    setScreen(index);
+    pivot.rotation.y = angle;
+    layout();
+    refresh();
+    if (power === "booting") schedule();
   }).catch(() => {
-    if (!destroyed) feedback.textContent = "3D 模型加载失败，可继续进入作品展台。";
+    if (!destroyed) feedback.textContent = "3D 模型加载失败，可使用下方按钮和频道卡片。";
   });
 
-  function rotate(delta) {
-    angle += delta;
-    render();
+  function hit(event) {
+    if (!model) return null;
+    const rect = canvas.getBoundingClientRect();
+    pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, 1 - (event.clientY - rect.top) / rect.height * 2);
+    ray.setFromCamera(pointer, camera);
+    return ray.intersectObjects(pickable, false)[0] ?? null;
   }
+
   function reset() {
-    angle = -.22;
+    pivot.rotation.y = angle = -.22;
     render();
   }
+
   canvas.addEventListener("pointerdown", event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    drag = { id: event.pointerId, x: event.clientX, angle };
+    if (!event.isPrimary || event.button !== 0 || drag) return;
+    const target = hit(event);
+    const action = hitParts.get(target?.object.name);
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, angle, target, action, moved: false, direction: "" };
+    canvas.focus({ preventScroll: true });
     canvas.setPointerCapture(event.pointerId);
-    canvas.classList.add("is-dragging");
   });
+
   canvas.addEventListener("pointermove", event => {
-    if (event.pointerId !== drag?.id) return;
-    angle = drag.angle + (event.clientX - drag.x) * .011;
-    render();
+    if (!drag) {
+      canvas.style.cursor = hitParts.has(hit(event)?.object.name) ? "pointer" : "";
+      return;
+    }
+    if (event.pointerId !== drag.id) return;
+    const x = event.clientX - drag.x;
+    const y = event.clientY - drag.y;
+    if (Math.hypot(x, y) > 5) drag.moved = true;
+    if (drag.action === "stick") {
+      const limit = 26;
+      const clamp = value => THREE.MathUtils.clamp(value / limit, -1, 1);
+      if (Math.hypot(x, y) >= 13) {
+        const dx = Math.abs(x) >= Math.abs(y) ? Math.sign(x) : 0;
+        const dy = dx ? 0 : Math.sign(y);
+        const direction = `${dx},${dy}`;
+        if (direction !== drag.direction) {
+          drag.direction = direction;
+          controls.move(dx, dy);
+        }
+      } else if (Math.hypot(x, y) < 7) drag.direction = "";
+      tilt(clamp(x), clamp(y), Infinity);
+      return;
+    }
+    if (drag.moved) {
+      canvas.classList.add("is-dragging");
+      pivot.rotation.y = angle = drag.angle + x * .011;
+      render();
+    }
   });
+
   function endDrag(event) {
     if (event.pointerId !== drag?.id) return;
+    if (drag.action === "stick") {
+      tilt(0, 0, 0);
+      if (!drag.moved && event.type === "pointerup") controls.move(1, 0);
+    } else if (!drag.moved && event.type === "pointerup" && drag.action) {
+      if (drag.action === "screen") {
+        const uv = drag.target.uv;
+        const item = screenCards.findIndex(card => uv.x * 640 >= card.x && uv.x * 640 <= card.x + card.width &&
+          uv.y * 400 >= card.y && uv.y * 400 <= card.y + card.height);
+        if (power === "on" && item >= 0) controls.openChannel(item);
+        else if (power === "off") controls.action("boot");
+      } else {
+        controls.action(drag.action);
+      }
+    }
     drag = null;
     canvas.classList.remove("is-dragging");
   }
+
   canvas.addEventListener("pointerup", endDrag);
   canvas.addEventListener("pointercancel", endDrag);
   canvas.addEventListener("lostpointercapture", endDrag);
   canvas.addEventListener("keydown", event => {
-    if (!["ArrowLeft", "ArrowRight", "Home"].includes(event.key)) return;
+    if (event.key !== "Home") return;
     event.preventDefault();
-    if (event.key === "Home") reset();
-    else rotate(event.key === "ArrowLeft" ? -.32 : .32);
+    reset();
   });
   host.querySelector(".cabinet-reset").addEventListener("click", reset);
-  const resize = new ResizeObserver(render);
+  const resize = new ResizeObserver(layout);
   resize.observe(host);
 
   return {
     setScreen,
-    setProgress(value) { if (progress !== value) { progress = value; render(); } },
+    press,
+    nudge(x, y) { tilt(x, y, performance.now() + 125); },
     dispose() {
       destroyed = true;
+      cancelAnimationFrame(frame);
       request.abort();
       resize.disconnect();
       if (model) unload(model);
