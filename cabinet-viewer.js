@@ -102,7 +102,7 @@ export function createCabinetViewer(host, channels, controls) {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.fov = camera.aspect < .8 ? 36 : 32;
-    camera.position.set(0, 1.54, Math.max(6.15, 2.8 / camera.aspect));
+    camera.position.set(0, 1.54, Math.max(6.65, 3.15 / camera.aspect));
     camera.lookAt(0, 1.54, 0);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
@@ -133,7 +133,6 @@ export function createCabinetViewer(host, channels, controls) {
           const selected = item === index;
           paint.save();
           paint.translate(x + width / 2, y + height / 2);
-          paint.scale(selected ? 1 : .9, selected ? 1 : .9);
           paint.translate(-width / 2, -height / 2);
           paint.globalAlpha = selected ? 1 : .58;
           paint.fillStyle = "#18241e";

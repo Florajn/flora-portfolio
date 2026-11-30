@@ -72,3 +72,37 @@
  .channel-art { aspect-ratio:16 / 6; }
  .channel-card.is-current { transform:scale(1.02); }
 }
+
+/* Keep the original cabinet framed at a fixed distance in both views. */
+.home-arcade + div > [trae-inspector-start-line="324"] { display:none; }
+.cabinet-sticky {
+  background:
+    linear-gradient(90deg,#92dc5c0e 1px,transparent 1px) center / 32px 32px,
+    linear-gradient(#92dc5c0e 1px,transparent 1px) center / 32px 32px,
+    radial-gradient(ellipse at 73% 53%,#263926,#111917 48%,#0b1010 85%);
+}
+.cabinet-copy h1 { font-size:clamp(2.6rem,6.1vw,6.4rem); letter-spacing:-.055em; line-height:1.04; }
+.cabinet-start { padding:12px 22px; min-height:44px; align-items:center; text-decoration:none; }
+.cabinet-start::before { content:""; border-block:6px solid transparent; border-left:9px solid currentColor; }
+.cabinet-main-menu { display:grid; max-width:340px; gap:6px; margin-top:24px; }
+.cabinet-main-menu a {
+  display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:42px; padding:8px 12px;
+  border:1px solid #415548; border-left:3px solid #607664; color:#edf4e9; background:#121c18; font-weight:750; text-decoration:none;
+}
+.cabinet-main-menu a:hover,.cabinet-main-menu a:focus-visible { border-color:var(--acid); color:var(--acid); }
+.cabinet-main-menu a span { color:#b5d49e; font:750 .8rem ui-monospace,monospace; letter-spacing:.08em; }
+.cabinet-exhibit-bar { display:none; }
+.home-arcade[data-view="menu"] .cabinet-inputs,
+.home-arcade[data-view="menu"] .cabinet-selection { display:none; }
+.home-arcade[data-view="exhibit"] .cabinet-layout { display:block; width:min(100%,980px); }
+.home-arcade[data-view="exhibit"] .cabinet-copy,
+.home-arcade[data-view="exhibit"] .cabinet-skills,
+.home-arcade[data-view="exhibit"] + div { display:none; }
+.home-arcade[data-view="exhibit"] .cabinet-model { width:min(100%,540px); height:clamp(310px,calc(100svh - 230px),640px); }
+.home-arcade[data-view="exhibit"] .cabinet-exhibit-bar {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  width:100%; padding-bottom:12px; border-bottom:1px solid #48614d;
+}
+.cabinet-exhibit-bar h1 { margin:0; font-size:clamp(1.2rem,3vw,1.8rem); }
+.cabinet-exhibit-bar a,.cabinet-boot { min-height:44px; display:inline-flex; align-items:center; padding:6px 10px; border:1px solid #5f805d; background:#172219; color:#eaf7df; }
+.channel-card.is-current { transform:none; }

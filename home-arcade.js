@@ -29,11 +29,19 @@ export function mountArcade(root) {
         <div class="cabinet-layout">
           <div class="cabinet-copy">
             <p class="cabinet-brand">FLORA <span>傅秀叶</span></p>
-            <h1>游戏策划<br><span>与开发.</span></h1>
-            <p>从玩法原型、系统策划到关卡落地。把作品集装进一台街机。</p>
-            <button type="button" class="cabinet-start">启动街机</button>
+            <h1>游戏策划<br><span>与开发</span></h1>
+            <p>从玩法原型、系统策划到关卡落地。</p>
+            <a class="cabinet-start" href="#/home?arcade=1">进入街机展台</a>
+            <nav class="cabinet-main-menu" aria-label="作品集主菜单">
+              ${channels.map(channel => `<a href="${channel.href}"><span>${channel.label}</span>${channel.title}</a>`).join("")}
+            </nav>
           </div>
           <div class="cabinet-bay">
+            <div class="cabinet-exhibit-bar">
+              <a href="#/home">返回主菜单</a>
+              <h1>街机展台</h1>
+              <button type="button" class="cabinet-boot">启动街机</button>
+            </div>
             <div class="cabinet-model">
               <canvas tabindex="0" aria-label="3D 街机。拖动机身旋转，方向键选频道，Enter 确认，Escape 返回"></canvas>
               <p class="cabinet-render-status" role="status">正在加载 3D 街机…</p>
@@ -75,7 +83,7 @@ export function mountArcade(root) {
   const cards = [...root.querySelectorAll(".channel-card")];
   const modelHost = root.querySelector(".cabinet-model");
   const dialog = root.querySelector(".cabinet-developer");
-  const start = root.querySelector(".cabinet-start");
+  const start = root.querySelector(".cabinet-boot");
   const infoButton = root.querySelector('[data-action="info"]');
   const muteButton = root.querySelector('[data-action="mute"]');
   const status = document.createElement("p");
@@ -83,6 +91,8 @@ export function mountArcade(root) {
   status.setAttribute("role", "status");
   root.querySelector(".cabinet-bay").append(status);
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const isExhibit = () => window.location.hash === "#/home?arcade=1";
+  root.dataset.view = isExhibit() ? "exhibit" : "menu";
   let active = returnToSelection ? lastChannel : 0;
   let power = returnToSelection ? "on" : "off";
   returnToSelection = false;
@@ -199,6 +209,7 @@ export function mountArcade(root) {
         info = false;
         power = "off";
         update();
+        if (isExhibit()) window.location.hash = "#/home";
         window.scrollTo({ top: 0, behavior: "instant" });
         break;
       case "info":
@@ -221,7 +232,7 @@ export function mountArcade(root) {
     }
   }
 
-  import("./cabinet-viewer.js?v=channel-controls-2").then(({ createCabinetViewer }) => {
+  import("./cabinet-viewer.js?v=arcade-exhibit-1").then(({ createCabinetViewer }) => {
     if (disposed) return;
     viewer = createCabinetViewer(modelHost, channels, { action, move, openChannel, motion });
     update();
@@ -242,7 +253,16 @@ export function mountArcade(root) {
     openChannel(index);
   }));
 
+  function syncView() {
+    const next = isExhibit() ? "exhibit" : "menu";
+    if (root.dataset.view === next) return;
+    root.dataset.view = next;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (next === "exhibit") start.focus({ preventScroll: true });
+  }
+
   function onKey(event) {
+    if (!isExhibit()) return;
     if (dialog.open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target;
     if (!root.contains(target) && target !== document.body) return;
@@ -259,6 +279,7 @@ export function mountArcade(root) {
   }
 
   window.addEventListener("keydown", onKey);
+  window.addEventListener("hashchange", syncView);
   update();
   return () => {
     disposed = true;
@@ -267,6 +288,7 @@ export function mountArcade(root) {
     clearTimeout(confirmTimer);
     if (audio) void audio.close().catch(() => {});
     window.removeEventListener("keydown", onKey);
+    window.removeEventListener("hashchange", syncView);
     root.replaceChildren();
   };
 }
