@@ -28,7 +28,7 @@ export function mountArcade(root) {
       <div class="cabinet-sticky">
         <div class="cabinet-layout">
           <div class="cabinet-copy">
-            <p class="cabinet-brand">FLORA <span>傅秀叶</span></p>
+            <p class="cabinet-brand"><strong>FLORA</strong><span>傅秀叶</span></p>
             <h1>游戏策划<br><span>与开发</span></h1>
             <p>从玩法原型、系统策划到关卡落地。</p>
             <a class="cabinet-start" href="#/home?arcade=1">进入街机展台</a>
