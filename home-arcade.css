@@ -170,8 +170,22 @@ body:has(.home-arcade) #root { background:#fff; min-height:100vh; }
 .cabinet-model { isolation:isolate; }
 .cabinet-model::before {
   content:""; position:absolute; z-index:-1; inset:10% 8% 9%; pointer-events:none;
-  background:radial-gradient(circle,#19191d21 1px,transparent 1.5px) 0 0 / 7px 7px,#a7f7fa;
-  clip-path:polygon(10% 10%,100% 0,92% 88%,0 100%);
+  background:
+    linear-gradient(90deg,#51edff 0 22%,transparent 22%) top left / 100% 2px no-repeat,
+    linear-gradient(270deg,#fa64ff 0 25%,transparent 25%) bottom right / 100% 2px no-repeat,
+    repeating-linear-gradient(0deg,#a4aaff12 0 1px,transparent 1px 5px),
+    radial-gradient(ellipse at 16% 60%,#075770,transparent 56%),
+    radial-gradient(ellipse at 90% 34%,#562b7b,transparent 53%),
+    #101426;
+  clip-path:polygon(0 10%,10% 0,100% 0,100% 90%,90% 100%,0 100%);
+}
+.cabinet-model::after {
+  content:""; position:absolute; z-index:-1; inset:38% 8% 9%; pointer-events:none;
+  background:
+    repeating-conic-gradient(from 108deg at 50% 0,transparent 0 7deg,#57ecff55 7deg 7.3deg,transparent 7.3deg 14deg),
+    repeating-linear-gradient(0deg,transparent 0 23px,#57ecff55 23px 24px);
+  clip-path:polygon(0 0,100% 0,100% 82%,90% 100%,0 100%);
+  mask-image:linear-gradient(transparent,#000 80%);
 }
 .cabinet-model-controls,.cabinet-render-status:not([hidden]),.cabinet-selection { color:#313238; }
 .cabinet-model-controls button,.cabinet-inputs button,.cabinet-exhibit-bar a,.cabinet-boot {
