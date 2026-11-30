@@ -143,15 +143,5 @@
 
 /* The channel gallery ends the homepage. */
 .home-arcade + div { display:none; }
-.cabinet-model { isolation:isolate; }
-.cabinet-model::before {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:8% 3% 6%;
-  pointer-events:none;
-  background:#18202b url("/images/arcade-night-street.webp") center / cover no-repeat;
-  border-radius:8px;
-}
 body:has(.home-arcade) #root { background:#0d1010; min-height:100vh; }
 .cabinet-copy h1 span { display:block; font-size:inherit; }
