@@ -29,11 +29,11 @@ export function mountArcade(root) {
         <div class="cabinet-layout">
           <div class="cabinet-copy">
             <p class="cabinet-brand"><strong>FLORA</strong><span>傅秀叶</span></p>
-            <h1>游戏策划<br><span>与开发</span></h1>
-            <p>从玩法原型、系统策划到关卡落地。</p>
+            <h1 lang="en">GAME DESIGN<br><span>&amp; DEVELOPMENT</span></h1>
+            <p>游戏策划与开发 · 玩法原型、系统设计与关卡制作</p>
             <a class="cabinet-start" href="#/home?arcade=1">进入街机展台</a>
             <nav class="cabinet-main-menu" aria-label="作品集主菜单">
-              ${channels.map(channel => `<a href="${channel.href}"><span>${channel.label}</span>${channel.title}</a>`).join("")}
+              ${channels.map((channel, index) => `<a href="${channel.href}"><i class="menu-icon arcade-${channel.theme}" aria-hidden="true"></i><span>LEVEL 0${index + 1} / ${channel.label}</span><b>${channel.title}</b></a>`).join("")}
             </nav>
           </div>
           <div class="cabinet-bay">
@@ -47,6 +47,7 @@ export function mountArcade(root) {
               <p class="cabinet-render-status" role="status">正在加载 3D 街机…</p>
               <div class="cabinet-model-controls"><span>拖动机身平转</span><button type="button" class="cabinet-reset">重置视角</button></div>
             </div>
+            <p class="cabinet-key-guide"><kbd>↑ ↓ ← →</kbd> 选择 <kbd>Enter</kbd> 确认 <kbd>Esc</kbd> 返回</p>
             <div class="cabinet-inputs" aria-label="街机操作">
               <button type="button" data-action="previous" aria-label="上一个频道">←</button>
               <button type="button" data-action="next" aria-label="下一个频道">→</button>
