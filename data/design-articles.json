@@ -1,1 +1,176 @@
-[]
+[
+  {
+    "slug": "",
+    "title": "动物庄园：私藏",
+    "cover": "/uploads/1796100844883-动物农场：私藏账本.webp",
+    "category": "concept",
+    "template": "concept",
+    "summary": "在所有动物“平等”的农场里，你必须学会偷偷活着。",
+    "tags": "明账与暗账 · 伪装经营 · 道德困境",
+    "publishDate": "2026-12-01",
+    "updatedDate": "2026-12-01",
+    "readTime": 6,
+    "status": "published",
+    "body": "",
+    "images": [
+      {
+        "url": "/uploads/1796100925914-《动物农场：主要角色参考图》.webp"
+      },
+      {
+        "url": "/uploads/1796100925946-动物农场：私藏玩法循环_infographic.webp"
+      },
+      {
+        "url": "/uploads/1796100925969-动物农场：私藏主菜单-1.webp"
+      },
+      {
+        "url": "/uploads/1796100926020-农场动物角色全家福.webp"
+      },
+      {
+        "url": "/uploads/1796100926115-暖秋动物农场场景地图.webp"
+      }
+    ],
+    "attachments": [
+      {
+        "name": "动物庄园：私藏.docx",
+        "url": "/uploads/1796100947025-动物庄园：私藏.docx"
+      }
+    ],
+    "order": 0,
+    "id": 1,
+    "created_at": "2026-12-01T04:56:35.537Z",
+    "updated_at": "2026-12-01T04:56:35.537Z"
+  },
+  {
+    "slug": "",
+    "title": "逃离塔科夫",
+    "cover": "/uploads/1796129630816-ZQ17dPVlSlmVEii8Vq9MdfL-W6c-YTPnAfEULwaxQKqm9G7dY8.webp",
+    "category": "breakdown",
+    "template": "breakdown",
+    "summary": "以游戏策划视角深度拆解《逃离塔科夫》，从搜打撤核心循环出发，分析局内外系统、装备与经济体系、地图资源分布、战斗机制、风险收益模型及玩家成长体验，进一步探讨游戏设计逻辑、系统关联、体验痛点与优化方向。",
+    "tags": "游戏拆解,系统策划,玩法设计,搜打撤,数值设计,关卡设计,玩家体验",
+    "publishDate": "2026-12-01",
+    "updatedDate": "2026-12-01",
+    "readTime": 12,
+    "status": "published",
+    "body": "",
+    "images": [],
+    "attachments": [
+      {
+        "name": "游戏拆解文档",
+        "url": "/uploads/1796130272527-逃离塔科夫_游戏深度拆解.docx"
+      },
+      {
+        "name": "游戏策划视角分析",
+        "url": "/uploads/1796130277553-逃离塔科夫_游戏策划视角专项分析_独立文档.docx"
+      }
+    ],
+    "order": 0,
+    "id": 2,
+    "created_at": "2026-12-01T13:05:08.876Z",
+    "updated_at": "2026-12-01T13:05:08.876Z"
+  },
+  {
+    "slug": "",
+    "title": "三角洲行动",
+    "cover": "/uploads/1796133253682-JuxOvn7XGOYjUHg1Ej4EYdEogPeyUxq65da2-Tpinb7WOfurFj.webp",
+    "category": "breakdown",
+    "template": "breakdown",
+    "summary": "本篇围绕《三角洲行动》展开游戏机制与系统拆解，从烽火地带搜打撤核心循环出发，分析干员、装备、改枪、地图、资源搜索、撤离及局外经济成长系统，并结合零号大坝地图与风险收益模型，研究游戏的玩法设计、系统关联和产品差异化。",
+    "tags": "三角洲行动、游戏拆解、搜打撤、系统策划、数值设计、关卡设计",
+    "publishDate": "2026-12-01",
+    "updatedDate": "2026-12-01",
+    "readTime": 6,
+    "status": "published",
+    "body": "",
+    "images": [],
+    "attachments": [
+      {
+        "name": "游戏深度拆解",
+        "url": "/uploads/1796133266057-三角洲行动_游戏深度拆解.docx"
+      },
+      {
+        "name": "游戏策划视角分析",
+        "url": "/uploads/1796133273697-三角洲行动_游戏策划视角专项分析_独立文档.docx"
+      }
+    ],
+    "order": 0,
+    "id": 3,
+    "created_at": "2026-12-01T13:54:50.444Z",
+    "updated_at": "2026-12-01T13:54:50.444Z"
+  },
+  {
+    "slug": "",
+    "title": "搜打撤玩法设计研究",
+    "cover": "/uploads/1796133818449-迷雾战场：搜打撤玩法研究.webp",
+    "category": "research",
+    "template": "concept",
+    "summary": "围绕核心玩法循环、风险收益机制、局内外系统关联、资源经济、地图动线与撤离设计展开分析。从游戏策划角度研究搜、打、撤三个行为如何驱动玩家决策，探讨玩法设计逻辑、玩家体验、系统平衡及优化方向，并总结可复用的设计方法。",
+    "tags": "搜打撤,玩法设计,核心循环,系统策划,风险收益,数值设计,关卡设计,玩家体验",
+    "publishDate": "2026-12-01",
+    "updatedDate": "2026-12-01",
+    "readTime": 6,
+    "status": "published",
+    "body": "",
+    "images": [],
+    "attachments": [
+      {
+        "name": "搜打撤玩法专项研究",
+        "url": "/uploads/1796134154200-搜打撤玩法专项研究.docx"
+      }
+    ],
+    "order": 0,
+    "id": 4,
+    "created_at": "2026-12-01T14:09:24.105Z",
+    "updated_at": "2026-12-01T14:09:24.105Z"
+  },
+  {
+    "slug": "",
+    "title": "开放世界弱引导设计专项研究",
+    "cover": "/uploads/1796134560848-开放世界弱引导设计研究.webp",
+    "category": "research",
+    "template": "concept",
+    "summary": "围绕开放世界游戏中的弱引导设计展开专项研究，分析环境叙事、视觉引导、地标识别、空间动线、任务提示与玩家自主探索之间的关系。研究如何在减少强制指引的同时，让玩家自然发现目标、理解世界规则并形成探索动力，并结合典型游戏案例拆解设计逻辑、体验问题及优化方法。",
+    "tags": "开放世界,弱引导,关卡设计,环境叙事,空间动线,视觉引导,探索体验,任务设计",
+    "publishDate": "2026-12-01",
+    "updatedDate": "2026-12-01",
+    "readTime": 6,
+    "status": "published",
+    "body": "",
+    "images": [],
+    "attachments": [
+      {
+        "name": "开放世界弱引导设计专项研究",
+        "url": "/uploads/1796134407432-开放世界弱引导设计专项研究.docx"
+      }
+    ],
+    "order": 0,
+    "id": 5,
+    "created_at": "2026-12-01T14:16:03.388Z",
+    "updated_at": "2026-12-01T14:16:03.388Z"
+  },
+  {
+    "slug": "",
+    "title": "搭建技术研究：Astra × Blender × Unity",
+    "cover": "/uploads/1796136249504-游戏资产建模技术研究.webp",
+    "category": "note",
+    "template": "concept",
+    "summary": "从需求拆解、Blender建模、内部空间设计，到Unity模型导入、碰撞配置、动画与交互实现的完整工作流，探索Astra在AI辅助建模规划、脚本协作和技术排错中的应用。",
+    "tags": "房车建模、Blender、Astra、Unity、3D资产、技术美术",
+    "publishDate": "2026-12-01",
+    "updatedDate": "2026-12-01",
+    "readTime": 6,
+    "status": "published",
+    "body": "",
+    "images": [],
+    "attachments": [
+      {
+        "name": "搭建技术研究_Astra与Blender工作流",
+        "url": "/uploads/1796136261093-房车搭建技术研究_Astra与Blender工作流.docx"
+      }
+    ],
+    "order": 0,
+    "id": 6,
+    "created_at": "2026-12-01T14:44:37.817Z",
+    "updated_at": "2026-12-01T14:44:37.817Z"
+  }
+]
