@@ -40,7 +40,7 @@ export function mountArcade(root) {
               <p class="cabinet-render-status" role="status">正在加载 3D 街机…</p>
               <div class="cabinet-model-controls"><span>拖动机身平转</span><button type="button" class="cabinet-reset">重置视角</button></div>
             </div>
-            <div class="cabinet-key-guide" aria-label="街机操作提示"><span>红色摇杆 / <kbd>方向键</kbd> 选频道</span><span>黄色按钮 / <kbd>Enter</kbd> 确认</span><span>蓝色按钮 / <kbd>Esc</kbd> 返回</span><span>也可直接点击屏幕卡片</span></div>
+            <div class="cabinet-key-guide" aria-label="街机操作提示"></div>
             <div class="cabinet-inputs" aria-label="街机操作">
               <button type="button" data-action="previous" aria-label="上一个频道">←</button>
               <button type="button" data-action="next" aria-label="下一个频道">→</button>
@@ -89,6 +89,8 @@ export function mountArcade(root) {
   let viewer;
   let audio;
   let confirmTimer;
+  let selecting = false;
+  const guide = root.querySelector(".cabinet-key-guide");
   let disposed = false;
 
   function sound(name) {
@@ -124,11 +126,21 @@ export function mountArcade(root) {
     infoButton.setAttribute("aria-expanded", String(info));
     muteButton.setAttribute("aria-pressed", String(muted));
     muteButton.textContent = muted ? "开启音效" : "静音";
-    root.dataset.power = "on";
-    viewer?.setScreen("on", active, info);
+    root.dataset.screen = selecting ? "channels" : "offer";
+    guide.innerHTML = selecting
+      ? '<span>红色摇杆 / <kbd>方向键</kbd> 选频道</span><span>黄色按钮 / <kbd>Enter</kbd> 确认</span><span>蓝色按钮 / <kbd>Esc</kbd> 返回</span>'
+      : '<span>点击屏幕、黄色按钮或按 <kbd>Enter</kbd> 选择关卡</span>';
+    viewer?.setScreen(selecting ? "on" : "off", active, info);
+  }
+
+  function showChannels() {
+    selecting = true;
+    sound("click");
+    update();
   }
 
   function move(x, y) {
+    if (!selecting) { showChannels(); return; }
     active = (active + (x || y) + channels.length) % channels.length;
     viewer?.nudge(x, y);
     sound("select");
@@ -161,7 +173,8 @@ export function mountArcade(root) {
         move(1, 0);
         break;
       case "confirm":
-        openChannel(active);
+        if (selecting) openChannel(active);
+        else { viewer?.press("confirm"); showChannels(); }
         break;
       case "back":
         viewer?.press("back");
@@ -169,8 +182,10 @@ export function mountArcade(root) {
         clearTimeout(confirmTimer);
         confirmTimer = undefined;
         info = false;
+        const wasSelecting = selecting;
+        selecting = false;
         update();
-        if (isExhibit()) window.location.hash = "#/home";
+        if (!wasSelecting && isExhibit()) window.location.hash = "#/home";
         window.scrollTo({ top: 0, behavior: "instant" });
         break;
       case "info":
@@ -192,9 +207,9 @@ export function mountArcade(root) {
     }
   }
 
-  import("./cabinet-viewer.js?v=direct-play-20261130").then(({ createCabinetViewer }) => {
+  import("./cabinet-viewer.js?v=offer-screen-20261201").then(({ createCabinetViewer }) => {
     if (disposed) return;
-    viewer = createCabinetViewer(modelHost, channels, { action, move, openChannel, motion });
+    viewer = createCabinetViewer(modelHost, channels, { action, move, openChannel, showChannels, motion });
     update();
   }).catch(() => {
     if (!disposed) modelHost.querySelector(".cabinet-render-status").textContent = "3D 街机暂时无法加载，可使用下方按钮和频道卡片。";

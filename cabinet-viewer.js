@@ -360,7 +360,8 @@ export function createCabinetViewer(host, channels, controls) {
         const uv = drag.target.uv;
         const item = screenCards.findIndex(card => uv.x * 640 >= card.x && uv.x * 640 <= card.x + card.width &&
           uv.y * 400 >= card.y && uv.y * 400 <= card.y + card.height);
-        if (power === "on" && item >= 0) controls.openChannel(item);
+        if (power === "off") controls.showChannels();
+        else if (power === "on" && item >= 0) controls.openChannel(item);
       } else {
         controls.action(drag.action);
       }
