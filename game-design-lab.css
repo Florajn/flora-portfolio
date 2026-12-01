@@ -204,3 +204,28 @@
 @media (prefers-reduced-motion: reduce) {
   .game-design-lab .gdl-card { transition: none; }
 }
+
+.gdl-article-grid {
+  --article-gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--article-gap);
+}
+
+.gdl-article-grid > article {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .gdl-article-grid > article {
+    flex-basis: calc((100% - var(--article-gap)) / 2);
+  }
+}
+
+@media (min-width: 1120px) {
+  .gdl-article-grid > article {
+    flex-basis: calc((100% - 3 * var(--article-gap)) / 4);
+  }
+}
