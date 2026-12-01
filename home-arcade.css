@@ -42,7 +42,7 @@
  .channel-card { transition:none; }
 }
 .channel-card.arcade-games .channel-art { background:linear-gradient(90deg,#10291bd9,#10291b24),url("/images/home-cabinet.webp") center 41% / 132% auto; }
-.channel-card.arcade-lab .channel-art { background:linear-gradient(90deg,#182644d9,#18264415),url("/images/design-lab/category-art.png") left 38% / cover,#263d64; }
+.channel-card.arcade-lab .channel-art { background:linear-gradient(90deg,#182644d9,#18264415),url("/images/design-lab/category-art.webp") left 38% / cover,#263d64; }
 .channel-card.arcade-resume .channel-art { background:linear-gradient(90deg,#392132e8,#39213225),url("/resume-interactive/envelope-front.webp?v=clean") 70% 48% / auto 185% no-repeat,#533349; }
 .channel-art span { background:#101626dc; }
 .cabinet-bay { display:grid; place-items:center; min-width:0; }
@@ -145,3 +145,19 @@
 .home-arcade + div { display:none; }
 body:has(.home-arcade) #root { background:#0d1010; min-height:100vh; }
 .cabinet-copy h1 span { display:block; font-size:inherit; }
+
+.cabinet-preview { position:absolute; inset:0; display:grid; place-items:center; }
+.cabinet-preview img { width:100%; height:100%; min-height:0; object-fit:contain; }
+.cabinet-preview[aria-hidden="true"] { pointer-events:none; }
+.cabinet-model:has(canvas[data-ready]) .cabinet-preview { visibility:hidden; }
+.home-arcade[data-view="menu"] :is(.cabinet-model canvas,.cabinet-render-status,.cabinet-model-controls,.cabinet-key-guide) {
+  display:none;
+}
+.home-arcade[data-view="exhibit"] .cabinet-render-status:not([hidden]) {
+  inset:auto 0 46px;
+  padding:6px 9px;
+  margin:auto;
+  width:fit-content;
+  border-radius:4px;
+  background:#101713e8;
+}

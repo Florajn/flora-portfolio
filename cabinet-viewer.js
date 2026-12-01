@@ -10,6 +10,7 @@ async function loadUploadedCabinet(signal) {
   }));
   const stream = new Blob(parts).stream().pipeThrough(new DecompressionStream("gzip"));
   const data = await new Response(stream).arrayBuffer();
+  signal.throwIfAborted();
   return new GLTFLoader().parseAsync(data, "/models/");
 }
 
@@ -31,7 +32,7 @@ export function createCabinetViewer(host, channels, controls) {
     feedback.textContent = "当前浏览器无法显示 3D 模型，可使用下方按钮和频道卡片。";
     return null;
   }
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -64,6 +65,7 @@ export function createCabinetViewer(host, channels, controls) {
   let destroyed = false;
   let angle = -.22;
   const request = new AbortController();
+  const listenerOptions = { signal: request.signal };
   let drag = null;
   let power = "off";
   let index = 0;
@@ -317,7 +319,7 @@ export function createCabinetViewer(host, channels, controls) {
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, angle, target, action, moved: false, direction: "" };
     canvas.focus({ preventScroll: true });
     canvas.setPointerCapture(event.pointerId);
-  });
+  }, listenerOptions);
 
   canvas.addEventListener("pointermove", event => {
     if (!drag) {
@@ -346,9 +348,9 @@ export function createCabinetViewer(host, channels, controls) {
     if (drag.moved) {
       canvas.classList.add("is-dragging");
       pivot.rotation.y = angle = drag.angle + x * .011;
-      render();
+      schedule();
     }
-  });
+  }, listenerOptions);
 
   function endDrag(event) {
     if (event.pointerId !== drag?.id) return;
@@ -370,15 +372,15 @@ export function createCabinetViewer(host, channels, controls) {
     canvas.classList.remove("is-dragging");
   }
 
-  canvas.addEventListener("pointerup", endDrag);
-  canvas.addEventListener("pointercancel", endDrag);
-  canvas.addEventListener("lostpointercapture", endDrag);
+  canvas.addEventListener("pointerup", endDrag, listenerOptions);
+  canvas.addEventListener("pointercancel", endDrag, listenerOptions);
+  canvas.addEventListener("lostpointercapture", endDrag, listenerOptions);
   canvas.addEventListener("keydown", event => {
     if (event.key !== "Home") return;
     event.preventDefault();
     reset();
-  });
-  host.querySelector(".cabinet-reset").addEventListener("click", reset);
+  }, listenerOptions);
+  host.querySelector(".cabinet-reset").addEventListener("click", reset, listenerOptions);
   const resize = new ResizeObserver(layout);
   resize.observe(host);
 

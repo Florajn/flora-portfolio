@@ -145,7 +145,7 @@
   aspect-ratio: 3 / 2;
   border-bottom: 3px solid var(--card-ink);
   background-color: var(--card-panel, #fa76ad);
-  background-image: url("/images/design-lab/category-art.png"), radial-gradient(#120e2924 12%, transparent 28%) !important;
+  background-image: url("/images/design-lab/category-art.webp"), radial-gradient(#120e2924 12%, transparent 28%);
   background-repeat: no-repeat, repeat;
   background-size: 200% 200%, 5px 5px;
 }

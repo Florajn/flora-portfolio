@@ -1,7 +1,7 @@
 const channels = [
   { title: "在线简历", label: "RESUME", href: "#/resume", theme: "resume", description: "傅秀叶的项目经历与专业能力", image: "/resume-interactive/envelope-front.webp?v=clean" },
   { title: "游戏作品", label: "GAMES", href: "#/projects", theme: "games", description: "游戏项目与开发实录", image: "/images/home-cabinet.webp" },
-  { title: "游戏策划", label: "DESIGN LAB", href: "#/teardown", theme: "lab", description: "玩法设计、系统研究与作品拆解", image: "/images/design-lab/category-art.png" },
+  { title: "游戏策划", label: "DESIGN LAB", href: "#/teardown", theme: "lab", description: "玩法设计、系统研究与作品拆解", image: "/images/design-lab/category-art.webp" },
 ];
 
 const directions = {
@@ -36,6 +36,9 @@ export function mountArcade(root) {
               <h1>街机展台</h1>
             </div>
             <div class="cabinet-model">
+              <a class="cabinet-preview" aria-label="进入街机展台" href="#/home?arcade=1">
+                <img src="/images/cabinet-preview.webp" width="572" height="690" alt="" fetchpriority="high">
+              </a>
               <canvas tabindex="0" aria-label="3D 街机。拖动机身旋转，方向键选频道，Enter 确认，Escape 返回"></canvas>
               <p class="cabinet-render-status" role="status">正在加载 3D 街机…</p>
               <div class="cabinet-model-controls"><span>拖动机身平转</span><button type="button" class="cabinet-reset">重置视角</button></div>
@@ -73,6 +76,9 @@ export function mountArcade(root) {
 
   const cards = [...root.querySelectorAll(".channel-card")];
   const modelHost = root.querySelector(".cabinet-model");
+  const preview = modelHost.querySelector(".cabinet-preview");
+  const canvas = modelHost.querySelector("canvas");
+  const renderStatus = modelHost.querySelector(".cabinet-render-status");
   const dialog = root.querySelector(".cabinet-developer");
   const infoButton = root.querySelector('[data-action="info"]');
   const muteButton = root.querySelector('[data-action="mute"]');
@@ -82,11 +88,11 @@ export function mountArcade(root) {
   root.querySelector(".cabinet-bay").append(status);
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const isExhibit = () => window.location.hash === "#/home?arcade=1";
-  root.dataset.view = isExhibit() ? "exhibit" : "menu";
   let active = returnToSelection ? lastChannel : 0;
   returnToSelection = false;
   let info = false;
   let viewer;
+  let viewerLoad;
   let audio;
   let confirmTimer;
   let selecting = false;
@@ -207,13 +213,28 @@ export function mountArcade(root) {
     }
   }
 
-  import("./cabinet-viewer.js?v=offer-screen-20261201").then(({ createCabinetViewer }) => {
-    if (disposed) return;
-    viewer = createCabinetViewer(modelHost, channels, { action, move, openChannel, showChannels, motion });
-    update();
-  }).catch(() => {
-    if (!disposed) modelHost.querySelector(".cabinet-render-status").textContent = "3D 街机暂时无法加载，可使用下方按钮和频道卡片。";
-  });
+  function startViewer() {
+    if (viewer || viewerLoad) return;
+    viewerLoad = import("./cabinet-viewer.js?v=on-demand-1").then(({ createCabinetViewer }) => {
+      if (disposed || !isExhibit()) return;
+      viewer = createCabinetViewer(modelHost, channels, { action, move, openChannel, showChannels, motion });
+      update();
+    }).catch(() => {
+      if (!disposed && isExhibit()) renderStatus.textContent = "3D 街机暂时无法加载，可使用下方按钮和频道卡片。";
+    }).finally(() => {
+      viewerLoad = undefined;
+    });
+  }
+
+  function stopViewer() {
+    viewer?.dispose();
+    viewer = undefined;
+    renderStatus.hidden = false;
+    renderStatus.textContent = "正在加载 3D 街机…";
+    delete canvas.dataset.ready;
+    canvas.classList.remove("is-dragging");
+    canvas.style.cursor = "";
+  }
 
   root.querySelectorAll("[data-action]").forEach(button => {
     button.addEventListener("click", () => action(button.dataset.action));
@@ -225,15 +246,23 @@ export function mountArcade(root) {
   }));
 
   function syncView() {
-    const next = isExhibit() ? "exhibit" : "menu";
+    const exhibit = isExhibit();
+    const next = exhibit ? "exhibit" : "menu";
     if (root.dataset.view === next) return;
     root.dataset.view = next;
+    preview.tabIndex = exhibit ? -1 : 0;
+    preview.setAttribute("aria-hidden", String(exhibit));
     window.scrollTo({ top: 0, behavior: "instant" });
-    if (next === "exhibit") modelHost.querySelector("canvas").focus({ preventScroll: true });
+    if (exhibit) {
+      startViewer();
+      canvas.focus({ preventScroll: true });
+    } else {
+      stopViewer();
+    }
   }
 
   function onKey(event) {
-    if (!isExhibit() && event.target !== modelHost.querySelector("canvas")) return;
+    if (!isExhibit()) return;
     if (dialog.open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target;
     if (!root.contains(target) && target !== document.body) return;
@@ -251,10 +280,11 @@ export function mountArcade(root) {
 
   window.addEventListener("keydown", onKey);
   window.addEventListener("hashchange", syncView);
+  syncView();
   update();
   return () => {
     disposed = true;
-    viewer?.dispose();
+    stopViewer();
     clearTimeout(confirmTimer);
     if (audio) void audio.close().catch(() => {});
     window.removeEventListener("keydown", onKey);
