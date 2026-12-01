@@ -65,7 +65,7 @@ function flip(){if(!locked&&phase==='closed')settle(Math.round(angle/180)*180+18
 controls.querySelectorAll('[data-turn]').forEach(button=>{button.onclick=()=>turnBy(Number(button.dataset.turn))});
 $('.flip-bag').onclick=flip;
 $('.open-bag').onclick=openBag;
-function settle(target){angle=target;tilt=-3;rig.style.transition='transform .44s ease-out';pose();label()}
+function settle(target,duration=440){angle=target;tilt=-3;rig.style.transition='transform '+duration+'ms ease-out';pose();label()}
 function pullClosureCord(){
  const cord = $('.cord path');
  // Two strands share a moving tail as the loop slips off the lower button.
@@ -77,17 +77,17 @@ function pullClosureCord(){
  ];
  return new Promise(resolve => {
    const started = performance.now();
-   function draw(now){
-     const progress = Math.min(1,(now-started)/900);
+   function draw(){
+     const progress = Math.min(1,(performance.now()-started)/360);
      const step = Math.min(2,Math.floor(progress*3));
      const fraction = progress*3-step;
      const eased = fraction*fraction*(3-2*fraction);
      const p = poses[step].map((value,i) => value+(poses[step+1][i]-value)*eased);
      cord.setAttribute('d','M'+p.slice(0,2).join(' ')+' C'+p.slice(2,8).join(' ')+' M'+p.slice(8,10).join(' ')+' C'+p.slice(10,16).join(' '));
-     if(progress<1) requestAnimationFrame(draw);
+     if(progress<1) setTimeout(draw,16);
      else resolve();
    }
-   requestAnimationFrame(draw);
+   draw();
  });
 }
 function loadImage(img){
@@ -103,16 +103,20 @@ async function openBag(){
  document.querySelectorAll('.desk button img').forEach(loadImage);
  hint.textContent='正在解开封口绳';
  const closureAngle=Math.round((angle-180)/360)*360+180;
+ const turnDuration=230;
  const needsTurn=Math.abs(angle-closureAngle)>1||Math.abs(tilt+3)>1;
- settle(closureAngle);
+ settle(closureAngle,turnDuration);
  hint.textContent='正在解开封口绳';
- if(needsTurn)await new Promise(resolve=>setTimeout(resolve,450));
+ if(needsTurn)await new Promise(resolve=>setTimeout(resolve,turnDuration));
  rig.classList.add('untying');
  await pullClosureCord();
- await $('.closed').animate([
+ const flapDuration=140;
+ const flap=$('.closed').animate([
    { clipPath:'inset(0 0 0 0)' },
    { clipPath:'inset(16% 0 0 0)' },
- ], {duration:280,easing:'ease-in',fill:'forwards'}).finished;
+ ], {duration:flapDuration,easing:'ease-in',fill:'forwards'});
+ // Complete the opening even if the browser throttles painting in the iframe.
+ await Promise.race([flap.finished,new Promise(resolve=>setTimeout(resolve,flapDuration+32))]);
  phase='open';
  rig.classList.add('open');
  locked=false;
