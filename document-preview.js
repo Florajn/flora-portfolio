@@ -1,5 +1,19 @@
 let activePreview;
 
+const preparedPreviews = {
+  "/uploads/1795955078273-今日宜远行_游戏策划设计文档.docx": "1795955078273-46a133368a.html",
+  "/uploads/1795964656501-烽火邮局游戏设计说明.docx": "1795964656501-98a44c11a6.html",
+  "/uploads/1796173134127-动物庄园：私藏.docx": "1796173134127-8527b38562.html",
+  "/uploads/1796100947025-动物庄园：私藏.docx": "1796173134127-8527b38562.html",
+  "/uploads/1796130272527-逃离塔科夫_游戏深度拆解.docx": "1796130272527-1e1fd1be15.html",
+  "/uploads/1796130277553-逃离塔科夫_游戏策划视角专项分析_独立文档.docx": "1796130277553-3db91879ca.html",
+  "/uploads/1796133266057-三角洲行动_游戏深度拆解.docx": "1796133266057-e8eca63658.html",
+  "/uploads/1796133273697-三角洲行动_游戏策划视角专项分析_独立文档.docx": "1796133273697-459465fc71.html",
+  "/uploads/1796134154200-搜打撤玩法专项研究.docx": "1796134154200-fab670b433.html",
+  "/uploads/1796134407432-开放世界弱引导设计专项研究.docx": "1796134407432-cf771d9fee.html",
+  "/uploads/1796136261093-房车搭建技术研究_Astra与Blender工作流.docx": "1796136261093-73905d37f4.html"
+};
+
 export function openDocumentPreview(documentUrl, name) {
   activePreview?.close();
   const url = new URL(documentUrl, location.href);
@@ -30,12 +44,30 @@ export function openDocumentPreview(documentUrl, name) {
     frame.src = url.href;
     status.replaceWith(frame);
   } else {
-    renderWordDocument(url, frame, controller.signal).then(() => {
+    const prepared = preparedPreviews[decodeURI(url.pathname)];
+    const timeout = setTimeout(() => {
+      controller.abort();
+      status.textContent = "预览加载超时，可重新打开或下载原文件。";
+    }, 15000);
+    const load = prepared
+      ? loadPreparedPreview(prepared, frame, controller.signal)
+      : renderWordDocument(url, frame, controller.signal);
+    load.then(() => {
       if (!controller.signal.aborted) status.replaceWith(frame);
     }).catch(() => {
       if (!controller.signal.aborted) status.textContent = "暂时无法预览此文档，可下载原文件。";
-    });
+    }).finally(() => clearTimeout(timeout));
+    dialog.addEventListener("close", () => clearTimeout(timeout), { once: true });
   }
+}
+
+async function loadPreparedPreview(filename, frame, signal) {
+  const response = await fetch(`/document-previews/${filename}`, { signal });
+  if (!response.ok) throw new Error("Unable to load the prepared preview");
+  const html = await response.text();
+  signal.throwIfAborted();
+  frame.setAttribute("sandbox", "");
+  frame.srcdoc = html.replace("__PREVIEW_ASSET_ORIGIN__", location.origin);
 }
 
 async function renderWordDocument(url, frame, signal) {

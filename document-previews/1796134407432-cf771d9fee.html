@@ -1,0 +1,7738 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: __PREVIEW_ASSET_ORIGIN__; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>开放世界弱引导设计专项研究</title><!--docxjs library predefined styles--><style>
+.docx-wrapper { background: gray; padding: 30px; padding-bottom: 0px; display: flex; flex-flow: column; align-items: center; }
+.docx-wrapper>section.docx { background: white; box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); margin-bottom: 30px; }
+.docx { color: black; hyphens: auto; text-underline-position: from-font; }
+section.docx { box-sizing: border-box; display: flex; flex-flow: column nowrap; position: relative; overflow: hidden; }
+section.docx>article { margin-bottom: auto; z-index: 1; }
+section.docx>footer { z-index: 1; }
+.docx table { border-collapse: collapse; }
+.docx table td, .docx table th { vertical-align: top; }
+.docx p { margin: 0pt; min-height: 1em; }
+.docx span { white-space: pre-wrap; overflow-wrap: break-word; }
+.docx a { color: inherit; text-decoration: inherit; }
+.docx svg { fill: transparent; }
+</style><!--docxjs document theme values--><style>.docx {
+  --docx-majorHAnsi-font: Calibri;
+  --docx-minorHAnsi-font: Cambria;
+  --docx-dk1-color: #000000;
+  --docx-lt1-color: #FFFFFF;
+  --docx-dk2-color: #1F497D;
+  --docx-lt2-color: #EEECE1;
+  --docx-accent1-color: #4F81BD;
+  --docx-accent2-color: #C0504D;
+  --docx-accent3-color: #9BBB59;
+  --docx-accent4-color: #8064A2;
+  --docx-accent5-color: #4BACC6;
+  --docx-accent6-color: #F79646;
+  --docx-hlink-color: #0000FF;
+  --docx-folHlink-color: #800080;
+}
+</style><!--docxjs document styles--><style>.docx span {
+  font-family: var(--docx-minorHAnsi-font);
+  min-height: 11.00pt;
+  font-size: 11.00pt;
+}
+.docx p {
+  margin-bottom: 10.00pt;
+  line-height: 1.15;
+}
+.docx p, p.docx_a1 {
+  margin-bottom: 9.00pt;
+  line-height: 1.35;
+}
+.docx p, p.docx_a1 span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_1 {
+  margin-top: 24.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+p.docx_1 span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  color: #176B65;
+  min-height: 17.00pt;
+  font-size: 17.00pt;
+}
+p.docx_1 span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  color: #365F91;
+  min-height: 14.00pt;
+  font-size: 14.00pt;
+}
+p.docx_21 {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+p.docx_21 span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  color: #176B65;
+  min-height: 12.00pt;
+  font-size: 12.00pt;
+}
+p.docx_21 span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  color: #4F81BD;
+  min-height: 13.00pt;
+  font-size: 13.00pt;
+}
+p.docx_31 {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+p.docx_31 span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  color: #4F81BD;
+}
+p.docx_31 span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  color: #4F81BD;
+}
+p.docx_4 {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+p.docx_4 span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  font-style: italic;
+  color: #4F81BD;
+}
+p.docx_4 span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  font-style: italic;
+  color: #4F81BD;
+}
+p.docx_5 {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+p.docx_5 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #243F60;
+}
+p.docx_5 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #243F60;
+}
+p.docx_6 {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+p.docx_6 span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #243F60;
+}
+p.docx_6 span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #243F60;
+}
+p.docx_7 {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+p.docx_7 span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #404040;
+}
+p.docx_7 span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #404040;
+}
+p.docx_8 {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+p.docx_8 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #4F81BD;
+  min-height: 10.00pt;
+  font-size: 10.00pt;
+}
+p.docx_8 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #4F81BD;
+  min-height: 10.00pt;
+  font-size: 10.00pt;
+}
+p.docx_9 {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+p.docx_9 span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #404040;
+  min-height: 10.00pt;
+  font-size: 10.00pt;
+}
+p.docx_9 span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #404040;
+  min-height: 10.00pt;
+  font-size: 10.00pt;
+}
+.docx table, table.docx_a3 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+p.docx_a5 {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+p.docx_a5 span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+span.docx_a6 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+span.docx_a6 {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_a7 {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+p.docx_a7 span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+span.docx_a8 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+span.docx_a8 {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_a9 {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+span.docx_10 {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  color: #365F91;
+  min-height: 14.00pt;
+  font-size: 14.00pt;
+}
+span.docx_10 p {
+  margin-top: 24.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+span.docx_10 {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  color: #176B65;
+  min-height: 17.00pt;
+  font-size: 17.00pt;
+}
+span.docx_22 {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  color: #4F81BD;
+  min-height: 13.00pt;
+  font-size: 13.00pt;
+}
+span.docx_22 p {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+span.docx_22 {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  color: #176B65;
+  min-height: 12.00pt;
+  font-size: 12.00pt;
+}
+span.docx_32 {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  color: #4F81BD;
+}
+span.docx_32 p {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+span.docx_32 {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  color: #4F81BD;
+}
+p.docx_aa {
+  border-bottom: 1.00pt solid #4F81BD;
+  margin-bottom: 15.00pt;
+  line-height: 1.00;
+}
+p.docx_aa span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #176B65;
+  min-height: 22.00pt;
+  font-size: 22.00pt;
+}
+p.docx_aa span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #17365D;
+  min-height: 26.00pt;
+  font-size: 26.00pt;
+}
+span.docx_ab {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #17365D;
+  min-height: 26.00pt;
+  font-size: 26.00pt;
+}
+span.docx_ab p {
+  border-bottom: 1.00pt solid #4F81BD;
+  margin-bottom: 15.00pt;
+  line-height: 1.00;
+}
+span.docx_ab {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #176B65;
+  min-height: 22.00pt;
+  font-size: 22.00pt;
+}
+p.docx_ac {
+  margin-bottom: 9.00pt;
+  line-height: 1.35;
+}
+p.docx_ac span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #4F81BD;
+  min-height: 12.00pt;
+  font-size: 12.00pt;
+}
+p.docx_ac span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #4F81BD;
+  min-height: 12.00pt;
+  font-size: 12.00pt;
+}
+span.docx_ad {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #4F81BD;
+  min-height: 12.00pt;
+  font-size: 12.00pt;
+}
+span.docx_ad p {
+  margin-bottom: 9.00pt;
+  line-height: 1.35;
+}
+span.docx_ad {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #4F81BD;
+  min-height: 12.00pt;
+  font-size: 12.00pt;
+}
+p.docx_ae {
+  margin-inline-start: 36.00pt;
+  margin-bottom: 9.00pt;
+  line-height: 1.35;
+}
+p.docx_ae span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_af {
+  margin-bottom: 6.00pt;
+  line-height: 1.35;
+}
+p.docx_af span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+span.docx_af0 p {
+  margin-bottom: 6.00pt;
+  line-height: 1.35;
+}
+span.docx_af0 {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_23 {
+  margin-bottom: 6.00pt;
+  line-height: 2.00;
+}
+p.docx_23 span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+span.docx_24 p {
+  margin-bottom: 6.00pt;
+  line-height: 2.00;
+}
+span.docx_24 {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_33 {
+  margin-bottom: 6.00pt;
+  line-height: 1.35;
+}
+p.docx_33 span {
+  min-height: 8.00pt;
+  font-size: 8.00pt;
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_33 span {
+  min-height: 8.00pt;
+  font-size: 8.00pt;
+}
+span.docx_34 {
+  min-height: 8.00pt;
+  font-size: 8.00pt;
+}
+span.docx_34 p {
+  margin-bottom: 6.00pt;
+  line-height: 1.35;
+}
+span.docx_34 {
+  min-height: 8.00pt;
+  font-size: 8.00pt;
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_af1 {
+  text-indent: -18.00pt;
+  margin-inline-start: 18.00pt;
+  margin-bottom: 9.00pt;
+  line-height: 1.35;
+}
+p.docx_af1 span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_25 {
+  text-indent: -18.00pt;
+  margin-inline-start: 36.00pt;
+  margin-bottom: 9.00pt;
+  line-height: 1.35;
+}
+p.docx_25 span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_35 {
+  text-indent: -18.00pt;
+  margin-inline-start: 54.00pt;
+  margin-bottom: 9.00pt;
+  line-height: 1.35;
+}
+p.docx_35 span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_a0 {
+  margin-bottom: 9.00pt;
+  line-height: 1.35;
+}
+p.docx_a0 span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_20 {
+  margin-bottom: 9.00pt;
+  line-height: 1.35;
+}
+p.docx_20 span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_30 {
+  margin-bottom: 9.00pt;
+  line-height: 1.35;
+}
+p.docx_30 span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_a {
+  margin-bottom: 9.00pt;
+  line-height: 1.35;
+}
+p.docx_a span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_2 {
+  margin-bottom: 9.00pt;
+  line-height: 1.35;
+}
+p.docx_2 span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_3 {
+  margin-bottom: 9.00pt;
+  line-height: 1.35;
+}
+p.docx_3 span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_af2 {
+  margin-bottom: 6.00pt;
+  margin-inline-start: 18.00pt;
+  line-height: 1.35;
+}
+p.docx_af2 span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_26 {
+  margin-bottom: 6.00pt;
+  margin-inline-start: 36.00pt;
+  line-height: 1.35;
+}
+p.docx_26 span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_36 {
+  margin-bottom: 6.00pt;
+  margin-inline-start: 54.00pt;
+  line-height: 1.35;
+}
+p.docx_36 span {
+  font-family: 'Noto Sans CJK SC';
+  color: #25343B;
+}
+p.docx_af3 {
+}
+p.docx_af3 span {
+  font-family: Courier;
+  min-height: 10.00pt;
+  font-size: 10.00pt;
+}
+p.docx_af3 span {
+  font-family: Courier;
+  min-height: 10.00pt;
+  font-size: 10.00pt;
+}
+span.docx_af4 {
+  font-family: Courier;
+  min-height: 10.00pt;
+  font-size: 10.00pt;
+}
+span.docx_af4 p {
+}
+span.docx_af4 {
+  font-family: Courier;
+  min-height: 10.00pt;
+  font-size: 10.00pt;
+}
+p.docx_af5 span {
+  font-style: italic;
+  color: #000000;
+  font-family: 'Noto Sans CJK SC';
+}
+p.docx_af5 {
+  margin-bottom: 9.00pt;
+  line-height: 1.35;
+}
+p.docx_af5 span {
+  font-style: italic;
+  color: #000000;
+}
+span.docx_af6 {
+  font-style: italic;
+  color: #000000;
+}
+span.docx_af6 {
+  font-style: italic;
+  color: #000000;
+  font-family: 'Noto Sans CJK SC';
+}
+span.docx_af6 p {
+  margin-bottom: 9.00pt;
+  line-height: 1.35;
+}
+span.docx_40 {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  font-style: italic;
+  color: #4F81BD;
+}
+span.docx_40 p {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+span.docx_40 {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  font-style: italic;
+  color: #4F81BD;
+}
+span.docx_50 {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #243F60;
+}
+span.docx_50 p {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+span.docx_50 {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #243F60;
+}
+span.docx_60 {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #243F60;
+}
+span.docx_60 p {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+span.docx_60 {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #243F60;
+}
+span.docx_70 {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #404040;
+}
+span.docx_70 p {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+span.docx_70 {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #404040;
+}
+span.docx_80 {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #4F81BD;
+  min-height: 10.00pt;
+  font-size: 10.00pt;
+}
+span.docx_80 p {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+span.docx_80 {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #4F81BD;
+  min-height: 10.00pt;
+  font-size: 10.00pt;
+}
+span.docx_90 {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #404040;
+  min-height: 10.00pt;
+  font-size: 10.00pt;
+}
+span.docx_90 p {
+  margin-top: 10.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+span.docx_90 {
+  font-family: var(--docx-majorHAnsi-font);
+  font-style: italic;
+  color: #404040;
+  min-height: 10.00pt;
+  font-size: 10.00pt;
+}
+p.docx_af7 {
+  line-height: 1.00;
+  margin-bottom: 9.00pt;
+}
+p.docx_af7 span {
+  font-weight: bold;
+  color: #4F81BD;
+  min-height: 9.00pt;
+  font-size: 9.00pt;
+  font-family: 'Noto Sans CJK SC';
+}
+span.docx_af8 {
+  font-weight: bold;
+}
+span.docx_af9 {
+  font-style: italic;
+}
+p.docx_afa {
+  border-bottom: 0.50pt solid #4F81BD;
+  margin-top: 10.00pt;
+  margin-bottom: 14.00pt;
+  margin-inline-start: 46.80pt;
+  margin-inline-end: 46.80pt;
+  line-height: 1.35;
+}
+p.docx_afa span {
+  font-weight: bold;
+  font-style: italic;
+  color: #4F81BD;
+  font-family: 'Noto Sans CJK SC';
+}
+p.docx_afa span {
+  font-weight: bold;
+  font-style: italic;
+  color: #4F81BD;
+}
+span.docx_afb {
+  font-weight: bold;
+  font-style: italic;
+  color: #4F81BD;
+}
+span.docx_afb p {
+  border-bottom: 0.50pt solid #4F81BD;
+  margin-top: 10.00pt;
+  margin-bottom: 14.00pt;
+  margin-inline-start: 46.80pt;
+  margin-inline-end: 46.80pt;
+  line-height: 1.35;
+}
+span.docx_afb {
+  font-weight: bold;
+  font-style: italic;
+  color: #4F81BD;
+  font-family: 'Noto Sans CJK SC';
+}
+span.docx_afc {
+  font-style: italic;
+  color: #808080;
+}
+span.docx_afd {
+  font-weight: bold;
+  font-style: italic;
+  color: #4F81BD;
+}
+span.docx_afe {
+  font-variant: small-caps;
+  color: #C0504D;
+  text-decoration: underline;
+}
+span.docx_aff {
+  font-weight: bold;
+  font-variant: small-caps;
+  color: #C0504D;
+  text-decoration: underline;
+}
+span.docx_aff0 {
+  font-weight: bold;
+  font-variant: small-caps;
+}
+p.docx_toc {
+  margin-top: 24.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.35;
+}
+p.docx_toc span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+  color: #176B65;
+  min-height: 17.00pt;
+  font-size: 17.00pt;
+}
+table.docx_aff1 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_aff1 td {
+  border-top: 0.50pt solid black;
+  border-left: 0.50pt solid black;
+  border-bottom: 0.50pt solid black;
+  border-right: 0.50pt solid black;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_aff2 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_aff2 span {
+  color: #000000;
+}
+table.docx_aff2 td {
+  border-top: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_aff2 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_aff2 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_aff2 tr.first-row td {
+}
+table.docx_aff2 tr.first-row td {
+  border-top: 1.00pt solid #000000;
+  border-left: none;
+  border-bottom: 1.00pt solid #000000;
+  border-right: none;
+}
+table.docx_aff2 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_aff2 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_aff2 tr.last-row td {
+}
+table.docx_aff2 tr.last-row td {
+  border-top: 1.00pt solid #000000;
+  border-left: none;
+  border-bottom: 1.00pt solid #000000;
+  border-right: none;
+}
+table.docx_aff2 td.first-col span {
+  font-weight: bold;
+}
+table.docx_aff2 td.last-col span {
+  font-weight: bold;
+}
+table.docx_aff2 td.odd-col {
+}
+table.docx_aff2 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #C0C0C0;
+}
+table.docx_aff2 tr.odd-row {
+}
+table.docx_aff2 tr.odd-row {
+  border-left: none;
+  border-right: none;
+  background-color: #C0C0C0;
+}
+table.docx_-1 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-1 span {
+  color: #365F91;
+}
+table.docx_-1 td {
+  border-top: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-1 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-1 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-1 tr.first-row td {
+}
+table.docx_-1 tr.first-row td {
+  border-top: 1.00pt solid #4F81BD;
+  border-left: none;
+  border-bottom: 1.00pt solid #4F81BD;
+  border-right: none;
+}
+table.docx_-1 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-1 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_-1 tr.last-row td {
+}
+table.docx_-1 tr.last-row td {
+  border-top: 1.00pt solid #4F81BD;
+  border-left: none;
+  border-bottom: 1.00pt solid #4F81BD;
+  border-right: none;
+}
+table.docx_-1 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-1 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-1 td.odd-col {
+}
+table.docx_-1 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #D3DFEE;
+}
+table.docx_-1 tr.odd-row {
+}
+table.docx_-1 tr.odd-row {
+  border-left: none;
+  border-right: none;
+  background-color: #D3DFEE;
+}
+table.docx_-2 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-2 span {
+  color: #943634;
+}
+table.docx_-2 td {
+  border-top: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-2 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-2 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-2 tr.first-row td {
+}
+table.docx_-2 tr.first-row td {
+  border-top: 1.00pt solid #C0504D;
+  border-left: none;
+  border-bottom: 1.00pt solid #C0504D;
+  border-right: none;
+}
+table.docx_-2 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-2 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_-2 tr.last-row td {
+}
+table.docx_-2 tr.last-row td {
+  border-top: 1.00pt solid #C0504D;
+  border-left: none;
+  border-bottom: 1.00pt solid #C0504D;
+  border-right: none;
+}
+table.docx_-2 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-2 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-2 td.odd-col {
+}
+table.docx_-2 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #EFD3D2;
+}
+table.docx_-2 tr.odd-row {
+}
+table.docx_-2 tr.odd-row {
+  border-left: none;
+  border-right: none;
+  background-color: #EFD3D2;
+}
+table.docx_-3 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-3 span {
+  color: #76923C;
+}
+table.docx_-3 td {
+  border-top: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-3 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-3 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-3 tr.first-row td {
+}
+table.docx_-3 tr.first-row td {
+  border-top: 1.00pt solid #9BBB59;
+  border-left: none;
+  border-bottom: 1.00pt solid #9BBB59;
+  border-right: none;
+}
+table.docx_-3 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-3 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_-3 tr.last-row td {
+}
+table.docx_-3 tr.last-row td {
+  border-top: 1.00pt solid #9BBB59;
+  border-left: none;
+  border-bottom: 1.00pt solid #9BBB59;
+  border-right: none;
+}
+table.docx_-3 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-3 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-3 td.odd-col {
+}
+table.docx_-3 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #E6EED5;
+}
+table.docx_-3 tr.odd-row {
+}
+table.docx_-3 tr.odd-row {
+  border-left: none;
+  border-right: none;
+  background-color: #E6EED5;
+}
+table.docx_-4 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-4 span {
+  color: #5F497A;
+}
+table.docx_-4 td {
+  border-top: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-4 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-4 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-4 tr.first-row td {
+}
+table.docx_-4 tr.first-row td {
+  border-top: 1.00pt solid #8064A2;
+  border-left: none;
+  border-bottom: 1.00pt solid #8064A2;
+  border-right: none;
+}
+table.docx_-4 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-4 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_-4 tr.last-row td {
+}
+table.docx_-4 tr.last-row td {
+  border-top: 1.00pt solid #8064A2;
+  border-left: none;
+  border-bottom: 1.00pt solid #8064A2;
+  border-right: none;
+}
+table.docx_-4 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-4 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-4 td.odd-col {
+}
+table.docx_-4 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #DFD8E8;
+}
+table.docx_-4 tr.odd-row {
+}
+table.docx_-4 tr.odd-row {
+  border-left: none;
+  border-right: none;
+  background-color: #DFD8E8;
+}
+table.docx_-5 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-5 span {
+  color: #31849B;
+}
+table.docx_-5 td {
+  border-top: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-5 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-5 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-5 tr.first-row td {
+}
+table.docx_-5 tr.first-row td {
+  border-top: 1.00pt solid #4BACC6;
+  border-left: none;
+  border-bottom: 1.00pt solid #4BACC6;
+  border-right: none;
+}
+table.docx_-5 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-5 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_-5 tr.last-row td {
+}
+table.docx_-5 tr.last-row td {
+  border-top: 1.00pt solid #4BACC6;
+  border-left: none;
+  border-bottom: 1.00pt solid #4BACC6;
+  border-right: none;
+}
+table.docx_-5 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-5 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-5 td.odd-col {
+}
+table.docx_-5 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #D2EAF1;
+}
+table.docx_-5 tr.odd-row {
+}
+table.docx_-5 tr.odd-row {
+  border-left: none;
+  border-right: none;
+  background-color: #D2EAF1;
+}
+table.docx_-6 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-6 span {
+  color: #E36C0A;
+}
+table.docx_-6 td {
+  border-top: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-6 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-6 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-6 tr.first-row td {
+}
+table.docx_-6 tr.first-row td {
+  border-top: 1.00pt solid #F79646;
+  border-left: none;
+  border-bottom: 1.00pt solid #F79646;
+  border-right: none;
+}
+table.docx_-6 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-6 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_-6 tr.last-row td {
+}
+table.docx_-6 tr.last-row td {
+  border-top: 1.00pt solid #F79646;
+  border-left: none;
+  border-bottom: 1.00pt solid #F79646;
+  border-right: none;
+}
+table.docx_-6 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-6 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-6 td.odd-col {
+}
+table.docx_-6 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #FDE4D0;
+}
+table.docx_-6 tr.odd-row {
+}
+table.docx_-6 tr.odd-row {
+  border-left: none;
+  border-right: none;
+  background-color: #FDE4D0;
+}
+table.docx_aff3 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_aff3 td {
+  border-top: 1.00pt solid #000000;
+  border-left: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+  border-right: 1.00pt solid #000000;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_aff3 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_aff3 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_aff3 tr.first-row td {
+}
+table.docx_aff3 tr.first-row td {
+  background-color: #000000;
+}
+table.docx_aff3 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_aff3 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_aff3 tr.last-row td {
+}
+table.docx_aff3 tr.last-row td {
+  border-top: 0.75pt double #000000;
+  border-left: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+  border-right: 1.00pt solid #000000;
+}
+table.docx_aff3 td.first-col span {
+  font-weight: bold;
+}
+table.docx_aff3 td.last-col span {
+  font-weight: bold;
+}
+table.docx_aff3 td.odd-col {
+}
+table.docx_aff3 td.odd-col {
+  border-top: 1.00pt solid #000000;
+  border-left: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+  border-right: 1.00pt solid #000000;
+}
+table.docx_aff3 tr.odd-row {
+}
+table.docx_aff3 tr.odd-row {
+  border-top: 1.00pt solid #000000;
+  border-left: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+  border-right: 1.00pt solid #000000;
+}
+table.docx_-10 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-10 td {
+  border-top: 1.00pt solid #4F81BD;
+  border-left: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+  border-right: 1.00pt solid #4F81BD;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-10 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-10 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-10 tr.first-row td {
+}
+table.docx_-10 tr.first-row td {
+  background-color: #4F81BD;
+}
+table.docx_-10 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-10 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_-10 tr.last-row td {
+}
+table.docx_-10 tr.last-row td {
+  border-top: 0.75pt double #4F81BD;
+  border-left: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+  border-right: 1.00pt solid #4F81BD;
+}
+table.docx_-10 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-10 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-10 td.odd-col {
+}
+table.docx_-10 td.odd-col {
+  border-top: 1.00pt solid #4F81BD;
+  border-left: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+  border-right: 1.00pt solid #4F81BD;
+}
+table.docx_-10 tr.odd-row {
+}
+table.docx_-10 tr.odd-row {
+  border-top: 1.00pt solid #4F81BD;
+  border-left: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+  border-right: 1.00pt solid #4F81BD;
+}
+table.docx_-20 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-20 td {
+  border-top: 1.00pt solid #C0504D;
+  border-left: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+  border-right: 1.00pt solid #C0504D;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-20 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-20 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-20 tr.first-row td {
+}
+table.docx_-20 tr.first-row td {
+  background-color: #C0504D;
+}
+table.docx_-20 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-20 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_-20 tr.last-row td {
+}
+table.docx_-20 tr.last-row td {
+  border-top: 0.75pt double #C0504D;
+  border-left: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+  border-right: 1.00pt solid #C0504D;
+}
+table.docx_-20 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-20 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-20 td.odd-col {
+}
+table.docx_-20 td.odd-col {
+  border-top: 1.00pt solid #C0504D;
+  border-left: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+  border-right: 1.00pt solid #C0504D;
+}
+table.docx_-20 tr.odd-row {
+}
+table.docx_-20 tr.odd-row {
+  border-top: 1.00pt solid #C0504D;
+  border-left: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+  border-right: 1.00pt solid #C0504D;
+}
+table.docx_-30 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-30 td {
+  border-top: 1.00pt solid #9BBB59;
+  border-left: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+  border-right: 1.00pt solid #9BBB59;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-30 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-30 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-30 tr.first-row td {
+}
+table.docx_-30 tr.first-row td {
+  background-color: #9BBB59;
+}
+table.docx_-30 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-30 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_-30 tr.last-row td {
+}
+table.docx_-30 tr.last-row td {
+  border-top: 0.75pt double #9BBB59;
+  border-left: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+  border-right: 1.00pt solid #9BBB59;
+}
+table.docx_-30 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-30 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-30 td.odd-col {
+}
+table.docx_-30 td.odd-col {
+  border-top: 1.00pt solid #9BBB59;
+  border-left: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+  border-right: 1.00pt solid #9BBB59;
+}
+table.docx_-30 tr.odd-row {
+}
+table.docx_-30 tr.odd-row {
+  border-top: 1.00pt solid #9BBB59;
+  border-left: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+  border-right: 1.00pt solid #9BBB59;
+}
+table.docx_-40 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-40 td {
+  border-top: 1.00pt solid #8064A2;
+  border-left: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+  border-right: 1.00pt solid #8064A2;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-40 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-40 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-40 tr.first-row td {
+}
+table.docx_-40 tr.first-row td {
+  background-color: #8064A2;
+}
+table.docx_-40 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-40 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_-40 tr.last-row td {
+}
+table.docx_-40 tr.last-row td {
+  border-top: 0.75pt double #8064A2;
+  border-left: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+  border-right: 1.00pt solid #8064A2;
+}
+table.docx_-40 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-40 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-40 td.odd-col {
+}
+table.docx_-40 td.odd-col {
+  border-top: 1.00pt solid #8064A2;
+  border-left: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+  border-right: 1.00pt solid #8064A2;
+}
+table.docx_-40 tr.odd-row {
+}
+table.docx_-40 tr.odd-row {
+  border-top: 1.00pt solid #8064A2;
+  border-left: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+  border-right: 1.00pt solid #8064A2;
+}
+table.docx_-50 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-50 td {
+  border-top: 1.00pt solid #4BACC6;
+  border-left: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+  border-right: 1.00pt solid #4BACC6;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-50 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-50 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-50 tr.first-row td {
+}
+table.docx_-50 tr.first-row td {
+  background-color: #4BACC6;
+}
+table.docx_-50 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-50 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_-50 tr.last-row td {
+}
+table.docx_-50 tr.last-row td {
+  border-top: 0.75pt double #4BACC6;
+  border-left: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+  border-right: 1.00pt solid #4BACC6;
+}
+table.docx_-50 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-50 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-50 td.odd-col {
+}
+table.docx_-50 td.odd-col {
+  border-top: 1.00pt solid #4BACC6;
+  border-left: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+  border-right: 1.00pt solid #4BACC6;
+}
+table.docx_-50 tr.odd-row {
+}
+table.docx_-50 tr.odd-row {
+  border-top: 1.00pt solid #4BACC6;
+  border-left: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+  border-right: 1.00pt solid #4BACC6;
+}
+table.docx_-60 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-60 td {
+  border-top: 1.00pt solid #F79646;
+  border-left: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+  border-right: 1.00pt solid #F79646;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-60 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-60 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-60 tr.first-row td {
+}
+table.docx_-60 tr.first-row td {
+  background-color: #F79646;
+}
+table.docx_-60 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-60 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_-60 tr.last-row td {
+}
+table.docx_-60 tr.last-row td {
+  border-top: 0.75pt double #F79646;
+  border-left: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+  border-right: 1.00pt solid #F79646;
+}
+table.docx_-60 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-60 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-60 td.odd-col {
+}
+table.docx_-60 td.odd-col {
+  border-top: 1.00pt solid #F79646;
+  border-left: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+  border-right: 1.00pt solid #F79646;
+}
+table.docx_-60 tr.odd-row {
+}
+table.docx_-60 tr.odd-row {
+  border-top: 1.00pt solid #F79646;
+  border-left: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+  border-right: 1.00pt solid #F79646;
+}
+table.docx_aff4 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_aff4 td {
+  border-top: 1.00pt solid #000000;
+  border-left: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+  border-right: 1.00pt solid #000000;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_aff4 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_aff4 tr.first-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_aff4 tr.first-row td {
+}
+table.docx_aff4 tr.first-row td {
+  border-top: 1.00pt solid #000000;
+  border-left: 1.00pt solid #000000;
+  border-bottom: 2.25pt solid #000000;
+  border-right: 1.00pt solid #000000;
+}
+table.docx_aff4 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_aff4 tr.last-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_aff4 tr.last-row td {
+}
+table.docx_aff4 tr.last-row td {
+  border-top: 0.75pt double #000000;
+  border-left: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+  border-right: 1.00pt solid #000000;
+}
+table.docx_aff4 td.first-col span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_aff4 td.last-col span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_aff4 td.last-col {
+}
+table.docx_aff4 td.last-col {
+  border-top: 1.00pt solid #000000;
+  border-left: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+  border-right: 1.00pt solid #000000;
+}
+table.docx_aff4 td.odd-col {
+}
+table.docx_aff4 td.odd-col {
+  border-top: 1.00pt solid #000000;
+  border-left: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+  border-right: 1.00pt solid #000000;
+  background-color: #C0C0C0;
+}
+table.docx_aff4 tr.odd-row {
+}
+table.docx_aff4 tr.odd-row {
+  border-top: 1.00pt solid #000000;
+  border-left: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+  border-right: 1.00pt solid #000000;
+  background-color: #C0C0C0;
+}
+table.docx_aff4 tr.even-row {
+}
+table.docx_aff4 tr.even-row {
+  border-top: 1.00pt solid #000000;
+  border-left: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+  border-right: 1.00pt solid #000000;
+}
+table.docx_-11 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-11 td {
+  border-top: 1.00pt solid #4F81BD;
+  border-left: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+  border-right: 1.00pt solid #4F81BD;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-11 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-11 tr.first-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-11 tr.first-row td {
+}
+table.docx_-11 tr.first-row td {
+  border-top: 1.00pt solid #4F81BD;
+  border-left: 1.00pt solid #4F81BD;
+  border-bottom: 2.25pt solid #4F81BD;
+  border-right: 1.00pt solid #4F81BD;
+}
+table.docx_-11 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-11 tr.last-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-11 tr.last-row td {
+}
+table.docx_-11 tr.last-row td {
+  border-top: 0.75pt double #4F81BD;
+  border-left: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+  border-right: 1.00pt solid #4F81BD;
+}
+table.docx_-11 td.first-col span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-11 td.last-col span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-11 td.last-col {
+}
+table.docx_-11 td.last-col {
+  border-top: 1.00pt solid #4F81BD;
+  border-left: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+  border-right: 1.00pt solid #4F81BD;
+}
+table.docx_-11 td.odd-col {
+}
+table.docx_-11 td.odd-col {
+  border-top: 1.00pt solid #4F81BD;
+  border-left: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+  border-right: 1.00pt solid #4F81BD;
+  background-color: #D3DFEE;
+}
+table.docx_-11 tr.odd-row {
+}
+table.docx_-11 tr.odd-row {
+  border-top: 1.00pt solid #4F81BD;
+  border-left: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+  border-right: 1.00pt solid #4F81BD;
+  background-color: #D3DFEE;
+}
+table.docx_-11 tr.even-row {
+}
+table.docx_-11 tr.even-row {
+  border-top: 1.00pt solid #4F81BD;
+  border-left: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+  border-right: 1.00pt solid #4F81BD;
+}
+table.docx_-21 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-21 td {
+  border-top: 1.00pt solid #C0504D;
+  border-left: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+  border-right: 1.00pt solid #C0504D;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-21 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-21 tr.first-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-21 tr.first-row td {
+}
+table.docx_-21 tr.first-row td {
+  border-top: 1.00pt solid #C0504D;
+  border-left: 1.00pt solid #C0504D;
+  border-bottom: 2.25pt solid #C0504D;
+  border-right: 1.00pt solid #C0504D;
+}
+table.docx_-21 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-21 tr.last-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-21 tr.last-row td {
+}
+table.docx_-21 tr.last-row td {
+  border-top: 0.75pt double #C0504D;
+  border-left: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+  border-right: 1.00pt solid #C0504D;
+}
+table.docx_-21 td.first-col span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-21 td.last-col span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-21 td.last-col {
+}
+table.docx_-21 td.last-col {
+  border-top: 1.00pt solid #C0504D;
+  border-left: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+  border-right: 1.00pt solid #C0504D;
+}
+table.docx_-21 td.odd-col {
+}
+table.docx_-21 td.odd-col {
+  border-top: 1.00pt solid #C0504D;
+  border-left: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+  border-right: 1.00pt solid #C0504D;
+  background-color: #EFD3D2;
+}
+table.docx_-21 tr.odd-row {
+}
+table.docx_-21 tr.odd-row {
+  border-top: 1.00pt solid #C0504D;
+  border-left: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+  border-right: 1.00pt solid #C0504D;
+  background-color: #EFD3D2;
+}
+table.docx_-21 tr.even-row {
+}
+table.docx_-21 tr.even-row {
+  border-top: 1.00pt solid #C0504D;
+  border-left: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+  border-right: 1.00pt solid #C0504D;
+}
+table.docx_-31 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-31 td {
+  border-top: 1.00pt solid #9BBB59;
+  border-left: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+  border-right: 1.00pt solid #9BBB59;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-31 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-31 tr.first-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-31 tr.first-row td {
+}
+table.docx_-31 tr.first-row td {
+  border-top: 1.00pt solid #9BBB59;
+  border-left: 1.00pt solid #9BBB59;
+  border-bottom: 2.25pt solid #9BBB59;
+  border-right: 1.00pt solid #9BBB59;
+}
+table.docx_-31 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-31 tr.last-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-31 tr.last-row td {
+}
+table.docx_-31 tr.last-row td {
+  border-top: 0.75pt double #9BBB59;
+  border-left: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+  border-right: 1.00pt solid #9BBB59;
+}
+table.docx_-31 td.first-col span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-31 td.last-col span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-31 td.last-col {
+}
+table.docx_-31 td.last-col {
+  border-top: 1.00pt solid #9BBB59;
+  border-left: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+  border-right: 1.00pt solid #9BBB59;
+}
+table.docx_-31 td.odd-col {
+}
+table.docx_-31 td.odd-col {
+  border-top: 1.00pt solid #9BBB59;
+  border-left: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+  border-right: 1.00pt solid #9BBB59;
+  background-color: #E6EED5;
+}
+table.docx_-31 tr.odd-row {
+}
+table.docx_-31 tr.odd-row {
+  border-top: 1.00pt solid #9BBB59;
+  border-left: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+  border-right: 1.00pt solid #9BBB59;
+  background-color: #E6EED5;
+}
+table.docx_-31 tr.even-row {
+}
+table.docx_-31 tr.even-row {
+  border-top: 1.00pt solid #9BBB59;
+  border-left: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+  border-right: 1.00pt solid #9BBB59;
+}
+table.docx_-41 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-41 td {
+  border-top: 1.00pt solid #8064A2;
+  border-left: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+  border-right: 1.00pt solid #8064A2;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-41 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-41 tr.first-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-41 tr.first-row td {
+}
+table.docx_-41 tr.first-row td {
+  border-top: 1.00pt solid #8064A2;
+  border-left: 1.00pt solid #8064A2;
+  border-bottom: 2.25pt solid #8064A2;
+  border-right: 1.00pt solid #8064A2;
+}
+table.docx_-41 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-41 tr.last-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-41 tr.last-row td {
+}
+table.docx_-41 tr.last-row td {
+  border-top: 0.75pt double #8064A2;
+  border-left: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+  border-right: 1.00pt solid #8064A2;
+}
+table.docx_-41 td.first-col span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-41 td.last-col span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-41 td.last-col {
+}
+table.docx_-41 td.last-col {
+  border-top: 1.00pt solid #8064A2;
+  border-left: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+  border-right: 1.00pt solid #8064A2;
+}
+table.docx_-41 td.odd-col {
+}
+table.docx_-41 td.odd-col {
+  border-top: 1.00pt solid #8064A2;
+  border-left: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+  border-right: 1.00pt solid #8064A2;
+  background-color: #DFD8E8;
+}
+table.docx_-41 tr.odd-row {
+}
+table.docx_-41 tr.odd-row {
+  border-top: 1.00pt solid #8064A2;
+  border-left: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+  border-right: 1.00pt solid #8064A2;
+  background-color: #DFD8E8;
+}
+table.docx_-41 tr.even-row {
+}
+table.docx_-41 tr.even-row {
+  border-top: 1.00pt solid #8064A2;
+  border-left: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+  border-right: 1.00pt solid #8064A2;
+}
+table.docx_-51 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-51 td {
+  border-top: 1.00pt solid #4BACC6;
+  border-left: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+  border-right: 1.00pt solid #4BACC6;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-51 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-51 tr.first-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-51 tr.first-row td {
+}
+table.docx_-51 tr.first-row td {
+  border-top: 1.00pt solid #4BACC6;
+  border-left: 1.00pt solid #4BACC6;
+  border-bottom: 2.25pt solid #4BACC6;
+  border-right: 1.00pt solid #4BACC6;
+}
+table.docx_-51 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-51 tr.last-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-51 tr.last-row td {
+}
+table.docx_-51 tr.last-row td {
+  border-top: 0.75pt double #4BACC6;
+  border-left: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+  border-right: 1.00pt solid #4BACC6;
+}
+table.docx_-51 td.first-col span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-51 td.last-col span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-51 td.last-col {
+}
+table.docx_-51 td.last-col {
+  border-top: 1.00pt solid #4BACC6;
+  border-left: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+  border-right: 1.00pt solid #4BACC6;
+}
+table.docx_-51 td.odd-col {
+}
+table.docx_-51 td.odd-col {
+  border-top: 1.00pt solid #4BACC6;
+  border-left: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+  border-right: 1.00pt solid #4BACC6;
+  background-color: #D2EAF1;
+}
+table.docx_-51 tr.odd-row {
+}
+table.docx_-51 tr.odd-row {
+  border-top: 1.00pt solid #4BACC6;
+  border-left: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+  border-right: 1.00pt solid #4BACC6;
+  background-color: #D2EAF1;
+}
+table.docx_-51 tr.even-row {
+}
+table.docx_-51 tr.even-row {
+  border-top: 1.00pt solid #4BACC6;
+  border-left: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+  border-right: 1.00pt solid #4BACC6;
+}
+table.docx_-61 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-61 td {
+  border-top: 1.00pt solid #F79646;
+  border-left: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+  border-right: 1.00pt solid #F79646;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-61 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-61 tr.first-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-61 tr.first-row td {
+}
+table.docx_-61 tr.first-row td {
+  border-top: 1.00pt solid #F79646;
+  border-left: 1.00pt solid #F79646;
+  border-bottom: 2.25pt solid #F79646;
+  border-right: 1.00pt solid #F79646;
+}
+table.docx_-61 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-61 tr.last-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-61 tr.last-row td {
+}
+table.docx_-61 tr.last-row td {
+  border-top: 0.75pt double #F79646;
+  border-left: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+  border-right: 1.00pt solid #F79646;
+}
+table.docx_-61 td.first-col span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-61 td.last-col span {
+  font-family: var(--docx-majorHAnsi-font);
+  font-weight: bold;
+}
+table.docx_-61 td.last-col {
+}
+table.docx_-61 td.last-col {
+  border-top: 1.00pt solid #F79646;
+  border-left: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+  border-right: 1.00pt solid #F79646;
+}
+table.docx_-61 td.odd-col {
+}
+table.docx_-61 td.odd-col {
+  border-top: 1.00pt solid #F79646;
+  border-left: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+  border-right: 1.00pt solid #F79646;
+  background-color: #FDE4D0;
+}
+table.docx_-61 tr.odd-row {
+}
+table.docx_-61 tr.odd-row {
+  border-top: 1.00pt solid #F79646;
+  border-left: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+  border-right: 1.00pt solid #F79646;
+  background-color: #FDE4D0;
+}
+table.docx_-61 tr.even-row {
+}
+table.docx_-61 tr.even-row {
+  border-top: 1.00pt solid #F79646;
+  border-left: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+  border-right: 1.00pt solid #F79646;
+}
+table.docx_11 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_11 td {
+  border-top: 1.00pt solid #404040;
+  border-left: 1.00pt solid #404040;
+  border-bottom: 1.00pt solid #404040;
+  border-right: 1.00pt solid #404040;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_11 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_11 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_11 tr.first-row td {
+}
+table.docx_11 tr.first-row td {
+  border-top: 1.00pt solid #404040;
+  border-left: 1.00pt solid #404040;
+  border-bottom: 1.00pt solid #404040;
+  border-right: 1.00pt solid #404040;
+  background-color: #000000;
+}
+table.docx_11 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_11 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_11 tr.last-row td {
+}
+table.docx_11 tr.last-row td {
+  border-top: 0.75pt double #404040;
+  border-left: 1.00pt solid #404040;
+  border-bottom: 1.00pt solid #404040;
+  border-right: 1.00pt solid #404040;
+}
+table.docx_11 td.first-col span {
+  font-weight: bold;
+}
+table.docx_11 td.last-col span {
+  font-weight: bold;
+}
+table.docx_11 td.odd-col {
+}
+table.docx_11 td.odd-col {
+  background-color: #C0C0C0;
+}
+table.docx_11 tr.odd-row {
+}
+table.docx_11 tr.odd-row {
+  background-color: #C0C0C0;
+}
+table.docx_11 tr.even-row {
+}
+table.docx_11 tr.even-row {
+}
+table.docx_1-1 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-1 td {
+  border-top: 1.00pt solid #7BA0CD;
+  border-left: 1.00pt solid #7BA0CD;
+  border-bottom: 1.00pt solid #7BA0CD;
+  border-right: 1.00pt solid #7BA0CD;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-1 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-1 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_1-1 tr.first-row td {
+}
+table.docx_1-1 tr.first-row td {
+  border-top: 1.00pt solid #7BA0CD;
+  border-left: 1.00pt solid #7BA0CD;
+  border-bottom: 1.00pt solid #7BA0CD;
+  border-right: 1.00pt solid #7BA0CD;
+  background-color: #4F81BD;
+}
+table.docx_1-1 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-1 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_1-1 tr.last-row td {
+}
+table.docx_1-1 tr.last-row td {
+  border-top: 0.75pt double #7BA0CD;
+  border-left: 1.00pt solid #7BA0CD;
+  border-bottom: 1.00pt solid #7BA0CD;
+  border-right: 1.00pt solid #7BA0CD;
+}
+table.docx_1-1 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-1 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-1 td.odd-col {
+}
+table.docx_1-1 td.odd-col {
+  background-color: #D3DFEE;
+}
+table.docx_1-1 tr.odd-row {
+}
+table.docx_1-1 tr.odd-row {
+  background-color: #D3DFEE;
+}
+table.docx_1-1 tr.even-row {
+}
+table.docx_1-1 tr.even-row {
+}
+table.docx_1-2 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-2 td {
+  border-top: 1.00pt solid #CF7B79;
+  border-left: 1.00pt solid #CF7B79;
+  border-bottom: 1.00pt solid #CF7B79;
+  border-right: 1.00pt solid #CF7B79;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-2 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-2 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_1-2 tr.first-row td {
+}
+table.docx_1-2 tr.first-row td {
+  border-top: 1.00pt solid #CF7B79;
+  border-left: 1.00pt solid #CF7B79;
+  border-bottom: 1.00pt solid #CF7B79;
+  border-right: 1.00pt solid #CF7B79;
+  background-color: #C0504D;
+}
+table.docx_1-2 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-2 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_1-2 tr.last-row td {
+}
+table.docx_1-2 tr.last-row td {
+  border-top: 0.75pt double #CF7B79;
+  border-left: 1.00pt solid #CF7B79;
+  border-bottom: 1.00pt solid #CF7B79;
+  border-right: 1.00pt solid #CF7B79;
+}
+table.docx_1-2 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-2 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-2 td.odd-col {
+}
+table.docx_1-2 td.odd-col {
+  background-color: #EFD3D2;
+}
+table.docx_1-2 tr.odd-row {
+}
+table.docx_1-2 tr.odd-row {
+  background-color: #EFD3D2;
+}
+table.docx_1-2 tr.even-row {
+}
+table.docx_1-2 tr.even-row {
+}
+table.docx_1-3 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-3 td {
+  border-top: 1.00pt solid #B3CC82;
+  border-left: 1.00pt solid #B3CC82;
+  border-bottom: 1.00pt solid #B3CC82;
+  border-right: 1.00pt solid #B3CC82;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-3 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-3 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_1-3 tr.first-row td {
+}
+table.docx_1-3 tr.first-row td {
+  border-top: 1.00pt solid #B3CC82;
+  border-left: 1.00pt solid #B3CC82;
+  border-bottom: 1.00pt solid #B3CC82;
+  border-right: 1.00pt solid #B3CC82;
+  background-color: #9BBB59;
+}
+table.docx_1-3 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-3 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_1-3 tr.last-row td {
+}
+table.docx_1-3 tr.last-row td {
+  border-top: 0.75pt double #B3CC82;
+  border-left: 1.00pt solid #B3CC82;
+  border-bottom: 1.00pt solid #B3CC82;
+  border-right: 1.00pt solid #B3CC82;
+}
+table.docx_1-3 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-3 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-3 td.odd-col {
+}
+table.docx_1-3 td.odd-col {
+  background-color: #E6EED5;
+}
+table.docx_1-3 tr.odd-row {
+}
+table.docx_1-3 tr.odd-row {
+  background-color: #E6EED5;
+}
+table.docx_1-3 tr.even-row {
+}
+table.docx_1-3 tr.even-row {
+}
+table.docx_1-4 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-4 td {
+  border-top: 1.00pt solid #9F8AB9;
+  border-left: 1.00pt solid #9F8AB9;
+  border-bottom: 1.00pt solid #9F8AB9;
+  border-right: 1.00pt solid #9F8AB9;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-4 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-4 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_1-4 tr.first-row td {
+}
+table.docx_1-4 tr.first-row td {
+  border-top: 1.00pt solid #9F8AB9;
+  border-left: 1.00pt solid #9F8AB9;
+  border-bottom: 1.00pt solid #9F8AB9;
+  border-right: 1.00pt solid #9F8AB9;
+  background-color: #8064A2;
+}
+table.docx_1-4 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-4 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_1-4 tr.last-row td {
+}
+table.docx_1-4 tr.last-row td {
+  border-top: 0.75pt double #9F8AB9;
+  border-left: 1.00pt solid #9F8AB9;
+  border-bottom: 1.00pt solid #9F8AB9;
+  border-right: 1.00pt solid #9F8AB9;
+}
+table.docx_1-4 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-4 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-4 td.odd-col {
+}
+table.docx_1-4 td.odd-col {
+  background-color: #DFD8E8;
+}
+table.docx_1-4 tr.odd-row {
+}
+table.docx_1-4 tr.odd-row {
+  background-color: #DFD8E8;
+}
+table.docx_1-4 tr.even-row {
+}
+table.docx_1-4 tr.even-row {
+}
+table.docx_1-5 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-5 td {
+  border-top: 1.00pt solid #78C0D4;
+  border-left: 1.00pt solid #78C0D4;
+  border-bottom: 1.00pt solid #78C0D4;
+  border-right: 1.00pt solid #78C0D4;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-5 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-5 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_1-5 tr.first-row td {
+}
+table.docx_1-5 tr.first-row td {
+  border-top: 1.00pt solid #78C0D4;
+  border-left: 1.00pt solid #78C0D4;
+  border-bottom: 1.00pt solid #78C0D4;
+  border-right: 1.00pt solid #78C0D4;
+  background-color: #4BACC6;
+}
+table.docx_1-5 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-5 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_1-5 tr.last-row td {
+}
+table.docx_1-5 tr.last-row td {
+  border-top: 0.75pt double #78C0D4;
+  border-left: 1.00pt solid #78C0D4;
+  border-bottom: 1.00pt solid #78C0D4;
+  border-right: 1.00pt solid #78C0D4;
+}
+table.docx_1-5 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-5 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-5 td.odd-col {
+}
+table.docx_1-5 td.odd-col {
+  background-color: #D2EAF1;
+}
+table.docx_1-5 tr.odd-row {
+}
+table.docx_1-5 tr.odd-row {
+  background-color: #D2EAF1;
+}
+table.docx_1-5 tr.even-row {
+}
+table.docx_1-5 tr.even-row {
+}
+table.docx_1-6 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-6 td {
+  border-top: 1.00pt solid #F9B074;
+  border-left: 1.00pt solid #F9B074;
+  border-bottom: 1.00pt solid #F9B074;
+  border-right: 1.00pt solid #F9B074;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-6 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-6 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_1-6 tr.first-row td {
+}
+table.docx_1-6 tr.first-row td {
+  border-top: 1.00pt solid #F9B074;
+  border-left: 1.00pt solid #F9B074;
+  border-bottom: 1.00pt solid #F9B074;
+  border-right: 1.00pt solid #F9B074;
+  background-color: #F79646;
+}
+table.docx_1-6 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-6 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_1-6 tr.last-row td {
+}
+table.docx_1-6 tr.last-row td {
+  border-top: 0.75pt double #F9B074;
+  border-left: 1.00pt solid #F9B074;
+  border-bottom: 1.00pt solid #F9B074;
+  border-right: 1.00pt solid #F9B074;
+}
+table.docx_1-6 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-6 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-6 td.odd-col {
+}
+table.docx_1-6 td.odd-col {
+  background-color: #FDE4D0;
+}
+table.docx_1-6 tr.odd-row {
+}
+table.docx_1-6 tr.odd-row {
+  background-color: #FDE4D0;
+}
+table.docx_1-6 tr.even-row {
+}
+table.docx_1-6 tr.even-row {
+}
+table.docx_27 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_27 td {
+  border-top: 2.25pt solid black;
+  border-bottom: 2.25pt solid black;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_27 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_27 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_27 tr.first-row td {
+}
+table.docx_27 tr.first-row td {
+  border-top: 2.25pt solid black;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_27 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_27 tr.last-row td span {
+  color: black;
+}
+table.docx_27 tr.last-row td {
+}
+table.docx_27 tr.last-row td {
+  border-top: 0.75pt double black;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_27 td.first-col span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_27 td.first-col {
+}
+table.docx_27 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_27 td.last-col span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_27 td.last-col {
+}
+table.docx_27 td.last-col {
+  border-left: none;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_27 td.odd-col {
+}
+table.docx_27 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #D8D8D8;
+}
+table.docx_27 tr.odd-row {
+}
+table.docx_27 tr.odd-row {
+  background-color: #D8D8D8;
+}
+table.docx_2-1 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-1 td {
+  border-top: 2.25pt solid black;
+  border-bottom: 2.25pt solid black;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-1 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-1 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-1 tr.first-row td {
+}
+table.docx_2-1 tr.first-row td {
+  border-top: 2.25pt solid black;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #4F81BD;
+}
+table.docx_2-1 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-1 tr.last-row td span {
+  color: black;
+}
+table.docx_2-1 tr.last-row td {
+}
+table.docx_2-1 tr.last-row td {
+  border-top: 0.75pt double black;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-1 td.first-col span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-1 td.first-col {
+}
+table.docx_2-1 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #4F81BD;
+}
+table.docx_2-1 td.last-col span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-1 td.last-col {
+}
+table.docx_2-1 td.last-col {
+  border-left: none;
+  border-right: none;
+  background-color: #4F81BD;
+}
+table.docx_2-1 td.odd-col {
+}
+table.docx_2-1 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #D8D8D8;
+}
+table.docx_2-1 tr.odd-row {
+}
+table.docx_2-1 tr.odd-row {
+  background-color: #D8D8D8;
+}
+table.docx_2-2 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-2 td {
+  border-top: 2.25pt solid black;
+  border-bottom: 2.25pt solid black;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-2 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-2 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-2 tr.first-row td {
+}
+table.docx_2-2 tr.first-row td {
+  border-top: 2.25pt solid black;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #C0504D;
+}
+table.docx_2-2 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-2 tr.last-row td span {
+  color: black;
+}
+table.docx_2-2 tr.last-row td {
+}
+table.docx_2-2 tr.last-row td {
+  border-top: 0.75pt double black;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-2 td.first-col span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-2 td.first-col {
+}
+table.docx_2-2 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #C0504D;
+}
+table.docx_2-2 td.last-col span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-2 td.last-col {
+}
+table.docx_2-2 td.last-col {
+  border-left: none;
+  border-right: none;
+  background-color: #C0504D;
+}
+table.docx_2-2 td.odd-col {
+}
+table.docx_2-2 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #D8D8D8;
+}
+table.docx_2-2 tr.odd-row {
+}
+table.docx_2-2 tr.odd-row {
+  background-color: #D8D8D8;
+}
+table.docx_2-3 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-3 td {
+  border-top: 2.25pt solid black;
+  border-bottom: 2.25pt solid black;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-3 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-3 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-3 tr.first-row td {
+}
+table.docx_2-3 tr.first-row td {
+  border-top: 2.25pt solid black;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #9BBB59;
+}
+table.docx_2-3 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-3 tr.last-row td span {
+  color: black;
+}
+table.docx_2-3 tr.last-row td {
+}
+table.docx_2-3 tr.last-row td {
+  border-top: 0.75pt double black;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-3 td.first-col span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-3 td.first-col {
+}
+table.docx_2-3 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #9BBB59;
+}
+table.docx_2-3 td.last-col span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-3 td.last-col {
+}
+table.docx_2-3 td.last-col {
+  border-left: none;
+  border-right: none;
+  background-color: #9BBB59;
+}
+table.docx_2-3 td.odd-col {
+}
+table.docx_2-3 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #D8D8D8;
+}
+table.docx_2-3 tr.odd-row {
+}
+table.docx_2-3 tr.odd-row {
+  background-color: #D8D8D8;
+}
+table.docx_2-4 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-4 td {
+  border-top: 2.25pt solid black;
+  border-bottom: 2.25pt solid black;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-4 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-4 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-4 tr.first-row td {
+}
+table.docx_2-4 tr.first-row td {
+  border-top: 2.25pt solid black;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #8064A2;
+}
+table.docx_2-4 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-4 tr.last-row td span {
+  color: black;
+}
+table.docx_2-4 tr.last-row td {
+}
+table.docx_2-4 tr.last-row td {
+  border-top: 0.75pt double black;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-4 td.first-col span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-4 td.first-col {
+}
+table.docx_2-4 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #8064A2;
+}
+table.docx_2-4 td.last-col span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-4 td.last-col {
+}
+table.docx_2-4 td.last-col {
+  border-left: none;
+  border-right: none;
+  background-color: #8064A2;
+}
+table.docx_2-4 td.odd-col {
+}
+table.docx_2-4 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #D8D8D8;
+}
+table.docx_2-4 tr.odd-row {
+}
+table.docx_2-4 tr.odd-row {
+  background-color: #D8D8D8;
+}
+table.docx_2-5 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-5 td {
+  border-top: 2.25pt solid black;
+  border-bottom: 2.25pt solid black;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-5 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-5 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-5 tr.first-row td {
+}
+table.docx_2-5 tr.first-row td {
+  border-top: 2.25pt solid black;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #4BACC6;
+}
+table.docx_2-5 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-5 tr.last-row td span {
+  color: black;
+}
+table.docx_2-5 tr.last-row td {
+}
+table.docx_2-5 tr.last-row td {
+  border-top: 0.75pt double black;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-5 td.first-col span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-5 td.first-col {
+}
+table.docx_2-5 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #4BACC6;
+}
+table.docx_2-5 td.last-col span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-5 td.last-col {
+}
+table.docx_2-5 td.last-col {
+  border-left: none;
+  border-right: none;
+  background-color: #4BACC6;
+}
+table.docx_2-5 td.odd-col {
+}
+table.docx_2-5 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #D8D8D8;
+}
+table.docx_2-5 tr.odd-row {
+}
+table.docx_2-5 tr.odd-row {
+  background-color: #D8D8D8;
+}
+table.docx_2-6 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-6 td {
+  border-top: 2.25pt solid black;
+  border-bottom: 2.25pt solid black;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-6 tr.first-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-6 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-6 tr.first-row td {
+}
+table.docx_2-6 tr.first-row td {
+  border-top: 2.25pt solid black;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #F79646;
+}
+table.docx_2-6 tr.last-row td p {
+  margin-top: 0.00pt;
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-6 tr.last-row td span {
+  color: black;
+}
+table.docx_2-6 tr.last-row td {
+}
+table.docx_2-6 tr.last-row td {
+  border-top: 0.75pt double black;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-6 td.first-col span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-6 td.first-col {
+}
+table.docx_2-6 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: 2.25pt solid black;
+  border-right: none;
+  background-color: #F79646;
+}
+table.docx_2-6 td.last-col span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_2-6 td.last-col {
+}
+table.docx_2-6 td.last-col {
+  border-left: none;
+  border-right: none;
+  background-color: #F79646;
+}
+table.docx_2-6 td.odd-col {
+}
+table.docx_2-6 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #D8D8D8;
+}
+table.docx_2-6 tr.odd-row {
+}
+table.docx_2-6 tr.odd-row {
+  background-color: #D8D8D8;
+}
+table.docx_12 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_12 span {
+  color: #000000;
+}
+table.docx_12 td {
+  border-top: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_12 tr.first-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+}
+table.docx_12 tr.first-row td {
+}
+table.docx_12 tr.first-row td {
+  border-top: none;
+  border-bottom: 1.00pt solid #000000;
+}
+table.docx_12 tr.last-row td span {
+  font-weight: bold;
+  color: #1F497D;
+}
+table.docx_12 tr.last-row td {
+}
+table.docx_12 tr.last-row td {
+  border-top: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+}
+table.docx_12 td.first-col span {
+  font-weight: bold;
+}
+table.docx_12 td.last-col span {
+  font-weight: bold;
+}
+table.docx_12 td.last-col {
+}
+table.docx_12 td.last-col {
+  border-top: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+}
+table.docx_12 td.odd-col {
+}
+table.docx_12 td.odd-col {
+  background-color: #C0C0C0;
+}
+table.docx_12 tr.odd-row {
+}
+table.docx_12 tr.odd-row {
+  background-color: #C0C0C0;
+}
+table.docx_1-10 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-10 span {
+  color: #000000;
+}
+table.docx_1-10 td {
+  border-top: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-10 tr.first-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+}
+table.docx_1-10 tr.first-row td {
+}
+table.docx_1-10 tr.first-row td {
+  border-top: none;
+  border-bottom: 1.00pt solid #4F81BD;
+}
+table.docx_1-10 tr.last-row td span {
+  font-weight: bold;
+  color: #1F497D;
+}
+table.docx_1-10 tr.last-row td {
+}
+table.docx_1-10 tr.last-row td {
+  border-top: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+}
+table.docx_1-10 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-10 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-10 td.last-col {
+}
+table.docx_1-10 td.last-col {
+  border-top: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+}
+table.docx_1-10 td.odd-col {
+}
+table.docx_1-10 td.odd-col {
+  background-color: #D3DFEE;
+}
+table.docx_1-10 tr.odd-row {
+}
+table.docx_1-10 tr.odd-row {
+  background-color: #D3DFEE;
+}
+table.docx_1-20 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-20 span {
+  color: #000000;
+}
+table.docx_1-20 td {
+  border-top: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-20 tr.first-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+}
+table.docx_1-20 tr.first-row td {
+}
+table.docx_1-20 tr.first-row td {
+  border-top: none;
+  border-bottom: 1.00pt solid #C0504D;
+}
+table.docx_1-20 tr.last-row td span {
+  font-weight: bold;
+  color: #1F497D;
+}
+table.docx_1-20 tr.last-row td {
+}
+table.docx_1-20 tr.last-row td {
+  border-top: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+}
+table.docx_1-20 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-20 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-20 td.last-col {
+}
+table.docx_1-20 td.last-col {
+  border-top: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+}
+table.docx_1-20 td.odd-col {
+}
+table.docx_1-20 td.odd-col {
+  background-color: #EFD3D2;
+}
+table.docx_1-20 tr.odd-row {
+}
+table.docx_1-20 tr.odd-row {
+  background-color: #EFD3D2;
+}
+table.docx_1-30 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-30 span {
+  color: #000000;
+}
+table.docx_1-30 td {
+  border-top: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-30 tr.first-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+}
+table.docx_1-30 tr.first-row td {
+}
+table.docx_1-30 tr.first-row td {
+  border-top: none;
+  border-bottom: 1.00pt solid #9BBB59;
+}
+table.docx_1-30 tr.last-row td span {
+  font-weight: bold;
+  color: #1F497D;
+}
+table.docx_1-30 tr.last-row td {
+}
+table.docx_1-30 tr.last-row td {
+  border-top: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+}
+table.docx_1-30 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-30 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-30 td.last-col {
+}
+table.docx_1-30 td.last-col {
+  border-top: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+}
+table.docx_1-30 td.odd-col {
+}
+table.docx_1-30 td.odd-col {
+  background-color: #E6EED5;
+}
+table.docx_1-30 tr.odd-row {
+}
+table.docx_1-30 tr.odd-row {
+  background-color: #E6EED5;
+}
+table.docx_1-40 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-40 span {
+  color: #000000;
+}
+table.docx_1-40 td {
+  border-top: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-40 tr.first-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+}
+table.docx_1-40 tr.first-row td {
+}
+table.docx_1-40 tr.first-row td {
+  border-top: none;
+  border-bottom: 1.00pt solid #8064A2;
+}
+table.docx_1-40 tr.last-row td span {
+  font-weight: bold;
+  color: #1F497D;
+}
+table.docx_1-40 tr.last-row td {
+}
+table.docx_1-40 tr.last-row td {
+  border-top: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+}
+table.docx_1-40 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-40 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-40 td.last-col {
+}
+table.docx_1-40 td.last-col {
+  border-top: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+}
+table.docx_1-40 td.odd-col {
+}
+table.docx_1-40 td.odd-col {
+  background-color: #DFD8E8;
+}
+table.docx_1-40 tr.odd-row {
+}
+table.docx_1-40 tr.odd-row {
+  background-color: #DFD8E8;
+}
+table.docx_1-50 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-50 span {
+  color: #000000;
+}
+table.docx_1-50 td {
+  border-top: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-50 tr.first-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+}
+table.docx_1-50 tr.first-row td {
+}
+table.docx_1-50 tr.first-row td {
+  border-top: none;
+  border-bottom: 1.00pt solid #4BACC6;
+}
+table.docx_1-50 tr.last-row td span {
+  font-weight: bold;
+  color: #1F497D;
+}
+table.docx_1-50 tr.last-row td {
+}
+table.docx_1-50 tr.last-row td {
+  border-top: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+}
+table.docx_1-50 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-50 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-50 td.last-col {
+}
+table.docx_1-50 td.last-col {
+  border-top: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+}
+table.docx_1-50 td.odd-col {
+}
+table.docx_1-50 td.odd-col {
+  background-color: #D2EAF1;
+}
+table.docx_1-50 tr.odd-row {
+}
+table.docx_1-50 tr.odd-row {
+  background-color: #D2EAF1;
+}
+table.docx_1-60 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-60 span {
+  color: #000000;
+}
+table.docx_1-60 td {
+  border-top: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-60 tr.first-row td span {
+  font-family: var(--docx-majorHAnsi-font);
+}
+table.docx_1-60 tr.first-row td {
+}
+table.docx_1-60 tr.first-row td {
+  border-top: none;
+  border-bottom: 1.00pt solid #F79646;
+}
+table.docx_1-60 tr.last-row td span {
+  font-weight: bold;
+  color: #1F497D;
+}
+table.docx_1-60 tr.last-row td {
+}
+table.docx_1-60 tr.last-row td {
+  border-top: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+}
+table.docx_1-60 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-60 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-60 td.last-col {
+}
+table.docx_1-60 td.last-col {
+  border-top: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+}
+table.docx_1-60 td.odd-col {
+}
+table.docx_1-60 td.odd-col {
+  background-color: #FDE4D0;
+}
+table.docx_1-60 tr.odd-row {
+}
+table.docx_1-60 tr.odd-row {
+  background-color: #FDE4D0;
+}
+table.docx_28 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_28 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #000000;
+}
+table.docx_28 td {
+  border-top: 1.00pt solid #000000;
+  border-left: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+  border-right: 1.00pt solid #000000;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_28 tr.first-row td span {
+  min-height: 12.00pt;
+  font-size: 12.00pt;
+}
+table.docx_28 tr.first-row td {
+}
+table.docx_28 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 3.00pt solid #000000;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_28 tr.last-row td {
+}
+table.docx_28 tr.last-row td {
+  border-top: 1.00pt solid #000000;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_28 td.first-col {
+}
+table.docx_28 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: 1.00pt solid #000000;
+  background-color: #FFFFFF;
+}
+table.docx_28 td.last-col {
+}
+table.docx_28 td.last-col {
+  border-top: none;
+  border-left: 1.00pt solid #000000;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_28 td.odd-col {
+}
+table.docx_28 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #C0C0C0;
+}
+table.docx_28 tr.odd-row {
+}
+table.docx_28 tr.odd-row {
+  border-top: none;
+  border-bottom: none;
+  background-color: #C0C0C0;
+}
+table.docx_2-10 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-10 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #000000;
+}
+table.docx_2-10 td {
+  border-top: 1.00pt solid #4F81BD;
+  border-left: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+  border-right: 1.00pt solid #4F81BD;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-10 tr.first-row td span {
+  min-height: 12.00pt;
+  font-size: 12.00pt;
+}
+table.docx_2-10 tr.first-row td {
+}
+table.docx_2-10 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 3.00pt solid #4F81BD;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-10 tr.last-row td {
+}
+table.docx_2-10 tr.last-row td {
+  border-top: 1.00pt solid #4F81BD;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-10 td.first-col {
+}
+table.docx_2-10 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: 1.00pt solid #4F81BD;
+  background-color: #FFFFFF;
+}
+table.docx_2-10 td.last-col {
+}
+table.docx_2-10 td.last-col {
+  border-top: none;
+  border-left: 1.00pt solid #4F81BD;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-10 td.odd-col {
+}
+table.docx_2-10 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #D3DFEE;
+}
+table.docx_2-10 tr.odd-row {
+}
+table.docx_2-10 tr.odd-row {
+  border-top: none;
+  border-bottom: none;
+  background-color: #D3DFEE;
+}
+table.docx_2-20 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-20 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #000000;
+}
+table.docx_2-20 td {
+  border-top: 1.00pt solid #C0504D;
+  border-left: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+  border-right: 1.00pt solid #C0504D;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-20 tr.first-row td span {
+  min-height: 12.00pt;
+  font-size: 12.00pt;
+}
+table.docx_2-20 tr.first-row td {
+}
+table.docx_2-20 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 3.00pt solid #C0504D;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-20 tr.last-row td {
+}
+table.docx_2-20 tr.last-row td {
+  border-top: 1.00pt solid #C0504D;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-20 td.first-col {
+}
+table.docx_2-20 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: 1.00pt solid #C0504D;
+  background-color: #FFFFFF;
+}
+table.docx_2-20 td.last-col {
+}
+table.docx_2-20 td.last-col {
+  border-top: none;
+  border-left: 1.00pt solid #C0504D;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-20 td.odd-col {
+}
+table.docx_2-20 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #EFD3D2;
+}
+table.docx_2-20 tr.odd-row {
+}
+table.docx_2-20 tr.odd-row {
+  border-top: none;
+  border-bottom: none;
+  background-color: #EFD3D2;
+}
+table.docx_2-30 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-30 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #000000;
+}
+table.docx_2-30 td {
+  border-top: 1.00pt solid #9BBB59;
+  border-left: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+  border-right: 1.00pt solid #9BBB59;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-30 tr.first-row td span {
+  min-height: 12.00pt;
+  font-size: 12.00pt;
+}
+table.docx_2-30 tr.first-row td {
+}
+table.docx_2-30 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 3.00pt solid #9BBB59;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-30 tr.last-row td {
+}
+table.docx_2-30 tr.last-row td {
+  border-top: 1.00pt solid #9BBB59;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-30 td.first-col {
+}
+table.docx_2-30 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: 1.00pt solid #9BBB59;
+  background-color: #FFFFFF;
+}
+table.docx_2-30 td.last-col {
+}
+table.docx_2-30 td.last-col {
+  border-top: none;
+  border-left: 1.00pt solid #9BBB59;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-30 td.odd-col {
+}
+table.docx_2-30 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #E6EED5;
+}
+table.docx_2-30 tr.odd-row {
+}
+table.docx_2-30 tr.odd-row {
+  border-top: none;
+  border-bottom: none;
+  background-color: #E6EED5;
+}
+table.docx_2-40 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-40 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #000000;
+}
+table.docx_2-40 td {
+  border-top: 1.00pt solid #8064A2;
+  border-left: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+  border-right: 1.00pt solid #8064A2;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-40 tr.first-row td span {
+  min-height: 12.00pt;
+  font-size: 12.00pt;
+}
+table.docx_2-40 tr.first-row td {
+}
+table.docx_2-40 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 3.00pt solid #8064A2;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-40 tr.last-row td {
+}
+table.docx_2-40 tr.last-row td {
+  border-top: 1.00pt solid #8064A2;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-40 td.first-col {
+}
+table.docx_2-40 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: 1.00pt solid #8064A2;
+  background-color: #FFFFFF;
+}
+table.docx_2-40 td.last-col {
+}
+table.docx_2-40 td.last-col {
+  border-top: none;
+  border-left: 1.00pt solid #8064A2;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-40 td.odd-col {
+}
+table.docx_2-40 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #DFD8E8;
+}
+table.docx_2-40 tr.odd-row {
+}
+table.docx_2-40 tr.odd-row {
+  border-top: none;
+  border-bottom: none;
+  background-color: #DFD8E8;
+}
+table.docx_2-50 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-50 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #000000;
+}
+table.docx_2-50 td {
+  border-top: 1.00pt solid #4BACC6;
+  border-left: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+  border-right: 1.00pt solid #4BACC6;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-50 tr.first-row td span {
+  min-height: 12.00pt;
+  font-size: 12.00pt;
+}
+table.docx_2-50 tr.first-row td {
+}
+table.docx_2-50 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 3.00pt solid #4BACC6;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-50 tr.last-row td {
+}
+table.docx_2-50 tr.last-row td {
+  border-top: 1.00pt solid #4BACC6;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-50 td.first-col {
+}
+table.docx_2-50 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: 1.00pt solid #4BACC6;
+  background-color: #FFFFFF;
+}
+table.docx_2-50 td.last-col {
+}
+table.docx_2-50 td.last-col {
+  border-top: none;
+  border-left: 1.00pt solid #4BACC6;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-50 td.odd-col {
+}
+table.docx_2-50 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #D2EAF1;
+}
+table.docx_2-50 tr.odd-row {
+}
+table.docx_2-50 tr.odd-row {
+  border-top: none;
+  border-bottom: none;
+  background-color: #D2EAF1;
+}
+table.docx_2-60 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-60 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #000000;
+}
+table.docx_2-60 td {
+  border-top: 1.00pt solid #F79646;
+  border-left: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+  border-right: 1.00pt solid #F79646;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-60 tr.first-row td span {
+  min-height: 12.00pt;
+  font-size: 12.00pt;
+}
+table.docx_2-60 tr.first-row td {
+}
+table.docx_2-60 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 3.00pt solid #F79646;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-60 tr.last-row td {
+}
+table.docx_2-60 tr.last-row td {
+  border-top: 1.00pt solid #F79646;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-60 td.first-col {
+}
+table.docx_2-60 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: 1.00pt solid #F79646;
+  background-color: #FFFFFF;
+}
+table.docx_2-60 td.last-col {
+}
+table.docx_2-60 td.last-col {
+  border-top: none;
+  border-left: 1.00pt solid #F79646;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-60 td.odd-col {
+}
+table.docx_2-60 td.odd-col {
+  border-left: none;
+  border-right: none;
+  background-color: #FDE4D0;
+}
+table.docx_2-60 tr.odd-row {
+}
+table.docx_2-60 tr.odd-row {
+  border-top: none;
+  border-bottom: none;
+  background-color: #FDE4D0;
+}
+table.docx_13 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_13 td {
+  border-top: 1.00pt solid #404040;
+  border-left: 1.00pt solid #404040;
+  border-bottom: 1.00pt solid #404040;
+  border-right: 1.00pt solid #404040;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_13 td {
+  background-color: #C0C0C0;
+}
+table.docx_13 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_13 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_13 tr.last-row td {
+}
+table.docx_13 tr.last-row td {
+  border-top: 2.25pt solid #404040;
+}
+table.docx_13 td.first-col span {
+  font-weight: bold;
+}
+table.docx_13 td.last-col span {
+  font-weight: bold;
+}
+table.docx_13 td.odd-col {
+}
+table.docx_13 td.odd-col {
+  background-color: #808080;
+}
+table.docx_13 tr.odd-row {
+}
+table.docx_13 tr.odd-row {
+  background-color: #808080;
+}
+table.docx_1-11 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-11 td {
+  border-top: 1.00pt solid #7BA0CD;
+  border-left: 1.00pt solid #7BA0CD;
+  border-bottom: 1.00pt solid #7BA0CD;
+  border-right: 1.00pt solid #7BA0CD;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-11 td {
+  background-color: #D3DFEE;
+}
+table.docx_1-11 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_1-11 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_1-11 tr.last-row td {
+}
+table.docx_1-11 tr.last-row td {
+  border-top: 2.25pt solid #7BA0CD;
+}
+table.docx_1-11 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-11 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-11 td.odd-col {
+}
+table.docx_1-11 td.odd-col {
+  background-color: #A7BFDE;
+}
+table.docx_1-11 tr.odd-row {
+}
+table.docx_1-11 tr.odd-row {
+  background-color: #A7BFDE;
+}
+table.docx_1-21 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-21 td {
+  border-top: 1.00pt solid #CF7B79;
+  border-left: 1.00pt solid #CF7B79;
+  border-bottom: 1.00pt solid #CF7B79;
+  border-right: 1.00pt solid #CF7B79;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-21 td {
+  background-color: #EFD3D2;
+}
+table.docx_1-21 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_1-21 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_1-21 tr.last-row td {
+}
+table.docx_1-21 tr.last-row td {
+  border-top: 2.25pt solid #CF7B79;
+}
+table.docx_1-21 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-21 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-21 td.odd-col {
+}
+table.docx_1-21 td.odd-col {
+  background-color: #DFA7A6;
+}
+table.docx_1-21 tr.odd-row {
+}
+table.docx_1-21 tr.odd-row {
+  background-color: #DFA7A6;
+}
+table.docx_1-31 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-31 td {
+  border-top: 1.00pt solid #B3CC82;
+  border-left: 1.00pt solid #B3CC82;
+  border-bottom: 1.00pt solid #B3CC82;
+  border-right: 1.00pt solid #B3CC82;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-31 td {
+  background-color: #E6EED5;
+}
+table.docx_1-31 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_1-31 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_1-31 tr.last-row td {
+}
+table.docx_1-31 tr.last-row td {
+  border-top: 2.25pt solid #B3CC82;
+}
+table.docx_1-31 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-31 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-31 td.odd-col {
+}
+table.docx_1-31 td.odd-col {
+  background-color: #CDDDAC;
+}
+table.docx_1-31 tr.odd-row {
+}
+table.docx_1-31 tr.odd-row {
+  background-color: #CDDDAC;
+}
+table.docx_1-41 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-41 td {
+  border-top: 1.00pt solid #9F8AB9;
+  border-left: 1.00pt solid #9F8AB9;
+  border-bottom: 1.00pt solid #9F8AB9;
+  border-right: 1.00pt solid #9F8AB9;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-41 td {
+  background-color: #DFD8E8;
+}
+table.docx_1-41 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_1-41 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_1-41 tr.last-row td {
+}
+table.docx_1-41 tr.last-row td {
+  border-top: 2.25pt solid #9F8AB9;
+}
+table.docx_1-41 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-41 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-41 td.odd-col {
+}
+table.docx_1-41 td.odd-col {
+  background-color: #BFB1D0;
+}
+table.docx_1-41 tr.odd-row {
+}
+table.docx_1-41 tr.odd-row {
+  background-color: #BFB1D0;
+}
+table.docx_1-51 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-51 td {
+  border-top: 1.00pt solid #78C0D4;
+  border-left: 1.00pt solid #78C0D4;
+  border-bottom: 1.00pt solid #78C0D4;
+  border-right: 1.00pt solid #78C0D4;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-51 td {
+  background-color: #D2EAF1;
+}
+table.docx_1-51 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_1-51 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_1-51 tr.last-row td {
+}
+table.docx_1-51 tr.last-row td {
+  border-top: 2.25pt solid #78C0D4;
+}
+table.docx_1-51 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-51 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-51 td.odd-col {
+}
+table.docx_1-51 td.odd-col {
+  background-color: #A5D5E2;
+}
+table.docx_1-51 tr.odd-row {
+}
+table.docx_1-51 tr.odd-row {
+  background-color: #A5D5E2;
+}
+table.docx_1-61 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_1-61 td {
+  border-top: 1.00pt solid #F9B074;
+  border-left: 1.00pt solid #F9B074;
+  border-bottom: 1.00pt solid #F9B074;
+  border-right: 1.00pt solid #F9B074;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_1-61 td {
+  background-color: #FDE4D0;
+}
+table.docx_1-61 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_1-61 tr.last-row td span {
+  font-weight: bold;
+}
+table.docx_1-61 tr.last-row td {
+}
+table.docx_1-61 tr.last-row td {
+  border-top: 2.25pt solid #F9B074;
+}
+table.docx_1-61 td.first-col span {
+  font-weight: bold;
+}
+table.docx_1-61 td.last-col span {
+  font-weight: bold;
+}
+table.docx_1-61 td.odd-col {
+}
+table.docx_1-61 td.odd-col {
+  background-color: #FBCAA2;
+}
+table.docx_1-61 tr.odd-row {
+}
+table.docx_1-61 tr.odd-row {
+  background-color: #FBCAA2;
+}
+table.docx_29 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_29 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #000000;
+}
+table.docx_29 td {
+  border-top: 1.00pt solid #000000;
+  border-left: 1.00pt solid #000000;
+  border-bottom: 1.00pt solid #000000;
+  border-right: 1.00pt solid #000000;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_29 td {
+  background-color: #C0C0C0;
+}
+table.docx_29 tr.first-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_29 tr.first-row td {
+}
+table.docx_29 tr.first-row td {
+  background-color: #E6E6E6;
+}
+table.docx_29 tr.last-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_29 tr.last-row td {
+}
+table.docx_29 tr.last-row td {
+  border-top: 1.50pt solid #000000;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_29 td.first-col span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_29 td.first-col {
+}
+table.docx_29 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_29 td.last-col span {
+  font-weight: normal;
+  color: #000000;
+}
+table.docx_29 td.last-col {
+}
+table.docx_29 td.last-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #CCCCCC;
+}
+table.docx_29 td.odd-col {
+}
+table.docx_29 td.odd-col {
+  background-color: #808080;
+}
+table.docx_29 tr.odd-row {
+}
+table.docx_29 tr.odd-row {
+  background-color: #808080;
+}
+table.docx_2-11 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-11 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #000000;
+}
+table.docx_2-11 td {
+  border-top: 1.00pt solid #4F81BD;
+  border-left: 1.00pt solid #4F81BD;
+  border-bottom: 1.00pt solid #4F81BD;
+  border-right: 1.00pt solid #4F81BD;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-11 td {
+  background-color: #D3DFEE;
+}
+table.docx_2-11 tr.first-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-11 tr.first-row td {
+}
+table.docx_2-11 tr.first-row td {
+  background-color: #EDF2F8;
+}
+table.docx_2-11 tr.last-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-11 tr.last-row td {
+}
+table.docx_2-11 tr.last-row td {
+  border-top: 1.50pt solid #000000;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-11 td.first-col span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-11 td.first-col {
+}
+table.docx_2-11 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-11 td.last-col span {
+  font-weight: normal;
+  color: #000000;
+}
+table.docx_2-11 td.last-col {
+}
+table.docx_2-11 td.last-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #DBE5F1;
+}
+table.docx_2-11 td.odd-col {
+}
+table.docx_2-11 td.odd-col {
+  background-color: #A7BFDE;
+}
+table.docx_2-11 tr.odd-row {
+}
+table.docx_2-11 tr.odd-row {
+  background-color: #A7BFDE;
+}
+table.docx_2-21 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-21 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #000000;
+}
+table.docx_2-21 td {
+  border-top: 1.00pt solid #C0504D;
+  border-left: 1.00pt solid #C0504D;
+  border-bottom: 1.00pt solid #C0504D;
+  border-right: 1.00pt solid #C0504D;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-21 td {
+  background-color: #EFD3D2;
+}
+table.docx_2-21 tr.first-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-21 tr.first-row td {
+}
+table.docx_2-21 tr.first-row td {
+  background-color: #F8EDED;
+}
+table.docx_2-21 tr.last-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-21 tr.last-row td {
+}
+table.docx_2-21 tr.last-row td {
+  border-top: 1.50pt solid #000000;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-21 td.first-col span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-21 td.first-col {
+}
+table.docx_2-21 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-21 td.last-col span {
+  font-weight: normal;
+  color: #000000;
+}
+table.docx_2-21 td.last-col {
+}
+table.docx_2-21 td.last-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #F2DBDB;
+}
+table.docx_2-21 td.odd-col {
+}
+table.docx_2-21 td.odd-col {
+  background-color: #DFA7A6;
+}
+table.docx_2-21 tr.odd-row {
+}
+table.docx_2-21 tr.odd-row {
+  background-color: #DFA7A6;
+}
+table.docx_2-31 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-31 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #000000;
+}
+table.docx_2-31 td {
+  border-top: 1.00pt solid #9BBB59;
+  border-left: 1.00pt solid #9BBB59;
+  border-bottom: 1.00pt solid #9BBB59;
+  border-right: 1.00pt solid #9BBB59;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-31 td {
+  background-color: #E6EED5;
+}
+table.docx_2-31 tr.first-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-31 tr.first-row td {
+}
+table.docx_2-31 tr.first-row td {
+  background-color: #F5F8EE;
+}
+table.docx_2-31 tr.last-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-31 tr.last-row td {
+}
+table.docx_2-31 tr.last-row td {
+  border-top: 1.50pt solid #000000;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-31 td.first-col span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-31 td.first-col {
+}
+table.docx_2-31 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-31 td.last-col span {
+  font-weight: normal;
+  color: #000000;
+}
+table.docx_2-31 td.last-col {
+}
+table.docx_2-31 td.last-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #EAF1DD;
+}
+table.docx_2-31 td.odd-col {
+}
+table.docx_2-31 td.odd-col {
+  background-color: #CDDDAC;
+}
+table.docx_2-31 tr.odd-row {
+}
+table.docx_2-31 tr.odd-row {
+  background-color: #CDDDAC;
+}
+table.docx_2-41 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-41 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #000000;
+}
+table.docx_2-41 td {
+  border-top: 1.00pt solid #8064A2;
+  border-left: 1.00pt solid #8064A2;
+  border-bottom: 1.00pt solid #8064A2;
+  border-right: 1.00pt solid #8064A2;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-41 td {
+  background-color: #DFD8E8;
+}
+table.docx_2-41 tr.first-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-41 tr.first-row td {
+}
+table.docx_2-41 tr.first-row td {
+  background-color: #F2EFF6;
+}
+table.docx_2-41 tr.last-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-41 tr.last-row td {
+}
+table.docx_2-41 tr.last-row td {
+  border-top: 1.50pt solid #000000;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-41 td.first-col span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-41 td.first-col {
+}
+table.docx_2-41 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-41 td.last-col span {
+  font-weight: normal;
+  color: #000000;
+}
+table.docx_2-41 td.last-col {
+}
+table.docx_2-41 td.last-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #E5DFEC;
+}
+table.docx_2-41 td.odd-col {
+}
+table.docx_2-41 td.odd-col {
+  background-color: #BFB1D0;
+}
+table.docx_2-41 tr.odd-row {
+}
+table.docx_2-41 tr.odd-row {
+  background-color: #BFB1D0;
+}
+table.docx_2-51 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-51 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #000000;
+}
+table.docx_2-51 td {
+  border-top: 1.00pt solid #4BACC6;
+  border-left: 1.00pt solid #4BACC6;
+  border-bottom: 1.00pt solid #4BACC6;
+  border-right: 1.00pt solid #4BACC6;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-51 td {
+  background-color: #D2EAF1;
+}
+table.docx_2-51 tr.first-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-51 tr.first-row td {
+}
+table.docx_2-51 tr.first-row td {
+  background-color: #EDF6F9;
+}
+table.docx_2-51 tr.last-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-51 tr.last-row td {
+}
+table.docx_2-51 tr.last-row td {
+  border-top: 1.50pt solid #000000;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-51 td.first-col span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-51 td.first-col {
+}
+table.docx_2-51 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-51 td.last-col span {
+  font-weight: normal;
+  color: #000000;
+}
+table.docx_2-51 td.last-col {
+}
+table.docx_2-51 td.last-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #DAEEF3;
+}
+table.docx_2-51 td.odd-col {
+}
+table.docx_2-51 td.odd-col {
+  background-color: #A5D5E2;
+}
+table.docx_2-51 tr.odd-row {
+}
+table.docx_2-51 tr.odd-row {
+  background-color: #A5D5E2;
+}
+table.docx_2-61 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_2-61 span {
+  font-family: var(--docx-majorHAnsi-font);
+  color: #000000;
+}
+table.docx_2-61 td {
+  border-top: 1.00pt solid #F79646;
+  border-left: 1.00pt solid #F79646;
+  border-bottom: 1.00pt solid #F79646;
+  border-right: 1.00pt solid #F79646;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_2-61 td {
+  background-color: #FDE4D0;
+}
+table.docx_2-61 tr.first-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-61 tr.first-row td {
+}
+table.docx_2-61 tr.first-row td {
+  background-color: #FEF4EC;
+}
+table.docx_2-61 tr.last-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-61 tr.last-row td {
+}
+table.docx_2-61 tr.last-row td {
+  border-top: 1.50pt solid #000000;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-61 td.first-col span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_2-61 td.first-col {
+}
+table.docx_2-61 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_2-61 td.last-col span {
+  font-weight: normal;
+  color: #000000;
+}
+table.docx_2-61 td.last-col {
+}
+table.docx_2-61 td.last-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FDE9D9;
+}
+table.docx_2-61 td.odd-col {
+}
+table.docx_2-61 td.odd-col {
+  background-color: #FBCAA2;
+}
+table.docx_2-61 tr.odd-row {
+}
+table.docx_2-61 tr.odd-row {
+  background-color: #FBCAA2;
+}
+table.docx_37 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_37 td {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_37 td {
+  background-color: #C0C0C0;
+}
+table.docx_37 tr.first-row td span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_37 tr.first-row td {
+}
+table.docx_37 tr.first-row td {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 3.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #000000;
+}
+table.docx_37 tr.last-row td span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_37 tr.last-row td {
+}
+table.docx_37 tr.last-row td {
+  border-top: 3.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #000000;
+}
+table.docx_37 td.first-col span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_37 td.first-col {
+}
+table.docx_37 td.first-col {
+  border-left: 1.00pt solid #FFFFFF;
+  border-right: 3.00pt solid #FFFFFF;
+  background-color: #000000;
+}
+table.docx_37 td.last-col span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_37 td.last-col {
+}
+table.docx_37 td.last-col {
+  border-top: none;
+  border-left: 3.00pt solid #FFFFFF;
+  border-bottom: none;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_37 td.odd-col {
+}
+table.docx_37 td.odd-col {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #808080;
+}
+table.docx_37 tr.odd-row {
+}
+table.docx_37 tr.odd-row {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #808080;
+}
+table.docx_3-1 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_3-1 td {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_3-1 td {
+  background-color: #D3DFEE;
+}
+table.docx_3-1 tr.first-row td span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-1 tr.first-row td {
+}
+table.docx_3-1 tr.first-row td {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 3.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #4F81BD;
+}
+table.docx_3-1 tr.last-row td span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-1 tr.last-row td {
+}
+table.docx_3-1 tr.last-row td {
+  border-top: 3.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #4F81BD;
+}
+table.docx_3-1 td.first-col span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-1 td.first-col {
+}
+table.docx_3-1 td.first-col {
+  border-left: 1.00pt solid #FFFFFF;
+  border-right: 3.00pt solid #FFFFFF;
+  background-color: #4F81BD;
+}
+table.docx_3-1 td.last-col span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-1 td.last-col {
+}
+table.docx_3-1 td.last-col {
+  border-top: none;
+  border-left: 3.00pt solid #FFFFFF;
+  border-bottom: none;
+  border-right: none;
+  background-color: #4F81BD;
+}
+table.docx_3-1 td.odd-col {
+}
+table.docx_3-1 td.odd-col {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #A7BFDE;
+}
+table.docx_3-1 tr.odd-row {
+}
+table.docx_3-1 tr.odd-row {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #A7BFDE;
+}
+table.docx_3-2 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_3-2 td {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_3-2 td {
+  background-color: #EFD3D2;
+}
+table.docx_3-2 tr.first-row td span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-2 tr.first-row td {
+}
+table.docx_3-2 tr.first-row td {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 3.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #C0504D;
+}
+table.docx_3-2 tr.last-row td span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-2 tr.last-row td {
+}
+table.docx_3-2 tr.last-row td {
+  border-top: 3.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #C0504D;
+}
+table.docx_3-2 td.first-col span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-2 td.first-col {
+}
+table.docx_3-2 td.first-col {
+  border-left: 1.00pt solid #FFFFFF;
+  border-right: 3.00pt solid #FFFFFF;
+  background-color: #C0504D;
+}
+table.docx_3-2 td.last-col span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-2 td.last-col {
+}
+table.docx_3-2 td.last-col {
+  border-top: none;
+  border-left: 3.00pt solid #FFFFFF;
+  border-bottom: none;
+  border-right: none;
+  background-color: #C0504D;
+}
+table.docx_3-2 td.odd-col {
+}
+table.docx_3-2 td.odd-col {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #DFA7A6;
+}
+table.docx_3-2 tr.odd-row {
+}
+table.docx_3-2 tr.odd-row {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #DFA7A6;
+}
+table.docx_3-3 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_3-3 td {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_3-3 td {
+  background-color: #E6EED5;
+}
+table.docx_3-3 tr.first-row td span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-3 tr.first-row td {
+}
+table.docx_3-3 tr.first-row td {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 3.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #9BBB59;
+}
+table.docx_3-3 tr.last-row td span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-3 tr.last-row td {
+}
+table.docx_3-3 tr.last-row td {
+  border-top: 3.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #9BBB59;
+}
+table.docx_3-3 td.first-col span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-3 td.first-col {
+}
+table.docx_3-3 td.first-col {
+  border-left: 1.00pt solid #FFFFFF;
+  border-right: 3.00pt solid #FFFFFF;
+  background-color: #9BBB59;
+}
+table.docx_3-3 td.last-col span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-3 td.last-col {
+}
+table.docx_3-3 td.last-col {
+  border-top: none;
+  border-left: 3.00pt solid #FFFFFF;
+  border-bottom: none;
+  border-right: none;
+  background-color: #9BBB59;
+}
+table.docx_3-3 td.odd-col {
+}
+table.docx_3-3 td.odd-col {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #CDDDAC;
+}
+table.docx_3-3 tr.odd-row {
+}
+table.docx_3-3 tr.odd-row {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #CDDDAC;
+}
+table.docx_3-4 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_3-4 td {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_3-4 td {
+  background-color: #DFD8E8;
+}
+table.docx_3-4 tr.first-row td span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-4 tr.first-row td {
+}
+table.docx_3-4 tr.first-row td {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 3.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #8064A2;
+}
+table.docx_3-4 tr.last-row td span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-4 tr.last-row td {
+}
+table.docx_3-4 tr.last-row td {
+  border-top: 3.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #8064A2;
+}
+table.docx_3-4 td.first-col span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-4 td.first-col {
+}
+table.docx_3-4 td.first-col {
+  border-left: 1.00pt solid #FFFFFF;
+  border-right: 3.00pt solid #FFFFFF;
+  background-color: #8064A2;
+}
+table.docx_3-4 td.last-col span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-4 td.last-col {
+}
+table.docx_3-4 td.last-col {
+  border-top: none;
+  border-left: 3.00pt solid #FFFFFF;
+  border-bottom: none;
+  border-right: none;
+  background-color: #8064A2;
+}
+table.docx_3-4 td.odd-col {
+}
+table.docx_3-4 td.odd-col {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #BFB1D0;
+}
+table.docx_3-4 tr.odd-row {
+}
+table.docx_3-4 tr.odd-row {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #BFB1D0;
+}
+table.docx_3-5 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_3-5 td {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_3-5 td {
+  background-color: #D2EAF1;
+}
+table.docx_3-5 tr.first-row td span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-5 tr.first-row td {
+}
+table.docx_3-5 tr.first-row td {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 3.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #4BACC6;
+}
+table.docx_3-5 tr.last-row td span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-5 tr.last-row td {
+}
+table.docx_3-5 tr.last-row td {
+  border-top: 3.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #4BACC6;
+}
+table.docx_3-5 td.first-col span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-5 td.first-col {
+}
+table.docx_3-5 td.first-col {
+  border-left: 1.00pt solid #FFFFFF;
+  border-right: 3.00pt solid #FFFFFF;
+  background-color: #4BACC6;
+}
+table.docx_3-5 td.last-col span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-5 td.last-col {
+}
+table.docx_3-5 td.last-col {
+  border-top: none;
+  border-left: 3.00pt solid #FFFFFF;
+  border-bottom: none;
+  border-right: none;
+  background-color: #4BACC6;
+}
+table.docx_3-5 td.odd-col {
+}
+table.docx_3-5 td.odd-col {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #A5D5E2;
+}
+table.docx_3-5 tr.odd-row {
+}
+table.docx_3-5 tr.odd-row {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #A5D5E2;
+}
+table.docx_3-6 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_3-6 td {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_3-6 td {
+  background-color: #FDE4D0;
+}
+table.docx_3-6 tr.first-row td span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-6 tr.first-row td {
+}
+table.docx_3-6 tr.first-row td {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 3.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #F79646;
+}
+table.docx_3-6 tr.last-row td span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-6 tr.last-row td {
+}
+table.docx_3-6 tr.last-row td {
+  border-top: 3.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #F79646;
+}
+table.docx_3-6 td.first-col span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-6 td.first-col {
+}
+table.docx_3-6 td.first-col {
+  border-left: 1.00pt solid #FFFFFF;
+  border-right: 3.00pt solid #FFFFFF;
+  background-color: #F79646;
+}
+table.docx_3-6 td.last-col span {
+  font-weight: bold;
+  font-style: normal;
+  color: #FFFFFF;
+}
+table.docx_3-6 td.last-col {
+}
+table.docx_3-6 td.last-col {
+  border-top: none;
+  border-left: 3.00pt solid #FFFFFF;
+  border-bottom: none;
+  border-right: none;
+  background-color: #F79646;
+}
+table.docx_3-6 td.odd-col {
+}
+table.docx_3-6 td.odd-col {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #FBCAA2;
+}
+table.docx_3-6 tr.odd-row {
+}
+table.docx_3-6 tr.odd-row {
+  border-top: 1.00pt solid #FFFFFF;
+  border-left: 1.00pt solid #FFFFFF;
+  border-bottom: 1.00pt solid #FFFFFF;
+  border-right: 1.00pt solid #FFFFFF;
+  background-color: #FBCAA2;
+}
+table.docx_aff5 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_aff5 span {
+  color: #FFFFFF;
+}
+table.docx_aff5 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_aff5 td {
+  background-color: #000000;
+}
+table.docx_aff5 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_aff5 tr.first-row td {
+}
+table.docx_aff5 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 2.25pt solid #FFFFFF;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_aff5 tr.last-row td {
+}
+table.docx_aff5 tr.last-row td {
+  border-top: 2.25pt solid #FFFFFF;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_aff5 td.first-col {
+}
+table.docx_aff5 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: 2.25pt solid #FFFFFF;
+  background-color: #000000;
+}
+table.docx_aff5 td.last-col {
+}
+table.docx_aff5 td.last-col {
+  border-top: none;
+  border-left: 2.25pt solid #FFFFFF;
+  border-bottom: none;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_aff5 td.odd-col {
+}
+table.docx_aff5 td.odd-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_aff5 tr.odd-row {
+}
+table.docx_aff5 tr.odd-row {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_-12 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-12 span {
+  color: #FFFFFF;
+}
+table.docx_-12 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-12 td {
+  background-color: #4F81BD;
+}
+table.docx_-12 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-12 tr.first-row td {
+}
+table.docx_-12 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 2.25pt solid #FFFFFF;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_-12 tr.last-row td {
+}
+table.docx_-12 tr.last-row td {
+  border-top: 2.25pt solid #FFFFFF;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #243F60;
+}
+table.docx_-12 td.first-col {
+}
+table.docx_-12 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: 2.25pt solid #FFFFFF;
+  background-color: #365F91;
+}
+table.docx_-12 td.last-col {
+}
+table.docx_-12 td.last-col {
+  border-top: none;
+  border-left: 2.25pt solid #FFFFFF;
+  border-bottom: none;
+  border-right: none;
+  background-color: #365F91;
+}
+table.docx_-12 td.odd-col {
+}
+table.docx_-12 td.odd-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #365F91;
+}
+table.docx_-12 tr.odd-row {
+}
+table.docx_-12 tr.odd-row {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #365F91;
+}
+table.docx_-22 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-22 span {
+  color: #FFFFFF;
+}
+table.docx_-22 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-22 td {
+  background-color: #C0504D;
+}
+table.docx_-22 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-22 tr.first-row td {
+}
+table.docx_-22 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 2.25pt solid #FFFFFF;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_-22 tr.last-row td {
+}
+table.docx_-22 tr.last-row td {
+  border-top: 2.25pt solid #FFFFFF;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #622423;
+}
+table.docx_-22 td.first-col {
+}
+table.docx_-22 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: 2.25pt solid #FFFFFF;
+  background-color: #943634;
+}
+table.docx_-22 td.last-col {
+}
+table.docx_-22 td.last-col {
+  border-top: none;
+  border-left: 2.25pt solid #FFFFFF;
+  border-bottom: none;
+  border-right: none;
+  background-color: #943634;
+}
+table.docx_-22 td.odd-col {
+}
+table.docx_-22 td.odd-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #943634;
+}
+table.docx_-22 tr.odd-row {
+}
+table.docx_-22 tr.odd-row {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #943634;
+}
+table.docx_-32 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-32 span {
+  color: #FFFFFF;
+}
+table.docx_-32 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-32 td {
+  background-color: #9BBB59;
+}
+table.docx_-32 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-32 tr.first-row td {
+}
+table.docx_-32 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 2.25pt solid #FFFFFF;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_-32 tr.last-row td {
+}
+table.docx_-32 tr.last-row td {
+  border-top: 2.25pt solid #FFFFFF;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #4E6128;
+}
+table.docx_-32 td.first-col {
+}
+table.docx_-32 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: 2.25pt solid #FFFFFF;
+  background-color: #76923C;
+}
+table.docx_-32 td.last-col {
+}
+table.docx_-32 td.last-col {
+  border-top: none;
+  border-left: 2.25pt solid #FFFFFF;
+  border-bottom: none;
+  border-right: none;
+  background-color: #76923C;
+}
+table.docx_-32 td.odd-col {
+}
+table.docx_-32 td.odd-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #76923C;
+}
+table.docx_-32 tr.odd-row {
+}
+table.docx_-32 tr.odd-row {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #76923C;
+}
+table.docx_-42 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-42 span {
+  color: #FFFFFF;
+}
+table.docx_-42 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-42 td {
+  background-color: #8064A2;
+}
+table.docx_-42 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-42 tr.first-row td {
+}
+table.docx_-42 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 2.25pt solid #FFFFFF;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_-42 tr.last-row td {
+}
+table.docx_-42 tr.last-row td {
+  border-top: 2.25pt solid #FFFFFF;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #3F3151;
+}
+table.docx_-42 td.first-col {
+}
+table.docx_-42 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: 2.25pt solid #FFFFFF;
+  background-color: #5F497A;
+}
+table.docx_-42 td.last-col {
+}
+table.docx_-42 td.last-col {
+  border-top: none;
+  border-left: 2.25pt solid #FFFFFF;
+  border-bottom: none;
+  border-right: none;
+  background-color: #5F497A;
+}
+table.docx_-42 td.odd-col {
+}
+table.docx_-42 td.odd-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #5F497A;
+}
+table.docx_-42 tr.odd-row {
+}
+table.docx_-42 tr.odd-row {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #5F497A;
+}
+table.docx_-52 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-52 span {
+  color: #FFFFFF;
+}
+table.docx_-52 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-52 td {
+  background-color: #4BACC6;
+}
+table.docx_-52 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-52 tr.first-row td {
+}
+table.docx_-52 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 2.25pt solid #FFFFFF;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_-52 tr.last-row td {
+}
+table.docx_-52 tr.last-row td {
+  border-top: 2.25pt solid #FFFFFF;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #205867;
+}
+table.docx_-52 td.first-col {
+}
+table.docx_-52 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: 2.25pt solid #FFFFFF;
+  background-color: #31849B;
+}
+table.docx_-52 td.last-col {
+}
+table.docx_-52 td.last-col {
+  border-top: none;
+  border-left: 2.25pt solid #FFFFFF;
+  border-bottom: none;
+  border-right: none;
+  background-color: #31849B;
+}
+table.docx_-52 td.odd-col {
+}
+table.docx_-52 td.odd-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #31849B;
+}
+table.docx_-52 tr.odd-row {
+}
+table.docx_-52 tr.odd-row {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #31849B;
+}
+table.docx_-62 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-62 span {
+  color: #FFFFFF;
+}
+table.docx_-62 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-62 td {
+  background-color: #F79646;
+}
+table.docx_-62 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-62 tr.first-row td {
+}
+table.docx_-62 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 2.25pt solid #FFFFFF;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_-62 tr.last-row td {
+}
+table.docx_-62 tr.last-row td {
+  border-top: 2.25pt solid #FFFFFF;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #974706;
+}
+table.docx_-62 td.first-col {
+}
+table.docx_-62 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: 2.25pt solid #FFFFFF;
+  background-color: #E36C0A;
+}
+table.docx_-62 td.last-col {
+}
+table.docx_-62 td.last-col {
+  border-top: none;
+  border-left: 2.25pt solid #FFFFFF;
+  border-bottom: none;
+  border-right: none;
+  background-color: #E36C0A;
+}
+table.docx_-62 td.odd-col {
+}
+table.docx_-62 td.odd-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #E36C0A;
+}
+table.docx_-62 tr.odd-row {
+}
+table.docx_-62 tr.odd-row {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #E36C0A;
+}
+table.docx_aff6 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_aff6 span {
+  color: #000000;
+}
+table.docx_aff6 td {
+  border-top: 3.00pt solid #C0504D;
+  border-left: 0.50pt solid #000000;
+  border-bottom: 0.50pt solid #000000;
+  border-right: 0.50pt solid #000000;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_aff6 td {
+  background-color: #E6E6E6;
+}
+table.docx_aff6 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_aff6 tr.first-row td {
+}
+table.docx_aff6 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 3.00pt solid #C0504D;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_aff6 tr.last-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_aff6 tr.last-row td {
+}
+table.docx_aff6 tr.last-row td {
+  border-top: 0.75pt solid #FFFFFF;
+  background-color: #000000;
+}
+table.docx_aff6 td.first-col span {
+  color: #FFFFFF;
+}
+table.docx_aff6 td.first-col {
+}
+table.docx_aff6 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_aff6 td.last-col span {
+  color: #FFFFFF;
+}
+table.docx_aff6 td.last-col {
+}
+table.docx_aff6 td.last-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #000000;
+}
+table.docx_aff6 td.odd-col {
+}
+table.docx_aff6 td.odd-col {
+  background-color: #999999;
+}
+table.docx_aff6 tr.odd-row {
+}
+table.docx_aff6 tr.odd-row {
+  background-color: #808080;
+}
+table.docx_-13 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-13 span {
+  color: #000000;
+}
+table.docx_-13 td {
+  border-top: 3.00pt solid #C0504D;
+  border-left: 0.50pt solid #4F81BD;
+  border-bottom: 0.50pt solid #4F81BD;
+  border-right: 0.50pt solid #4F81BD;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-13 td {
+  background-color: #EDF2F8;
+}
+table.docx_-13 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-13 tr.first-row td {
+}
+table.docx_-13 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 3.00pt solid #C0504D;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_-13 tr.last-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-13 tr.last-row td {
+}
+table.docx_-13 tr.last-row td {
+  border-top: 0.75pt solid #FFFFFF;
+  background-color: #2C4C74;
+}
+table.docx_-13 td.first-col span {
+  color: #FFFFFF;
+}
+table.docx_-13 td.first-col {
+}
+table.docx_-13 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #2C4C74;
+}
+table.docx_-13 td.last-col span {
+  color: #FFFFFF;
+}
+table.docx_-13 td.last-col {
+}
+table.docx_-13 td.last-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #2C4C74;
+}
+table.docx_-13 td.odd-col {
+}
+table.docx_-13 td.odd-col {
+  background-color: #B8CCE4;
+}
+table.docx_-13 tr.odd-row {
+}
+table.docx_-13 tr.odd-row {
+  background-color: #A7BFDE;
+}
+table.docx_-23 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-23 span {
+  color: #000000;
+}
+table.docx_-23 td {
+  border-top: 3.00pt solid #C0504D;
+  border-left: 0.50pt solid #C0504D;
+  border-bottom: 0.50pt solid #C0504D;
+  border-right: 0.50pt solid #C0504D;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-23 td {
+  background-color: #F8EDED;
+}
+table.docx_-23 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-23 tr.first-row td {
+}
+table.docx_-23 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 3.00pt solid #C0504D;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_-23 tr.last-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-23 tr.last-row td {
+}
+table.docx_-23 tr.last-row td {
+  border-top: 0.75pt solid #FFFFFF;
+  background-color: #772C2A;
+}
+table.docx_-23 td.first-col span {
+  color: #FFFFFF;
+}
+table.docx_-23 td.first-col {
+}
+table.docx_-23 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #772C2A;
+}
+table.docx_-23 td.last-col span {
+  color: #FFFFFF;
+}
+table.docx_-23 td.last-col {
+}
+table.docx_-23 td.last-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #772C2A;
+}
+table.docx_-23 td.odd-col {
+}
+table.docx_-23 td.odd-col {
+  background-color: #E5B8B7;
+}
+table.docx_-23 tr.odd-row {
+}
+table.docx_-23 tr.odd-row {
+  background-color: #DFA7A6;
+}
+table.docx_-33 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-33 span {
+  color: #000000;
+}
+table.docx_-33 td {
+  border-top: 3.00pt solid #8064A2;
+  border-left: 0.50pt solid #9BBB59;
+  border-bottom: 0.50pt solid #9BBB59;
+  border-right: 0.50pt solid #9BBB59;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-33 td {
+  background-color: #F5F8EE;
+}
+table.docx_-33 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-33 tr.first-row td {
+}
+table.docx_-33 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 3.00pt solid #8064A2;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_-33 tr.last-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-33 tr.last-row td {
+}
+table.docx_-33 tr.last-row td {
+  border-top: 0.75pt solid #FFFFFF;
+  background-color: #5E7530;
+}
+table.docx_-33 td.first-col span {
+  color: #FFFFFF;
+}
+table.docx_-33 td.first-col {
+}
+table.docx_-33 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #5E7530;
+}
+table.docx_-33 td.last-col span {
+  color: #FFFFFF;
+}
+table.docx_-33 td.last-col {
+}
+table.docx_-33 td.last-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #5E7530;
+}
+table.docx_-33 td.odd-col {
+}
+table.docx_-33 td.odd-col {
+  background-color: #D6E3BC;
+}
+table.docx_-33 tr.odd-row {
+}
+table.docx_-33 tr.odd-row {
+  background-color: #CDDDAC;
+}
+table.docx_-43 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-43 span {
+  color: #000000;
+}
+table.docx_-43 td {
+  border-top: 3.00pt solid #9BBB59;
+  border-left: 0.50pt solid #8064A2;
+  border-bottom: 0.50pt solid #8064A2;
+  border-right: 0.50pt solid #8064A2;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-43 td {
+  background-color: #F2EFF6;
+}
+table.docx_-43 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-43 tr.first-row td {
+}
+table.docx_-43 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 3.00pt solid #9BBB59;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_-43 tr.last-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-43 tr.last-row td {
+}
+table.docx_-43 tr.last-row td {
+  border-top: 0.75pt solid #FFFFFF;
+  background-color: #4C3B62;
+}
+table.docx_-43 td.first-col span {
+  color: #FFFFFF;
+}
+table.docx_-43 td.first-col {
+}
+table.docx_-43 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #4C3B62;
+}
+table.docx_-43 td.last-col span {
+  color: #FFFFFF;
+}
+table.docx_-43 td.last-col {
+}
+table.docx_-43 td.last-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #4C3B62;
+}
+table.docx_-43 td.odd-col {
+}
+table.docx_-43 td.odd-col {
+  background-color: #CCC0D9;
+}
+table.docx_-43 tr.odd-row {
+}
+table.docx_-43 tr.odd-row {
+  background-color: #BFB1D0;
+}
+table.docx_-53 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-53 span {
+  color: #000000;
+}
+table.docx_-53 td {
+  border-top: 3.00pt solid #F79646;
+  border-left: 0.50pt solid #4BACC6;
+  border-bottom: 0.50pt solid #4BACC6;
+  border-right: 0.50pt solid #4BACC6;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-53 td {
+  background-color: #EDF6F9;
+}
+table.docx_-53 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-53 tr.first-row td {
+}
+table.docx_-53 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 3.00pt solid #F79646;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_-53 tr.last-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-53 tr.last-row td {
+}
+table.docx_-53 tr.last-row td {
+  border-top: 0.75pt solid #FFFFFF;
+  background-color: #276A7C;
+}
+table.docx_-53 td.first-col span {
+  color: #FFFFFF;
+}
+table.docx_-53 td.first-col {
+}
+table.docx_-53 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #276A7C;
+}
+table.docx_-53 td.last-col span {
+  color: #FFFFFF;
+}
+table.docx_-53 td.last-col {
+}
+table.docx_-53 td.last-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #276A7C;
+}
+table.docx_-53 td.odd-col {
+}
+table.docx_-53 td.odd-col {
+  background-color: #B6DDE8;
+}
+table.docx_-53 tr.odd-row {
+}
+table.docx_-53 tr.odd-row {
+  background-color: #A5D5E2;
+}
+table.docx_-63 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-63 span {
+  color: #000000;
+}
+table.docx_-63 td {
+  border-top: 3.00pt solid #4BACC6;
+  border-left: 0.50pt solid #F79646;
+  border-bottom: 0.50pt solid #F79646;
+  border-right: 0.50pt solid #F79646;
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-63 td {
+  background-color: #FEF4EC;
+}
+table.docx_-63 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-63 tr.first-row td {
+}
+table.docx_-63 tr.first-row td {
+  border-top: none;
+  border-left: none;
+  border-bottom: 3.00pt solid #4BACC6;
+  border-right: none;
+  background-color: #FFFFFF;
+}
+table.docx_-63 tr.last-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-63 tr.last-row td {
+}
+table.docx_-63 tr.last-row td {
+  border-top: 0.75pt solid #FFFFFF;
+  background-color: #B65608;
+}
+table.docx_-63 td.first-col span {
+  color: #FFFFFF;
+}
+table.docx_-63 td.first-col {
+}
+table.docx_-63 td.first-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #B65608;
+}
+table.docx_-63 td.last-col span {
+  color: #FFFFFF;
+}
+table.docx_-63 td.last-col {
+}
+table.docx_-63 td.last-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #B65608;
+}
+table.docx_-63 td.odd-col {
+}
+table.docx_-63 td.odd-col {
+  background-color: #FBD4B4;
+}
+table.docx_-63 tr.odd-row {
+}
+table.docx_-63 tr.odd-row {
+  background-color: #FBCAA2;
+}
+table.docx_aff7 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_aff7 span {
+  color: #000000;
+}
+table.docx_aff7 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_aff7 td {
+  background-color: #E6E6E6;
+}
+table.docx_aff7 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_aff7 tr.first-row td {
+}
+table.docx_aff7 tr.first-row td {
+  border-bottom: 1.50pt solid #FFFFFF;
+  background-color: #9E3A38;
+}
+table.docx_aff7 tr.last-row td span {
+  font-weight: bold;
+  color: #9E3A38;
+}
+table.docx_aff7 tr.last-row td {
+}
+table.docx_aff7 tr.last-row td {
+  border-top: 1.50pt solid #000000;
+  background-color: #FFFFFF;
+}
+table.docx_aff7 td.first-col span {
+  font-weight: bold;
+}
+table.docx_aff7 td.last-col span {
+  font-weight: bold;
+}
+table.docx_aff7 td.odd-col {
+}
+table.docx_aff7 td.odd-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #C0C0C0;
+}
+table.docx_aff7 tr.odd-row {
+}
+table.docx_aff7 tr.odd-row {
+  background-color: #CCCCCC;
+}
+table.docx_-14 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-14 span {
+  color: #000000;
+}
+table.docx_-14 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-14 td {
+  background-color: #EDF2F8;
+}
+table.docx_-14 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-14 tr.first-row td {
+}
+table.docx_-14 tr.first-row td {
+  border-bottom: 1.50pt solid #FFFFFF;
+  background-color: #9E3A38;
+}
+table.docx_-14 tr.last-row td span {
+  font-weight: bold;
+  color: #9E3A38;
+}
+table.docx_-14 tr.last-row td {
+}
+table.docx_-14 tr.last-row td {
+  border-top: 1.50pt solid #000000;
+  background-color: #FFFFFF;
+}
+table.docx_-14 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-14 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-14 td.odd-col {
+}
+table.docx_-14 td.odd-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #D3DFEE;
+}
+table.docx_-14 tr.odd-row {
+}
+table.docx_-14 tr.odd-row {
+  background-color: #DBE5F1;
+}
+table.docx_-24 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-24 span {
+  color: #000000;
+}
+table.docx_-24 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-24 td {
+  background-color: #F8EDED;
+}
+table.docx_-24 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-24 tr.first-row td {
+}
+table.docx_-24 tr.first-row td {
+  border-bottom: 1.50pt solid #FFFFFF;
+  background-color: #9E3A38;
+}
+table.docx_-24 tr.last-row td span {
+  font-weight: bold;
+  color: #9E3A38;
+}
+table.docx_-24 tr.last-row td {
+}
+table.docx_-24 tr.last-row td {
+  border-top: 1.50pt solid #000000;
+  background-color: #FFFFFF;
+}
+table.docx_-24 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-24 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-24 td.odd-col {
+}
+table.docx_-24 td.odd-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #EFD3D2;
+}
+table.docx_-24 tr.odd-row {
+}
+table.docx_-24 tr.odd-row {
+  background-color: #F2DBDB;
+}
+table.docx_-34 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-34 span {
+  color: #000000;
+}
+table.docx_-34 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-34 td {
+  background-color: #F5F8EE;
+}
+table.docx_-34 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-34 tr.first-row td {
+}
+table.docx_-34 tr.first-row td {
+  border-bottom: 1.50pt solid #FFFFFF;
+  background-color: #664E82;
+}
+table.docx_-34 tr.last-row td span {
+  font-weight: bold;
+  color: #664E82;
+}
+table.docx_-34 tr.last-row td {
+}
+table.docx_-34 tr.last-row td {
+  border-top: 1.50pt solid #000000;
+  background-color: #FFFFFF;
+}
+table.docx_-34 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-34 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-34 td.odd-col {
+}
+table.docx_-34 td.odd-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #E6EED5;
+}
+table.docx_-34 tr.odd-row {
+}
+table.docx_-34 tr.odd-row {
+  background-color: #EAF1DD;
+}
+table.docx_-44 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-44 span {
+  color: #000000;
+}
+table.docx_-44 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-44 td {
+  background-color: #F2EFF6;
+}
+table.docx_-44 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-44 tr.first-row td {
+}
+table.docx_-44 tr.first-row td {
+  border-bottom: 1.50pt solid #FFFFFF;
+  background-color: #7E9C40;
+}
+table.docx_-44 tr.last-row td span {
+  font-weight: bold;
+  color: #7E9C40;
+}
+table.docx_-44 tr.last-row td {
+}
+table.docx_-44 tr.last-row td {
+  border-top: 1.50pt solid #000000;
+  background-color: #FFFFFF;
+}
+table.docx_-44 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-44 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-44 td.odd-col {
+}
+table.docx_-44 td.odd-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #DFD8E8;
+}
+table.docx_-44 tr.odd-row {
+}
+table.docx_-44 tr.odd-row {
+  background-color: #E5DFEC;
+}
+table.docx_-54 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-54 span {
+  color: #000000;
+}
+table.docx_-54 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-54 td {
+  background-color: #EDF6F9;
+}
+table.docx_-54 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-54 tr.first-row td {
+}
+table.docx_-54 tr.first-row td {
+  border-bottom: 1.50pt solid #FFFFFF;
+  background-color: #F2730A;
+}
+table.docx_-54 tr.last-row td span {
+  font-weight: bold;
+  color: #F2730A;
+}
+table.docx_-54 tr.last-row td {
+}
+table.docx_-54 tr.last-row td {
+  border-top: 1.50pt solid #000000;
+  background-color: #FFFFFF;
+}
+table.docx_-54 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-54 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-54 td.odd-col {
+}
+table.docx_-54 td.odd-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #D2EAF1;
+}
+table.docx_-54 tr.odd-row {
+}
+table.docx_-54 tr.odd-row {
+  background-color: #DAEEF3;
+}
+table.docx_-64 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-64 span {
+  color: #000000;
+}
+table.docx_-64 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-64 td {
+  background-color: #FEF4EC;
+}
+table.docx_-64 tr.first-row td span {
+  font-weight: bold;
+  color: #FFFFFF;
+}
+table.docx_-64 tr.first-row td {
+}
+table.docx_-64 tr.first-row td {
+  border-bottom: 1.50pt solid #FFFFFF;
+  background-color: #348DA5;
+}
+table.docx_-64 tr.last-row td span {
+  font-weight: bold;
+  color: #348DA5;
+}
+table.docx_-64 tr.last-row td {
+}
+table.docx_-64 tr.last-row td {
+  border-top: 1.50pt solid #000000;
+  background-color: #FFFFFF;
+}
+table.docx_-64 td.first-col span {
+  font-weight: bold;
+}
+table.docx_-64 td.last-col span {
+  font-weight: bold;
+}
+table.docx_-64 td.odd-col {
+}
+table.docx_-64 td.odd-col {
+  border-top: none;
+  border-left: none;
+  border-bottom: none;
+  border-right: none;
+  background-color: #FDE4D0;
+}
+table.docx_-64 tr.odd-row {
+}
+table.docx_-64 tr.odd-row {
+  background-color: #FDE9D9;
+}
+table.docx_aff8 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_aff8 span {
+  color: #000000;
+}
+table.docx_aff8 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_aff8 td {
+  background-color: #CCCCCC;
+}
+table.docx_aff8 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_aff8 tr.first-row td {
+}
+table.docx_aff8 tr.first-row td {
+  background-color: #999999;
+}
+table.docx_aff8 tr.last-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_aff8 tr.last-row td {
+}
+table.docx_aff8 tr.last-row td {
+  background-color: #999999;
+}
+table.docx_aff8 td.first-col span {
+  color: #FFFFFF;
+}
+table.docx_aff8 td.first-col {
+}
+table.docx_aff8 td.first-col {
+  background-color: #000000;
+}
+table.docx_aff8 td.last-col span {
+  color: #FFFFFF;
+}
+table.docx_aff8 td.last-col {
+}
+table.docx_aff8 td.last-col {
+  background-color: #000000;
+}
+table.docx_aff8 td.odd-col {
+}
+table.docx_aff8 td.odd-col {
+  background-color: #808080;
+}
+table.docx_aff8 tr.odd-row {
+}
+table.docx_aff8 tr.odd-row {
+  background-color: #808080;
+}
+table.docx_-15 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-15 span {
+  color: #000000;
+}
+table.docx_-15 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-15 td {
+  background-color: #DBE5F1;
+}
+table.docx_-15 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-15 tr.first-row td {
+}
+table.docx_-15 tr.first-row td {
+  background-color: #B8CCE4;
+}
+table.docx_-15 tr.last-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_-15 tr.last-row td {
+}
+table.docx_-15 tr.last-row td {
+  background-color: #B8CCE4;
+}
+table.docx_-15 td.first-col span {
+  color: #FFFFFF;
+}
+table.docx_-15 td.first-col {
+}
+table.docx_-15 td.first-col {
+  background-color: #365F91;
+}
+table.docx_-15 td.last-col span {
+  color: #FFFFFF;
+}
+table.docx_-15 td.last-col {
+}
+table.docx_-15 td.last-col {
+  background-color: #365F91;
+}
+table.docx_-15 td.odd-col {
+}
+table.docx_-15 td.odd-col {
+  background-color: #A7BFDE;
+}
+table.docx_-15 tr.odd-row {
+}
+table.docx_-15 tr.odd-row {
+  background-color: #A7BFDE;
+}
+table.docx_-25 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-25 span {
+  color: #000000;
+}
+table.docx_-25 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-25 td {
+  background-color: #F2DBDB;
+}
+table.docx_-25 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-25 tr.first-row td {
+}
+table.docx_-25 tr.first-row td {
+  background-color: #E5B8B7;
+}
+table.docx_-25 tr.last-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_-25 tr.last-row td {
+}
+table.docx_-25 tr.last-row td {
+  background-color: #E5B8B7;
+}
+table.docx_-25 td.first-col span {
+  color: #FFFFFF;
+}
+table.docx_-25 td.first-col {
+}
+table.docx_-25 td.first-col {
+  background-color: #943634;
+}
+table.docx_-25 td.last-col span {
+  color: #FFFFFF;
+}
+table.docx_-25 td.last-col {
+}
+table.docx_-25 td.last-col {
+  background-color: #943634;
+}
+table.docx_-25 td.odd-col {
+}
+table.docx_-25 td.odd-col {
+  background-color: #DFA7A6;
+}
+table.docx_-25 tr.odd-row {
+}
+table.docx_-25 tr.odd-row {
+  background-color: #DFA7A6;
+}
+table.docx_-35 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-35 span {
+  color: #000000;
+}
+table.docx_-35 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-35 td {
+  background-color: #EAF1DD;
+}
+table.docx_-35 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-35 tr.first-row td {
+}
+table.docx_-35 tr.first-row td {
+  background-color: #D6E3BC;
+}
+table.docx_-35 tr.last-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_-35 tr.last-row td {
+}
+table.docx_-35 tr.last-row td {
+  background-color: #D6E3BC;
+}
+table.docx_-35 td.first-col span {
+  color: #FFFFFF;
+}
+table.docx_-35 td.first-col {
+}
+table.docx_-35 td.first-col {
+  background-color: #76923C;
+}
+table.docx_-35 td.last-col span {
+  color: #FFFFFF;
+}
+table.docx_-35 td.last-col {
+}
+table.docx_-35 td.last-col {
+  background-color: #76923C;
+}
+table.docx_-35 td.odd-col {
+}
+table.docx_-35 td.odd-col {
+  background-color: #CDDDAC;
+}
+table.docx_-35 tr.odd-row {
+}
+table.docx_-35 tr.odd-row {
+  background-color: #CDDDAC;
+}
+table.docx_-45 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-45 span {
+  color: #000000;
+}
+table.docx_-45 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-45 td {
+  background-color: #E5DFEC;
+}
+table.docx_-45 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-45 tr.first-row td {
+}
+table.docx_-45 tr.first-row td {
+  background-color: #CCC0D9;
+}
+table.docx_-45 tr.last-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_-45 tr.last-row td {
+}
+table.docx_-45 tr.last-row td {
+  background-color: #CCC0D9;
+}
+table.docx_-45 td.first-col span {
+  color: #FFFFFF;
+}
+table.docx_-45 td.first-col {
+}
+table.docx_-45 td.first-col {
+  background-color: #5F497A;
+}
+table.docx_-45 td.last-col span {
+  color: #FFFFFF;
+}
+table.docx_-45 td.last-col {
+}
+table.docx_-45 td.last-col {
+  background-color: #5F497A;
+}
+table.docx_-45 td.odd-col {
+}
+table.docx_-45 td.odd-col {
+  background-color: #BFB1D0;
+}
+table.docx_-45 tr.odd-row {
+}
+table.docx_-45 tr.odd-row {
+  background-color: #BFB1D0;
+}
+table.docx_-55 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-55 span {
+  color: #000000;
+}
+table.docx_-55 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-55 td {
+  background-color: #DAEEF3;
+}
+table.docx_-55 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-55 tr.first-row td {
+}
+table.docx_-55 tr.first-row td {
+  background-color: #B6DDE8;
+}
+table.docx_-55 tr.last-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_-55 tr.last-row td {
+}
+table.docx_-55 tr.last-row td {
+  background-color: #B6DDE8;
+}
+table.docx_-55 td.first-col span {
+  color: #FFFFFF;
+}
+table.docx_-55 td.first-col {
+}
+table.docx_-55 td.first-col {
+  background-color: #31849B;
+}
+table.docx_-55 td.last-col span {
+  color: #FFFFFF;
+}
+table.docx_-55 td.last-col {
+}
+table.docx_-55 td.last-col {
+  background-color: #31849B;
+}
+table.docx_-55 td.odd-col {
+}
+table.docx_-55 td.odd-col {
+  background-color: #A5D5E2;
+}
+table.docx_-55 tr.odd-row {
+}
+table.docx_-55 tr.odd-row {
+  background-color: #A5D5E2;
+}
+table.docx_-65 p {
+  margin-bottom: 0.00pt;
+  line-height: 1.00;
+}
+table.docx_-65 span {
+  color: #000000;
+}
+table.docx_-65 td {
+  padding-top: 0.00pt;
+  padding-left: 5.40pt;
+  padding-bottom: 0.00pt;
+  padding-right: 5.40pt;
+}
+table.docx_-65 td {
+  background-color: #FDE9D9;
+}
+table.docx_-65 tr.first-row td span {
+  font-weight: bold;
+}
+table.docx_-65 tr.first-row td {
+}
+table.docx_-65 tr.first-row td {
+  background-color: #FBD4B4;
+}
+table.docx_-65 tr.last-row td span {
+  font-weight: bold;
+  color: #000000;
+}
+table.docx_-65 tr.last-row td {
+}
+table.docx_-65 tr.last-row td {
+  background-color: #FBD4B4;
+}
+table.docx_-65 td.first-col span {
+  color: #FFFFFF;
+}
+table.docx_-65 td.first-col {
+}
+table.docx_-65 td.first-col {
+  background-color: #E36C0A;
+}
+table.docx_-65 td.last-col span {
+  color: #FFFFFF;
+}
+table.docx_-65 td.last-col {
+}
+table.docx_-65 td.last-col {
+  background-color: #E36C0A;
+}
+table.docx_-65 td.odd-col {
+}
+table.docx_-65 td.odd-col {
+  background-color: #FBCAA2;
+}
+table.docx_-65 tr.odd-row {
+}
+table.docx_-65 tr.odd-row {
+  background-color: #FBCAA2;
+}
+</style><!--docxjs document numbering styles--><style>p.docx-num-9-0:before {
+  content: ""counter(docx-num-9-0, decimal)".\9";
+  counter-increment: docx-num-9-0;
+}
+p.docx-num-9-0 {
+  display: list-item;
+  list-style-position: inside;
+  list-style-type: none;
+  text-indent: -18.00pt;
+  margin-inline-start: 90.00pt;
+}
+p.docx-num-8-0:before {
+  content: ""counter(docx-num-8-0, decimal)".\9";
+  counter-increment: docx-num-8-0;
+}
+p.docx-num-8-0 {
+  display: list-item;
+  list-style-position: inside;
+  list-style-type: none;
+  text-indent: -18.00pt;
+  margin-inline-start: 72.00pt;
+}
+p.docx-num-7-0:before {
+  content: ""counter(docx-num-7-0, decimal)".\9";
+  counter-increment: docx-num-7-0;
+}
+p.docx-num-7-0 {
+  display: list-item;
+  list-style-position: inside;
+  list-style-type: none;
+  text-indent: -18.00pt;
+  margin-inline-start: 54.00pt;
+}
+p.docx-num-6-0:before {
+  content: ""counter(docx-num-6-0, decimal)".\9";
+  counter-increment: docx-num-6-0;
+}
+p.docx-num-6-0 {
+  display: list-item;
+  list-style-position: inside;
+  list-style-type: none;
+  text-indent: -18.00pt;
+  margin-inline-start: 36.00pt;
+}
+p.docx-num-4-0:before {
+  content: "\9";
+  counter-increment: docx-num-4-0;
+  font-family: Symbol;
+}
+p.docx-num-4-0 {
+  display: list-item;
+  list-style-position: inside;
+  list-style-type: none;
+  text-indent: -18.00pt;
+  margin-inline-start: 72.00pt;
+}
+p.docx-num-3-0:before {
+  content: "\9";
+  counter-increment: docx-num-3-0;
+  font-family: Symbol;
+}
+p.docx-num-3-0 {
+  display: list-item;
+  list-style-position: inside;
+  list-style-type: none;
+  text-indent: -18.00pt;
+  margin-inline-start: 54.00pt;
+}
+p.docx-num-2-0:before {
+  content: "\9";
+  counter-increment: docx-num-2-0;
+  font-family: Symbol;
+}
+p.docx-num-2-0 {
+  display: list-item;
+  list-style-position: inside;
+  list-style-type: none;
+  text-indent: -18.00pt;
+  margin-inline-start: 36.00pt;
+}
+p.docx-num-5-0:before {
+  content: ""counter(docx-num-5-0, decimal)".\9";
+  counter-increment: docx-num-5-0;
+}
+p.docx-num-5-0 {
+  display: list-item;
+  list-style-position: inside;
+  list-style-type: none;
+  text-indent: -18.00pt;
+  margin-inline-start: 18.00pt;
+}
+p.docx-num-1-0:before {
+  content: "\9";
+  counter-increment: docx-num-1-0;
+  font-family: Symbol;
+}
+p.docx-num-1-0 {
+  display: list-item;
+  list-style-position: inside;
+  list-style-type: none;
+  text-indent: -18.00pt;
+  margin-inline-start: 18.00pt;
+}
+.docx-wrapper {
+  counter-reset: docx-num-9-0 0 docx-num-8-0 0 docx-num-7-0 0 docx-num-6-0 0 docx-num-4-0 0 docx-num-3-0 0 docx-num-2-0 0 docx-num-5-0 0 docx-num-1-0 0;
+}
+</style><style>body{margin:0}.docx-wrapper{padding:12px!important}.docx-wrapper>section.docx{width:min(100%,54rem);box-sizing:border-box;margin-inline:auto;overflow-wrap:anywhere}.docx img{max-width:100%;height:auto}@media(max-width:600px){.docx-wrapper>section.docx{padding:18px!important}}</style></head><body><div class="docx-wrapper"><section class="docx" style="padding: 56.7pt 65.2pt;"><header style="margin-top: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a5"><span>FLORA  /</span><span>  GAME DESIGN LAB                                 </span></p></header><article><p class="docx_aa"><span lang="null" style="font-family: 宋体;">开放世界的弱引导设计</span></p><p><span lang="null" style="font-family: 宋体;">空间叙事 · 自主探索 · 行为驱动</span></p><p><span lang="null" style="font-family: 宋体;">游戏策划专项研究  |</span><span lang="null" style="font-family: 宋体;">    机制分析与原创设计    </span></p><p class="docx_21"><span lang="null" style="font-family: 宋体;">研究摘要</span></p><p><span lang="null" style="font-family: 宋体;">弱引导不是取消提示，而是将方向、目标和收益信息嵌入环境，使玩家在保有选择权的前提下形成可执行的探索意图。本文提出“感知—推断—选择—验证—再探索”闭环，并以四款开放世界作品的代表性机制为例，建立空间布局、信息强度和反馈节奏的设计框架。</span></p><p class="docx_21"><span lang="null" style="font-family: 宋体;">核心研究问题</span></p><p><span lang="null" style="font-family: 宋体;">① 如何让玩家发现目标而非被任务标记牵引？② 如何在自由探索中降低迷路和无效移动？③ 如何判断玩家真正自主探索，而不是被隐形路线强制驱动？</span></p><p class="docx_21"><span lang="null" style="font-family: 宋体;">研究范围与方法</span></p><p><span lang="null" style="font-family: 宋体;">采用定性竞品拆解、空间灰盒方案、行为事件设计与实验假设。本文未进行版本实测或玩家招募；所有阈值、地图尺寸和测试目标均为原创原型假设，不代表竞品内部数据。</span></p><p class="docx_21"><span lang="null" style="font-family: 宋体;">目录</span></p><p><span lang="null" style="font-family: 宋体;">01 设计本质与行为模型</span><span lang="null" style="font-family: 宋体;"><br>02 代表性竞品对比</span><span lang="null" style="font-family: 宋体;"><br>03 空间构图与探索动线</span><span lang="null" style="font-family: 宋体;"><br>04 信息层级与动态提示</span><span lang="null" style="font-family: 宋体;"><br>05 原创关卡：雾谷遗迹</span><span lang="null" style="font-family: 宋体;"><br>06 系统配置与技术落地</span><span lang="null" style="font-family: 宋体;"><br>07 数据验证与迭代计划</span></p><p><span lang="null" style="font-family: 宋体;"></span></p></article><footer style="margin-bottom: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a7"><span lang="null">开放世界弱引导设计专项研究                                    </span><span lang="null">1</span></p></footer></section><section class="docx" style="padding: 56.7pt 65.2pt;"><header style="margin-top: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a5"><span>FLORA  /</span><span>  GAME DESIGN LAB                                 </span></p></header><article><p class="docx_1"><span lang="null" style="font-family: 宋体;">01  设计本质与行为模型</span></p><p><span lang="null" style="font-family: 宋体;">强引导直接规定下一步行动；弱引导提供可解释的线索，但不锁定行动顺序；无引导则缺乏足够的信息支持。三者是连续谱而非互斥类别。主线必要教学可以使用明确提示，非必要探索则优先交由玩家决定。</span></p><table class="first-row first-col no-vband docx_aff1" style="width: auto;"><colgroup><col style="width: 160.55pt;"><col style="width: 160.55pt;"><col style="width: 160.55pt;"></colgroup><tr><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">阶段</span></p></td><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">玩家心理</span></p></td><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">设计手段</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">感知</span></p></td><td><p><span style="font-family: 宋体;">那里有什么？</span></p></td><td><p><span lang="null" style="font-family: 宋体;">剪影、光线、声音、运动</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">推断</span></p></td><td><p><span style="font-family: 宋体;">值得去吗？</span></p></td><td><p><span lang="null" style="font-family: 宋体;">建筑类型、资源线索、传闻</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">选择</span></p></td><td><p><span style="font-family: 宋体;">从哪里走？</span></p></td><td><p><span style="font-family: 宋体;">分岔、可攀爬地形、道路</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">验证</span></p></td><td><p><span style="font-family: 宋体;">我的判断正确吗？</span></p></td><td><p><span lang="null" style="font-family: 宋体;">发现、捷径、叙事、奖励</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">再探索</span></p></td><td><p><span style="font-family: 宋体;">接下来去哪？</span></p></td><td><p><span style="font-family: 宋体;">新的视野与远景目标</span></p></td></tr></table><p class="docx_21"><span style="font-family: 宋体;">核心循环</span></p><p><span lang="null" style="font-family: 宋体;">远景吸引 → 形成假设 → 自选路径 → 近景确认 → 获得反馈 → 发现新目标。失败也应产生信息，例如确认道路不通后看见另一条路线，而不是单纯浪费时间。</span></p><p class="docx_21"><span lang="null" style="font-family: 宋体;">设计边界</span></p><p><span lang="null" style="font-family: 宋体;">弱引导必须允许玩家忽略目标；可达性与危险信息不能完全隐藏；颜色不应成为唯一线索；任务必经目标应提供可选的明确导航。评价标准是选择质量与理解程度，而非单纯减少 UI。</span></p><p><span lang="null" style="font-family: 宋体;"></span></p></article><footer style="margin-bottom: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a7"><span lang="null">开放世界弱引导设计专项研究                                    </span><span lang="null">1</span></p></footer></section><section class="docx" style="padding: 56.7pt 65.2pt;"><header style="margin-top: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a5"><span>FLORA  /</span><span>  GAME DESIGN LAB                                 </span></p></header><article><p class="docx_1"><span style="font-family: 宋体;">02  </span><span style="font-family: 宋体;">代表性竞品对比</span></p><table class="first-row first-col no-vband docx_aff1" style="width: auto;"><colgroup><col style="width: 160.55pt;"><col style="width: 160.55pt;"><col style="width: 160.55pt;"></colgroup><tr><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">作品</span></p></td><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">代表机制</span></p></td><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">可迁移方法</span></p></td></tr><tr><td><p><span lang="null" style="font-family: 宋体;">塞尔达传说：旷野之息</span></p></td><td><p><span lang="null" style="font-family: 宋体;">高塔、神庙、山体遮挡与视野揭示</span></p></td><td><p><span lang="null" style="font-family: 宋体;">远近目标组合，利用地形制造发现</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">艾尔登法环</span></p></td><td><p><span lang="null" style="font-family: 宋体;">赐福方向、远景建筑、道路与危险区域</span></p></td><td><p><span style="font-family: 宋体;">方向提示与探索分支并存</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">原神</span></p></td><td><p><span lang="null" style="font-family: 宋体;">七天神像、传送锚点、仙灵及环境谜题</span></p></td><td><p><span lang="null" style="font-family: 宋体;">局部线索连接区域探索与奖励</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">荒野大镖客：救赎2</span></p></td><td><p><span lang="null" style="font-family: 宋体;">道路、地貌、随机遭遇与环境叙事</span></p></td><td><p><span lang="null" style="font-family: 宋体;">通过世界事件吸引注意，增强可信度</span></p></td></tr></table><p class="docx_21"><span lang="null" style="font-family: 宋体;">差异分析</span></p><p><span lang="null" style="font-family: 宋体;">旷野之息强调地形可读性与自由接近；艾尔登法环允许玩家在危险与收益之间主动取舍；原神以可识别的探索对象构成局部目标链；荒野大镖客更重视旅途中事件与世界氛围。四者均存在明确任务或地图提示，不能简单归类为完全无引导。</span></p><p class="docx_21"><span lang="null" style="font-family: 宋体;">适用条件</span></p><p><span lang="null" style="font-family: 宋体;">高机动开放世界可增加垂直目标和多入口；高风险战斗游戏应强化危险预告；收集型游戏应避免同类线索过密；叙事型游戏应避免事件频率破坏沉浸。</span></p><p><span lang="null" style="font-family: 宋体;">案例依据：上述游戏公开发行作品中的典型机制，属于定性观察框架；后续应补充版本、地点、截图及实测路线记录。</span></p><p><span lang="null" style="font-family: 宋体;"></span></p></article><footer style="margin-bottom: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a7"><span lang="null">开放世界弱引导设计专项研究                                    </span><span lang="null">1</span></p></footer></section><section class="docx" style="padding: 56.7pt 65.2pt;"><header style="margin-top: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a5"><span>FLORA  /</span><span>  GAME DESIGN LAB                                 </span></p></header><article><p class="docx_1"><span lang="null" style="font-family: 宋体;">03  空间构图与探索动线</span></p><p class="docx_21"><span lang="null" style="font-family: 宋体;">三层目标体系</span></p><table class="first-row first-col no-vband docx_aff1" style="width: auto;"><colgroup><col style="width: 160.55pt;"><col style="width: 160.55pt;"><col style="width: 160.55pt;"></colgroup><tr><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">层级</span></p></td><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">原型距离</span></p></td><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">作用</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">远景地标</span></p></td><td><p><span style="font-family: 宋体;">150–300 m</span></p></td><td><p><span lang="null" style="font-family: 宋体;">建立区域方向感与长期意图</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">中景兴趣点</span></p></td><td><p><span style="font-family: 宋体;">40–100 m</span></p></td><td><p><span lang="null" style="font-family: 宋体;">促使偏离主路，形成探索选择</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">近景线索</span></p></td><td><p><span style="font-family: 宋体;">5–20 m</span></p></td><td><p><span lang="null" style="font-family: 宋体;">确认入口、危险、互动对象</span></p></td></tr></table><p><span lang="null" style="font-family: 宋体;">距离以步行速度约 4 m/s 的原型为假设，实际应按视野、移动能力与遮挡调整。远景地标应在关键决策点可见，而不是全程暴露。</span></p><p class="docx_21"><span lang="null" style="font-family: 宋体;">空间手法</span></p><p><span lang="null" style="font-family: 宋体;">框景：利用门洞、树木或山谷边缘将视线集中于目标。遮挡与揭示：通过坡顶、转角逐步展示新区域。明暗对比：用局部亮度区别可探索入口。路径暗示：以道路磨损、植被缺口、建筑朝向提供可行路线。</span></p><p class="docx_21"><span lang="null" style="font-family: 宋体;">动线设计原则</span></p><p><span lang="null" style="font-family: 宋体;">主路径承担稳定前进，支路径提供探索收益，回环路径降低折返成本。每个分岔至少提供一种可识别差异，如安全性、距离、资源或视野。避免所有支路最终都强制回到同一个入口。</span></p><p class="docx_21"><span lang="null" style="font-family: 宋体;">探索节奏</span></p><p><span lang="null" style="font-family: 宋体;">观察区 → 选择区 → 行动区 → 反馈区 → 休息与再观察区。避免连续高刺激目标导致注意力竞争；在开阔处保留无任务的景观与休息空间。</span></p><p><span lang="null" style="font-family: 宋体;"></span></p></article><footer style="margin-bottom: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a7"><span lang="null">开放世界弱引导设计专项研究                                    </span><span lang="null">1</span></p></footer></section><section class="docx" style="padding: 56.7pt 65.2pt;"><header style="margin-top: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a5"><span>FLORA  /</span><span>  GAME DESIGN LAB                                 </span></p></header><article><p class="docx_1"><span style="font-family: 宋体;">04  </span><span style="font-family: 宋体;">信息层级与动态提示</span></p><table class="first-row first-col no-vband docx_aff1" style="width: auto;"><colgroup><col style="width: 160.55pt;"><col style="width: 160.55pt;"><col style="width: 160.55pt;"></colgroup><tr><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">等级</span></p></td><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">表现</span></p></td><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">触发规则（原型）</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">L0 环境</span></p></td><td><p><span style="font-family: 宋体;">剪影、路径、声源</span></p></td><td><p><span style="font-family: 宋体;">默认持续存在</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">L1 局部提示</span></p></td><td><p><span lang="null" style="font-family: 宋体;">光效、角色视线、互动轮廓</span></p></td><td><p><span lang="null" style="font-family: 宋体;">接近目标或进入有效视野</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">L2 </span><span style="font-family: 宋体;">情境提示</span></p></td><td><p><span lang="null" style="font-family: 宋体;">简短台词、方向性提示</span></p></td><td><p><span lang="null" style="font-family: 宋体;">连续60秒无进展且有明确探索意图</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">L3 </span><span style="font-family: 宋体;">明确导航</span></p></td><td><p><span style="font-family: 宋体;">可选地图标记或路线</span></p></td><td><p><span lang="null" style="font-family: 宋体;">玩家主动求助，或必要任务受阻</span></p></td></tr></table><p class="docx_21"><span lang="null" style="font-family: 宋体;">动态升级与降级</span></p><p><span lang="null" style="font-family: 宋体;">只有玩家已主动追踪目标时才累计无进展时间。闲逛、拍照、战斗、菜单状态不计入。若玩家接近目标、发现新线索或取消追踪，则重置计时。提示冷却90秒，同一目标不连续弹出。玩家可以关闭自动升级并主动求助。</span></p><p class="docx_21"><span lang="null" style="font-family: 宋体;">兴趣点优先级</span></p><p><span lang="null" style="font-family: 宋体;">原型评分 S = 0.30V + 0.25N + 0.20R + 0.15A + 0.10C，其中 V 为可见性、N 为新颖性、R 为预期收益、A 为可达性、C 为当前意图相关性，各项归一化至0–1。评分仅用于提示竞争排序，不用于强制改变玩家路径。</span></p><p><span style="font-family: 宋体;">示例：V</span><span style="font-family: 宋体;">=0.8、N=0.7、R=0.6、A=0.9、C=0.5，得分0.72。</span><span lang="null" style="font-family: 宋体;">若同时出现多个提示，优先展示得分较高且未被玩家忽略的目标；危险预警独立于此排序。</span></p><p><span lang="null" style="font-family: 宋体;"></span></p></article><footer style="margin-bottom: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a7"><span lang="null">开放世界弱引导设计专项研究                                    </span><span lang="null">1</span></p></footer></section><section class="docx" style="padding: 56.7pt 65.2pt;"><header style="margin-top: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a5"><span>FLORA  /</span><span>  GAME DESIGN LAB                                 </span></p></header><article><p class="docx_1"><span lang="null" style="font-family: 宋体;">05  原创关卡</span><span lang="null" style="font-family: 宋体;">：雾谷遗迹</span></p><p><span lang="null" style="font-family: 宋体;">原型规格：300 m × 300 m 山谷区域，目标体验12–18分钟。玩家从营地出发，自由探索遗迹、溪谷和山脊，不要求固定顺序。主目标为发现古塔，非必要目标为溪谷宝箱与山脊观景点。</span></p><table class="first-row first-col no-vband docx_aff1" style="width: auto;"><colgroup><col style="width: 160.55pt;"><col style="width: 160.55pt;"><col style="width: 160.55pt;"></colgroup><tr><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">节点</span></p></td><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">线索</span></p></td><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">路线与反馈</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">A 营地</span></p></td><td><p><span style="font-family: 宋体;">远处古塔剪影</span></p></td><td><p><span style="font-family: 宋体;">可沿道路或溪谷出发</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">B 分岔口</span></p></td><td><p><span style="font-family: 宋体;">溪流声、山脊旗帜</span></p></td><td><p><span lang="null" style="font-family: 宋体;">选择安全低路或高视野路线</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">C </span><span style="font-family: 宋体;">溪谷</span></p></td><td><p><span style="font-family: 宋体;">水面反光、石阶</span></p></td><td><p><span lang="null" style="font-family: 宋体;">发现宝箱与通往遗迹的捷径</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">D </span><span style="font-family: 宋体;">山脊</span></p></td><td><p><span style="font-family: 宋体;">旗帜、开阔视野</span></p></td><td><p><span lang="null" style="font-family: 宋体;">俯瞰古塔入口，获得地图信息</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">E </span><span style="font-family: 宋体;">古塔</span></p></td><td><p><span style="font-family: 宋体;">石门纹样、局部光照</span></p></td><td><p><span lang="null" style="font-family: 宋体;">双入口，解锁区域故事与回环</span></p></td></tr></table><p class="docx_21"><span lang="null" style="font-family: 宋体;">拓扑关系（非比例地图）</span></p><p><span style="font-family: 宋体;">A </span><span style="font-family: 宋体;">营地</span><span style="font-family: 宋体;"> → B </span><span style="font-family: 宋体;">分岔口</span><span style="font-family: 宋体;"> → C 溪谷 → E 古塔</span><span style="font-family: 宋体;"><br>                       B 分岔口 → D 山脊 → E 古塔</span><span style="font-family: 宋体;"><br>                       E 古塔 → A 营地（回环捷径）</span></p><p class="docx_21"><span lang="null" style="font-family: 宋体;">灰盒验收</span></p><p><span lang="null" style="font-family: 宋体;">从营地可辨识古塔；从分岔可识别两条路线；溪谷和山脊均可独立抵达古塔；关闭任务标记仍可完成探索。宝箱与观景点不得成为主线硬性前置。</span></p><p><span lang="null" style="font-family: 宋体;"></span></p></article><footer style="margin-bottom: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a7"><span lang="null">开放世界弱引导设计专项研究                                    </span><span lang="null">1</span></p></footer></section><section class="docx" style="padding: 56.7pt 65.2pt;"><header style="margin-top: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a5"><span>FLORA  /</span><span>  GAME DESIGN LAB                                 </span></p></header><article><p class="docx_1"><span style="font-family: 宋体;">06  </span><span style="font-family: 宋体;">系统配置与技术落地</span></p><table class="first-row first-col no-vband docx_aff1" style="width: auto;"><colgroup><col style="width: 160.55pt;"><col style="width: 160.55pt;"><col style="width: 160.55pt;"></colgroup><tr><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">字段</span></p></td><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">类型</span></p></td><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">用途</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">POI_ID</span></p></td><td><p><span style="font-family: 宋体;">String</span></p></td><td><p><span style="font-family: 宋体;">兴趣点唯一编号</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">HintLevel</span></p></td><td><p><span style="font-family: 宋体;">Enum</span></p></td><td><p><span style="font-family: 宋体;">当前提示层级</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">CueRadius</span></p></td><td><p><span style="font-family: 宋体;">Float</span></p></td><td><p><span style="font-family: 宋体;">局部线索触发距离</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">IntentFlag</span></p></td><td><p><span style="font-family: 宋体;">Bool</span></p></td><td><p><span style="font-family: 宋体;">玩家是否主动追踪</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">StallTime</span></p></td><td><p><span style="font-family: 宋体;">Float</span></p></td><td><p><span style="font-family: 宋体;">有效无进展累计秒数</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">Cooldown</span></p></td><td><p><span style="font-family: 宋体;">Float</span></p></td><td><p><span style="font-family: 宋体;">提示冷却时间</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">Discovered</span></p></td><td><p><span style="font-family: 宋体;">Bool</span></p></td><td><p><span lang="null" style="font-family: 宋体;">发现状态，持久化保存</span></p></td></tr></table><p class="docx_21"><span style="font-family: 宋体;">Unity / UE5 </span><span style="font-family: 宋体;">实现建议</span></p><p><span style="font-family: 宋体;">Unity 使用 ScriptableObject 管理兴趣点配置、Trigger Collider 检测接近、Raycast 检查遮挡；UE5 使用 Data Asset 或 Data Table、Trigger Volume 与 Line Trace </span><span style="font-family: 宋体;">实现对应逻辑</span><span style="font-family: 宋体;">。</span><span lang="null" style="font-family: 宋体;">以事件驱动更新状态，远距离可见性检查采用低频采样，避免逐帧遍历全部兴趣点。</span></p><p class="docx_21"><span lang="null" style="font-family: 宋体;">状态与异常处理</span></p><p><span lang="null" style="font-family: 宋体;">未发现 → 已感知 → 已追踪（可选）→ 已发现 → 已完成。取消追踪不清除发现状态；存档恢复已发现与完成状态，重置临时提示计时；传送或死亡后重新检测区域；目标不可达时停止提示并提供替代信息。</span></p><p><span lang="null" style="font-family: 宋体;">辅助设置：可选高对比轮廓、声音字幕、明确导航、提示频率调节；重要线索同时提供至少两种感知渠道。</span></p><p><span lang="null" style="font-family: 宋体;"></span></p></article><footer style="margin-bottom: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a7"><span lang="null">开放世界弱引导设计专项研究                                    </span><span lang="null">1</span></p></footer></section><section class="docx" style="padding: 56.7pt 65.2pt;"><header style="margin-top: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a5"><span>FLORA  /</span><span>  GAME DESIGN LAB                                 </span></p></header><article><p class="docx_1"><span style="font-family: 宋体;">07  </span><span style="font-family: 宋体;">数据验证与迭代计划</span></p><table class="first-row first-col no-vband docx_aff1" style="width: auto;"><colgroup><col style="width: 160.55pt;"><col style="width: 160.55pt;"><col style="width: 160.55pt;"></colgroup><tr><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">指标</span></p></td><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">定义</span></p></td><td style="background-color: rgb(221, 238, 233);"><p><span style="font-family: 宋体;">原型目标</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">自主发现率</span></p></td><td><p><span lang="null" style="font-family: 宋体;">无L2/L3提示发现人数 / 进入人数</span></p></td><td><p><span style="font-family: 宋体;">≥70%</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">主目标到达率</span></p></td><td><p><span lang="null" style="font-family: 宋体;">到达古塔人数 / 进入人数</span></p></td><td><p><span style="font-family: 宋体;">≥80%</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">迷失率</span></p></td><td><p><span lang="null" style="font-family: 宋体;">主动追踪后无进展超120秒人数 / 追踪人数</span></p></td><td><p><span style="font-family: 宋体;">≤15%</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">路线分布</span></p></td><td><p><span lang="null" style="font-family: 宋体;">各首选分支人数 / 分岔人数</span></p></td><td><p><span style="font-family: 宋体;">任一路线不超过80%</span></p></td></tr><tr><td><p><span style="font-family: 宋体;">自主感</span></p></td><td><p><span style="font-family: 宋体;">测试后1–5分主观评分</span></p></td><td><p><span style="font-family: 宋体;">均值≥4</span></p></td></tr></table><p class="docx_21"><span style="font-family: 宋体;">埋点与实验</span></p><p><span style="font-family: 宋体;">记录 session_id、poi_id、timestamp、位置、提示等级、路线ID；</span><span style="font-family: 宋体;">事件包括区域进入、线索可见、主动追踪、提示展示、发现、到达、退出</span><span style="font-family: 宋体;">。</span><span lang="null" style="font-family: 宋体;">可见不等于注意到，应结合录像与访谈。</span></p><p><span lang="null" style="font-family: 宋体;">A组使用明确地图标记，B组使用环境线索与可选提示；保持地图、奖励、移动能力一致。先招募每组12人进行探索性测试，按开放世界经验分层随机分组。小样本只用于发现问题，不作显著性结论。正式实验若以到达率70%提升至80%为目标，双侧</span><span style="font-family: 宋体;">α</span><span lang="null" style="font-family: 宋体;">=0.05、功效80%，粗估每组约293人，另预留无效样本。</span></p><p class="docx_21"><span lang="null" style="font-family: 宋体;">迭代计划</span></p><p><span lang="null" style="font-family: 宋体;">第1周：灰盒与视线验证；第2周：提示状态机与埋点；第3周：可用性测试；第4周：调整遮挡、线索密度及提示阈值。若自主发现率提高但到达率下降，应优先修复路径可读性，而非直接增加强制标记。</span></p><p><span lang="null" style="font-family: 宋体;">结论：弱引导的价值在于让玩家形成自己的探索理由，同时确保必要信息可获得。以上指标均为待验证目标。</span></p></article><footer style="margin-bottom: calc(-27.6px); min-height: calc(27.6px);"><p class="docx_a7"><span lang="null">开放世界弱引导设计专项研究                                    </span><span lang="null">1</span></p></footer></section></div></body></html>

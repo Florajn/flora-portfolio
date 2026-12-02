@@ -416,7 +416,7 @@ function DocumentItem({document: attachment}) {
   async function preview() {
     setError(false);
     try {
-      const { openDocumentPreview } = await import("./document-preview.js?v=1");
+      const { openDocumentPreview } = await import("./document-preview.js?v=prepared-1");
       openDocumentPreview(url.href, name);
     } catch {
       setError(true);
