@@ -360,11 +360,11 @@ const isPagesHost = ["flora-fxy.com", "www.flora-fxy.com"].includes(location.hos
   || location.hostname.endsWith(".github.io");
 const canEditContent = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 const pendingStaticData = new Map();
-const projectsRevision = Date.now().toString(36);
+const contentRevision = Date.now().toString(36);
 
 function readStaticData(filename) {
   if (!pendingStaticData.has(filename)) {
-    const suffix = filename === "projects.json" ? `?view=${projectsRevision}` : "";
+    const suffix = ["projects.json", "design-articles.json"].includes(filename) ? `?view=${contentRevision}` : "";
     const request = fetch(`./data/${filename}${suffix}`).then(response => {
       if (!response.ok) throw new Error(`Unable to load ${filename}`);
       return response.json();
@@ -414,7 +414,7 @@ function DocumentItem({document: attachment}) {
   const canPreview = url?.origin === location.origin && ["docx", "pdf"].includes(type);
   const warm = v.useCallback(() => {
     if (!canPreview || type !== "docx" || navigator.connection?.saveData) return;
-    void import("./document-preview.js?v=prepared-2").then(({ warmDocumentPreview }) => {
+    void import("./document-preview.js?v=stardew-1").then(({ warmDocumentPreview }) => {
       warmDocumentPreview(url.href);
     }).catch(() => {});
   }, [canPreview, type, url?.href]);
@@ -434,7 +434,7 @@ function DocumentItem({document: attachment}) {
   async function preview() {
     setError(false);
     try {
-      const { openDocumentPreview } = await import("./document-preview.js?v=prepared-2");
+      const { openDocumentPreview } = await import("./document-preview.js?v=stardew-1");
       openDocumentPreview(url.href, name);
     } catch {
       setError(true);

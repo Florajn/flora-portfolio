@@ -11,7 +11,9 @@ const preparedPreviews = {
   "/uploads/1796133273697-三角洲行动_游戏策划视角专项分析_独立文档.docx": "1796133273697-459465fc71.html",
   "/uploads/1796134154200-搜打撤玩法专项研究.docx": "1796134154200-fab670b433.html",
   "/uploads/1796134407432-开放世界弱引导设计专项研究.docx": "1796134407432-cf771d9fee.html",
-  "/uploads/1796136261093-房车搭建技术研究_Astra与Blender工作流.docx": "1796136261093-73905d37f4.html"
+  "/uploads/1796136261093-房车搭建技术研究_Astra与Blender工作流.docx": "1796136261093-73905d37f4.html",
+  "/uploads/1796192449815-星露谷游戏拆解.docx": "1796192449815-394314434b.html",
+  "/uploads/1796192455071-星露谷物语_游戏策划专项分析.docx": "1796192455071-105737e169.html"
 };
 
 const previewCache = new Map();
