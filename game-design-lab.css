@@ -218,6 +218,8 @@
   min-width: 0;
 }
 
+.game-design-lab .gdl-article-grid { justify-content: flex-start; }
+
 @media (min-width: 640px) {
   .gdl-article-grid > article {
     flex-basis: calc((100% - var(--article-gap)) / 2);
