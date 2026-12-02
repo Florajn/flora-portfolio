@@ -36,9 +36,7 @@ export function mountArcade(root) {
               <h1>街机展台</h1>
             </div>
             <div class="cabinet-model">
-              <a class="cabinet-preview" aria-label="进入街机展台" href="#/home?arcade=1">
-                <img src="/images/cabinet-preview.webp" width="572" height="690" alt="" fetchpriority="high">
-              </a>
+              <img class="cabinet-preview" src="/images/cabinet-preview.webp" width="572" height="690" alt="" fetchpriority="high">
               <canvas tabindex="0" aria-label="3D 街机。拖动机身旋转，方向键选频道，Enter 确认，Escape 返回"></canvas>
               <p class="cabinet-render-status" role="status">正在加载 3D 街机…</p>
               <div class="cabinet-model-controls"><span>拖动机身平转</span><button type="button" class="cabinet-reset">重置视角</button></div>
@@ -93,6 +91,11 @@ export function mountArcade(root) {
   let info = false;
   let viewer;
   let viewerLoad;
+  let previewTimer;
+  let previewDrag;
+  let queuedTurn = 0;
+  let previewTurn = 0;
+  const pointers = new AbortController();
   let audio;
   let confirmTimer;
   let selecting = false;
@@ -215,25 +218,42 @@ export function mountArcade(root) {
 
   function startViewer() {
     if (viewer || viewerLoad) return;
-    viewerLoad = import("./cabinet-viewer.js?v=on-demand-1").then(({ createCabinetViewer }) => {
-      if (disposed || !isExhibit()) return;
+    viewerLoad = import("./cabinet-viewer.js?v=homepage-drag-1").then(({ createCabinetViewer }) => {
+      if (disposed) return;
       viewer = createCabinetViewer(modelHost, channels, { action, move, openChannel, showChannels, motion });
+      viewer?.rotateBy(queuedTurn);
+      queuedTurn = 0;
       update();
     }).catch(() => {
-      if (!disposed && isExhibit()) renderStatus.textContent = "3D 街机暂时无法加载，可使用下方按钮和频道卡片。";
+      if (!disposed) renderStatus.textContent = "3D 街机暂时无法加载，可使用频道菜单。";
     }).finally(() => {
       viewerLoad = undefined;
     });
   }
 
-  function stopViewer() {
-    viewer?.dispose();
-    viewer = undefined;
-    renderStatus.hidden = false;
-    renderStatus.textContent = "正在加载 3D 街机…";
-    delete canvas.dataset.ready;
-    canvas.classList.remove("is-dragging");
-    canvas.style.cursor = "";
+  const startOnInteraction = { signal: pointers.signal, capture: true };
+  canvas.addEventListener("pointerdown", event => {
+    if (canvas.dataset.ready || !event.isPrimary || event.button !== 0) return;
+    event.stopImmediatePropagation();
+    previewDrag = { id: event.pointerId, x: event.clientX };
+    canvas.setPointerCapture(event.pointerId);
+    canvas.focus({ preventScroll: true });
+    startViewer();
+  }, startOnInteraction);
+  canvas.addEventListener("pointermove", event => {
+    if (previewDrag?.id !== event.pointerId) return;
+    event.stopImmediatePropagation();
+    const distance = event.clientX - previewDrag.x;
+    previewDrag.x = event.clientX;
+    if (viewer) viewer.rotateBy(distance);
+    else queuedTurn += distance;
+    previewTurn = Math.max(-25, Math.min(25, previewTurn + distance * .25));
+    preview.style.transform = `perspective(900px) rotateY(${previewTurn}deg)`;
+  }, startOnInteraction);
+  for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    canvas.addEventListener(type, event => {
+      if (previewDrag?.id === event.pointerId) previewDrag = undefined;
+    }, startOnInteraction);
   }
 
   root.querySelectorAll("[data-action]").forEach(button => {
@@ -250,19 +270,15 @@ export function mountArcade(root) {
     const next = exhibit ? "exhibit" : "menu";
     if (root.dataset.view === next) return;
     root.dataset.view = next;
-    preview.tabIndex = exhibit ? -1 : 0;
-    preview.setAttribute("aria-hidden", String(exhibit));
     window.scrollTo({ top: 0, behavior: "instant" });
     if (exhibit) {
       startViewer();
       canvas.focus({ preventScroll: true });
-    } else {
-      stopViewer();
     }
   }
 
   function onKey(event) {
-    if (!isExhibit()) return;
+    if (!isExhibit() && event.target !== canvas) return;
     if (dialog.open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target;
     if (!root.contains(target) && target !== document.body) return;
@@ -281,10 +297,17 @@ export function mountArcade(root) {
   window.addEventListener("keydown", onKey);
   window.addEventListener("hashchange", syncView);
   syncView();
+  if (!isExhibit() && !navigator.connection?.saveData) {
+    void preview.decode().catch(() => {}).then(() => {
+      if (!disposed) previewTimer = setTimeout(startViewer, 500);
+    });
+  }
   update();
   return () => {
     disposed = true;
-    stopViewer();
+    clearTimeout(previewTimer);
+    pointers.abort();
+    viewer?.dispose();
     clearTimeout(confirmTimer);
     if (audio) void audio.close().catch(() => {});
     window.removeEventListener("keydown", onKey);

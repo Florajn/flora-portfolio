@@ -312,6 +312,12 @@ export function createCabinetViewer(host, channels, controls) {
     render();
   }
 
+  function rotateBy(pixels) {
+    angle += pixels * .011;
+    pivot.rotation.y = angle;
+    if (model) schedule();
+  }
+
   canvas.addEventListener("pointerdown", event => {
     if (!event.isPrimary || event.button !== 0 || drag) return;
     const target = hit(event);
@@ -387,6 +393,7 @@ export function createCabinetViewer(host, channels, controls) {
   return {
     setScreen,
     press,
+    rotateBy,
     nudge(x, y) { tilt(x, y, performance.now() + 125); },
     dispose() {
       destroyed = true;
