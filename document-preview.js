@@ -14,6 +14,32 @@ const preparedPreviews = {
   "/uploads/1796136261093-房车搭建技术研究_Astra与Blender工作流.docx": "1796136261093-73905d37f4.html"
 };
 
+const previewCache = new Map();
+
+export function warmDocumentPreview(documentUrl) {
+  const url = new URL(documentUrl, location.href);
+  const prepared = preparedPreviews[decodeURI(url.pathname)];
+  if (url.origin === location.origin && prepared) {
+    void fetchPreparedPreview(prepared).catch(() => {});
+  }
+}
+
+function fetchPreparedPreview(filename) {
+  if (previewCache.has(filename)) return previewCache.get(filename);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  const request = fetch(`/document-previews/${filename}`, { signal: controller.signal }).then(response => {
+    if (!response.ok) throw new Error("Unable to load the prepared preview");
+    return response.text();
+  }).catch(error => {
+    if (previewCache.get(filename) === request) previewCache.delete(filename);
+    throw error;
+  }).finally(() => clearTimeout(timeout));
+  if (previewCache.size >= 4) previewCache.delete(previewCache.keys().next().value);
+  previewCache.set(filename, request);
+  return request;
+}
+
 export function openDocumentPreview(documentUrl, name) {
   activePreview?.close();
   const url = new URL(documentUrl, location.href);
@@ -62,9 +88,7 @@ export function openDocumentPreview(documentUrl, name) {
 }
 
 async function loadPreparedPreview(filename, frame, signal) {
-  const response = await fetch(`/document-previews/${filename}`, { signal });
-  if (!response.ok) throw new Error("Unable to load the prepared preview");
-  const html = await response.text();
+  const html = await fetchPreparedPreview(filename);
   signal.throwIfAborted();
   frame.setAttribute("sandbox", "");
   frame.srcdoc = html.replace("__PREVIEW_ASSET_ORIGIN__", location.origin);

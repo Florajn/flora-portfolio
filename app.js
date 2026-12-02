@@ -407,16 +407,34 @@ function cd(){const{profile:o,fetchProfile:n,updateProfile:r,uploadImage:i}=Fa()
 `).map(i=>i.trim()).filter(Boolean);return s.jsx("div",{className:"space-y-2.5",children:r.map((i,c)=>s.jsx("p",{className:`text-[15px] leading-[1.9] ${n?"text-[#8A8A8A]":"text-[#444444]"}`,children:i},c))})}function ds({children:o}){return s.jsx("h3",{className:"mb-3 font-mono text-[11px] tracking-[0.25em] text-[#B4BCAF]",children:o})}function zf({list:o,onZoom:n}){return o.length===0?null:s.jsx("div",{className:`grid gap-3 ${o.length===1?"grid-cols-1":"grid-cols-2 md:grid-cols-3"}`,children:o.map((r,i)=>s.jsx("button",{type:"button",onClick:()=>n==null?void 0:n(r),className:"group relative aspect-video overflow-hidden rounded-md border border-[#E5E9E2] bg-[#F7F9F5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF00]",children:s.jsx("img",{src:r,alt:`图片 ${i+1}`,loading:"lazy",className:"h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"})},i))})}function K2({list:o,onZoom:n}){const r=o.filter(i=>i.url);return r.length===0?null:s.jsx("div",{className:"grid gap-4 sm:grid-cols-2 md:grid-cols-3",children:r.map((i,c)=>s.jsxs("figure",{className:"space-y-2",children:[s.jsx("button",{type:"button",onClick:()=>n==null?void 0:n(i.url),className:"group relative block aspect-video w-full overflow-hidden rounded-md border border-[#E5E9E2] bg-[#F7F9F5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF00]",children:s.jsx("img",{src:i.url,alt:i.title||`截图 ${c+1}`,loading:"lazy",className:"h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"})}),i.title?s.jsx("figcaption",{className:"text-[13px] font-medium text-[#333333]",children:i.title}):null,i.caption?s.jsx("p",{className:"text-[12px] leading-relaxed text-[#8A8A8A]",children:i.caption}):null]},c))})}function Q2(o){return/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(o)||o.startsWith("/uploads/")}function wf({list:o}){const n=o.filter(r=>r.url);return n.length===0?null:s.jsx("div",{className:"space-y-5",children:n.map((r,i)=>{const c=Q2(r.url);return s.jsxs("div",{className:"space-y-2",children:[r.kind||r.title?s.jsxs("div",{className:"flex items-center gap-2",children:[r.kind?s.jsx("span",{className:"flora-chip",children:r.kind}):null,r.title?s.jsx("span",{className:"text-[13px] text-[#444444]",children:r.title}):null]}):null,c?s.jsx("div",{className:"overflow-hidden rounded-md border border-[#E5E9E2] bg-[#111111]",children:s.jsx("video",{src:r.url,controls:!0,preload:"metadata",className:"w-full"})}):s.jsxs("a",{href:r.url,target:"_blank",rel:"noreferrer",className:"btn-pop btn-pop-outline text-sm",children:[s.jsx(sz,{className:"h-3.5 w-3.5"})," 播放视频"]})]},i)})})}
 function DocumentItem({document: attachment}) {
   const [error, setError] = v.useState(false);
+  const previewButton = v.useRef(null);
   let url;
-  try { url = new URL(attachment.url, location.href); } catch { return null; }
-  if (!["http:", "https:", "file:"].includes(url.protocol)) return null;
-  const type = /\.([a-z0-9]+)$/i.exec(url.pathname)?.[1].toLowerCase();
-  const canPreview = url.origin === location.origin && ["docx", "pdf"].includes(type);
+  try { url = new URL(attachment.url, location.href); } catch {}
+  const type = url && /\.([a-z0-9]+)$/i.exec(url.pathname)?.[1].toLowerCase();
+  const canPreview = url?.origin === location.origin && ["docx", "pdf"].includes(type);
+  const warm = v.useCallback(() => {
+    if (!canPreview || type !== "docx" || navigator.connection?.saveData) return;
+    void import("./document-preview.js?v=prepared-2").then(({ warmDocumentPreview }) => {
+      warmDocumentPreview(url.href);
+    }).catch(() => {});
+  }, [canPreview, type, url?.href]);
+  v.useEffect(() => {
+    if (!canPreview || type !== "docx" || !window.IntersectionObserver || !previewButton.current) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        warm();
+      }
+    }, { rootMargin: "320px" });
+    observer.observe(previewButton.current);
+    return () => observer.disconnect();
+  }, [canPreview, type, warm]);
+  if (!url || !["http:", "https:", "file:"].includes(url.protocol)) return null;
   const name = attachment.name || attachment.url;
   async function preview() {
     setError(false);
     try {
-      const { openDocumentPreview } = await import("./document-preview.js?v=prepared-1");
+      const { openDocumentPreview } = await import("./document-preview.js?v=prepared-2");
       openDocumentPreview(url.href, name);
     } catch {
       setError(true);
@@ -430,7 +448,7 @@ function DocumentItem({document: attachment}) {
       s.jsxs("div", {
         className: "doc-attachment-actions",
         children: [
-          canPreview && s.jsx("button", { type: "button", onClick: preview, "aria-label": `预览：${name}`, children: "预览" }),
+          canPreview && s.jsx("button", { type: "button", ref: previewButton, onPointerEnter: warm, onFocus: warm, onClick: preview, "aria-label": `预览：${name}`, children: "预览" }),
           s.jsx("a", { href: url.href, download: url.origin === location.origin ? "" : undefined, target: url.origin === location.origin ? undefined : "_blank", rel: "noreferrer", "aria-label": `下载：${name}`, children: "下载" }),
         ],
       }),
