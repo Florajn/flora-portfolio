@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>访问统计 · FLORA 管理后台</title>
+  <link rel="stylesheet" href="/ui.css">
+  <script type="module" src="/ui.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">FLORA <small>私有后台</small></div>
+    <nav aria-label="后台导航"><a href="#traffic">访问统计</a><a href="#applications">投递追踪</a></nav>
+    <button id="logout">退出登录</button>
+  </header>
+  <main>
+    <section id="traffic">
+      <div class="section-title"><div><h1>网站访问统计</h1><p>北京时间 · 实时数据每 30 秒刷新</p></div>
+        <label>报表范围
+          <select id="days"><option value="7">近 7 日</option><option value="30" selected>近 30 日</option></select>
+        </label>
+      </div>
+      <p id="status" role="status">正在读取统计。</p>
+      <section id="metrics" class="metrics" aria-label="访问概览"></section>
+      <div id="reports" class="reports"></div>
+    </section>
+    <section id="applications">
+      <div class="section-title"><h2>求职投递追踪</h2><a id="exclude" class="subtle" target="_blank" rel="noopener">排除本浏览器</a></div>
+      <form id="campaign" class="panel campaign-form">
+        <label>公司<input required name="company" maxlength="100"></label>
+        <label>招聘平台<input required name="platform" maxlength="100"></label>
+        <label>岗位<input required name="role" maxlength="100"></label>
+        <label>投递日期<input required type="date" name="appliedOn"></label>
+        <button class="primary">生成专属链接</button>
+        <p id="campaign-status" role="status"></p>
+      </form>
+      <div id="funnel" class="metrics" aria-label="求职转化漏斗"></div>
+      <div id="company"></div>
+      <div id="campaigns"></div>
+    </section>
+  </main>
+</body>
+</html>

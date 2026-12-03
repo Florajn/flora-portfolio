@@ -67,6 +67,11 @@ export function openDocumentPreview(documentUrl, name) {
   document.body.append(dialog);
   dialog.showModal();
   activePreview = dialog;
+  frame.addEventListener("load", () => {
+    if (!controller.signal.aborted && dialog.open) window.dispatchEvent(new CustomEvent("flora:analytics", {
+      detail: { kind: "document_read", subject: url.pathname.match(/\/(\d+)-/)?.[1] || "" },
+    }));
+  }, { once: true });
 
   if (/\.pdf$/i.test(url.pathname)) {
     frame.src = url.href;

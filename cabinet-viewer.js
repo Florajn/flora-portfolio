@@ -360,6 +360,9 @@ export function createCabinetViewer(host, channels, controls) {
 
   function endDrag(event) {
     if (event.pointerId !== drag?.id) return;
+    if (event.type === "pointerup" && drag.moved) window.dispatchEvent(new CustomEvent("flora:analytics", {
+      detail: { kind: "arcade_interaction", subject: drag.action === "stick" ? "joystick" : "rotate" },
+    }));
     if (drag.action === "stick") {
       tilt(0, 0, 0);
       if (!drag.moved && event.type === "pointerup") controls.move(1, 0);

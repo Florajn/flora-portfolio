@@ -4,17 +4,73 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="flora-analytics-endpoint" content="">
+    <meta name="flora-umami-script" content="">
+    <meta name="flora-umami-site" content="">
     <title>作品集 · Portfolio</title>
     <link rel="stylesheet" href="./app.css?v=5c8aac025d">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
-    <script type="module" src="./app.js?v=47f4b30128"></script>
+    <script type="module" src="./app.js?v=d2461080db"></script>
     <link rel="stylesheet" href="/game-design-lab.css?v=catalog-left-1">
     <link rel="stylesheet" href="/home-arcade.css?v=homepage-drag-1">
     <link rel="stylesheet" href="/game-projects.css?v=project-preview-1">
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (() => {
+        const params = new URLSearchParams(location.search);
+        const hash = location.hash.slice(1).split("?");
+        const hashParams = new URLSearchParams(hash[1]);
+        let excluded = false;
+        try {
+          if (params.has("flora_no_stats")) {
+            localStorage.setItem("flora_no_stats", params.get("flora_no_stats") === "1" ? "1" : "0");
+          }
+          excluded = localStorage.getItem("flora_no_stats") === "1";
+        } catch {
+          excluded = params.get("flora_no_stats") === "1";
+        }
+        const endpoint = document.querySelector('meta[name="flora-analytics-endpoint"]').content;
+        if (!endpoint || excluded || navigator.webdriver || navigator.globalPrivacyControl ||
+            navigator.doNotTrack === "1") return;
+        const getParam = name => params.get(name) || hashParams.get(name);
+        const initial = {
+          path: hash[0] || "/",
+          campaign: getParam("utm_content"),
+          utmSource: getParam("utm_source"),
+          utmMedium: getParam("utm_medium"),
+          utmCampaign: getParam("utm_campaign"),
+        };
+        const queued = [];
+        let scheduled = false;
+        const buffer = event => {
+          if (event.detail?.kind === "route" && !queued.length && event.detail.path === initial.path) {
+            initial.key = event.detail.key;
+            schedule();
+          } else if (queued.length < 32) queued.push(event.detail);
+        };
+        window.addEventListener("flora:analytics", buffer);
+        const load = () => {
+          import("./analytics/tracker.js?v=85f6cf4340").then(({ startTracker }) => {
+            window.removeEventListener("flora:analytics", buffer);
+            startTracker({ endpoint, initial, queued, umami: {
+              url: document.querySelector('meta[name="flora-umami-script"]').content,
+              site: document.querySelector('meta[name="flora-umami-site"]').content,
+            } });
+          }).catch(() => window.removeEventListener("flora:analytics", buffer));
+        };
+        const schedule = () => {
+          if (scheduled) return;
+          scheduled = true;
+          if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 1500 });
+          else setTimeout(load, 20);
+        };
+        if (document.readyState === "complete") schedule();
+        else window.addEventListener("load", schedule, { once: true });
+      })();
+    </script>
   </body>
 </html>

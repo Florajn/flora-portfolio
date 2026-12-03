@@ -143,6 +143,12 @@ export function mountArcade(root) {
   }
 
   function showChannels() {
+    window.dispatchEvent(new CustomEvent("flora:analytics", {
+      detail: { kind: "arcade_interaction", subject: "channel-screen" },
+    }));
+    window.dispatchEvent(new CustomEvent("flora:analytics", {
+      detail: { kind: "lab_start", subject: "arcade-channel-selection" },
+    }));
     selecting = true;
     sound("click");
     update();
@@ -163,6 +169,9 @@ export function mountArcade(root) {
 
   function openChannel(index) {
     if (confirmTimer) return;
+    if (selecting) window.dispatchEvent(new CustomEvent("flora:analytics", {
+      detail: { kind: "lab_complete", subject: "arcade-channel-selection" },
+    }));
     active = index;
     update();
     viewer?.press("confirm");
@@ -218,7 +227,7 @@ export function mountArcade(root) {
 
   function startViewer() {
     if (viewer || viewerLoad) return;
-    viewerLoad = import("./cabinet-viewer.js?v=homepage-drag-1").then(({ createCabinetViewer }) => {
+    viewerLoad = import("./cabinet-viewer.js?v=45ce603c92").then(({ createCabinetViewer }) => {
       if (disposed) return;
       viewer = createCabinetViewer(modelHost, channels, { action, move, openChannel, showChannels, motion });
       viewer?.rotateBy(queuedTurn);
@@ -245,6 +254,7 @@ export function mountArcade(root) {
     event.stopImmediatePropagation();
     const distance = event.clientX - previewDrag.x;
     previewDrag.x = event.clientX;
+    if (distance) previewDrag.moved = true;
     if (viewer) viewer.rotateBy(distance);
     else queuedTurn += distance;
     previewTurn = Math.max(-25, Math.min(25, previewTurn + distance * .25));
@@ -252,7 +262,11 @@ export function mountArcade(root) {
   }, startOnInteraction);
   for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
     canvas.addEventListener(type, event => {
-      if (previewDrag?.id === event.pointerId) previewDrag = undefined;
+      if (previewDrag?.id !== event.pointerId) return;
+      if (type === "pointerup" && previewDrag.moved) window.dispatchEvent(new CustomEvent("flora:analytics", {
+        detail: { kind: "arcade_interaction", subject: "rotate" },
+      }));
+      previewDrag = undefined;
     }, startOnInteraction);
   }
 

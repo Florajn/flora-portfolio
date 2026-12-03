@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>登录 · FLORA 管理后台</title>
+  <link rel="stylesheet" href="/ui.css">
+  <script type="module" src="/login.js"></script>
+</head>
+<body class="login-page">
+  <main class="panel login-panel">
+    <div class="brand">FLORA <small>私有后台</small></div>
+    <h1>管理员登录</h1>
+    <form id="login">
+      <label>管理员密码<input name="password" type="password" required maxlength="256" autocomplete="current-password"></label>
+      <button class="primary">登录</button>
+      <p id="notice" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>
