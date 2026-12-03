@@ -4,14 +4,14 @@
 
 后台由独立的 Cloudflare Worker 托管。部署后访问 Worker 的 HTTPS 地址加 `/admin`，用设置的管理员密码登录。正式作品集保持原有导航，不展示后台入口。后台页面、报表和投递接口都由 Worker 校验登录。新建数据库时，后台显示真实的零值和空状态。
 
-当前配置中的数据库 ID 是占位值。正式站的 `flora-analytics-endpoint` 为空时，不加载统计脚本，也不发出统计请求。启用前要先配置 Cloudflare。
+仓库里的 `wrangler.toml` 供本地开发和首次配置使用。正式环境的数据库 ID 保存在本机的 `wrangler.production.toml`。清空正式站的 `flora-analytics-endpoint` 可以停止加载统计脚本。
 
 ## 正式环境配置
 
 1. 在本目录运行 `npx wrangler@4 login`，登录用于该项目的 Cloudflare 账户。
-2. 运行 `npx wrangler@4 d1 create flora-analytics`。把返回的正式数据库 ID 填入 `wrangler.toml` 的 `database_id`。保持 `SITE_ORIGIN` 与访客最终访问的站点 origin 一致，例如 `https://www.flora-fxy.com`。
-3. 运行 `npx wrangler@4 d1 migrations apply flora-analytics --remote`，再运行 `npx wrangler@4 deploy`。记下部署输出中的 Worker HTTPS 地址。
-4. 设置两个 Worker Secrets。用 `npx wrangler@4 secret put SESSION_SECRET` 保存至少 32 个字符的独立随机值。管理员密码至少 16 字符，将密码临时放入本机 `FLORA_ADMIN_PASSWORD` 环境变量，运行 `node password.mjs`，然后用 `npx wrangler@4 secret put ADMIN_PASSWORD_HASH` 保存输出的哈希。生成后从本机环境中清除临时密码变量。密码、哈希和签名密钥都留在服务端。
+2. 仅首次部署时运行 `npx wrangler@4 d1 create flora-analytics`。把 `wrangler.toml` 复制为 `wrangler.production.toml`，在副本的 `database_id` 写入正式数据库 ID，并配置 `preview_urls = false`。保持 `SITE_ORIGIN` 为访客最终访问的站点 origin，目前为 `https://www.flora-fxy.com`。
+3. 运行 `npx wrangler@4 d1 migrations apply flora-analytics --remote --config wrangler.production.toml`，再运行 `npx wrangler@4 deploy --config wrangler.production.toml`。记下部署输出中的 Worker HTTPS 地址。
+4. 管理员使用密码管理器生成至少 32 字符的随机密码。把密码临时放入本机 `FLORA_ADMIN_PASSWORD` 环境变量，用 `node password.mjs` 生成哈希，将哈希保存到 `npx wrangler@4 secret put ADMIN_PASSWORD_HASH --config wrangler.production.toml`，然后清除临时密码变量。用 `npx wrangler@4 secret put SESSION_SECRET --config wrangler.production.toml` 保存独立生成的至少 32 字符随机签名密钥。
 5. 打开 `Worker 地址/admin` 登录。将作品集根目录 `index.html` 中 `flora-analytics-endpoint` 的值填成 Worker HTTPS origin，提交并重新发布主站。Worker 的 `/collect` 只接受配置的站点来源。
 6. 在后台点击「排除本浏览器」，在平时测试网站的每个浏览器或设备上各做一次。该设置存于浏览器本地。访问作品集的 `/?flora_no_stats=0` 可重新启用。
 

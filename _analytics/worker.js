@@ -1,4 +1,5 @@
 import { report } from "./report.js";
+import { adminHashIterations, adminHashVersion } from "./admin-hash.mjs";
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const pagePath = /^\/(home|projects|teardown|resume|lab|project\/\d{1,9}|design\/\d{1,9}|lab\/[a-z0-9-]{1,60})$/;
@@ -58,8 +59,8 @@ async function body(request, size) {
 }
 
 async function login(request, env) {
-  const configured = env.ADMIN_PASSWORD_HASH?.match(/^([0-9a-f]{32}):([0-9a-f]{64})$/);
-  if (!configured || !env.SESSION_SECRET || env.SESSION_SECRET.length < 32) {
+  const configured = env.ADMIN_PASSWORD_HASH?.match(/^([^:]+):([0-9a-f]{32}):([0-9a-f]{64})$/);
+  if (configured?.[1] !== adminHashVersion || !env.SESSION_SECRET || env.SESSION_SECRET.length < 32) {
     return json({ error: "管理员尚未配置。" }, 503);
   }
   const now = Date.now();
@@ -74,9 +75,9 @@ async function login(request, env) {
   const password = (await body(request, 2048))?.password;
   if (typeof password !== "string" || password.length > 256) return json({ error: "登录失败。" }, 401);
   const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
-  const salt = Uint8Array.from(configured[1].match(/../g), byte => parseInt(byte, 16));
-  const hash = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" }, key, 256);
-  if (!equal(hex(new Uint8Array(hash)), configured[2])) return json({ error: "登录失败。" }, 401);
+  const salt = Uint8Array.from(configured[2].match(/../g), byte => parseInt(byte, 16));
+  const hash = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: adminHashIterations, hash: "SHA-256" }, key, 256);
+  if (!equal(hex(new Uint8Array(hash)), configured[3])) return json({ error: "登录失败。" }, 401);
   await env.DB.prepare("DELETE FROM login_attempts WHERE bucket = ?").bind(bucket).run();
   const value = (now + 8 * 3600000) + "." + crypto.randomUUID();
   return json({ ok: true }, 200, { "Set-Cookie": sessionCookie(request, value + "." + await signature(env.SESSION_SECRET, value), 28800) });

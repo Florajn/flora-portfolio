@@ -1,3 +1,4 @@
 .dev.vars
 .dev.vars.*
 .wrangler/
+wrangler.production.toml
