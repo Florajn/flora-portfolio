@@ -161,13 +161,13 @@
     ],
     "videoItems": [
       {
-        "url": "/uploads/today-trip-trailer-web.mp4",
+        "url": "/uploads/today-trip-trailer-stream.mp4",
         "poster": "/uploads/today-trip-trailer-poster.webp",
         "title": "宣传片",
         "kind": "游戏宣传片"
       },
       {
-        "url": "/uploads/today-trip-demo-web.mp4",
+        "url": "/uploads/today-trip-demo-stream.mp4",
         "poster": "/uploads/today-trip-demo-poster.webp",
         "title": "演示视频",
         "kind": "实机演示"
@@ -462,7 +462,7 @@
     ],
     "videoItems": [
       {
-        "url": "/uploads/fire-post-demo-web.mp4",
+        "url": "/uploads/fire-post-demo-stream.mp4",
         "poster": "/uploads/fire-post-demo-poster.webp",
         "title": "演示视频",
         "kind": "实机演示"

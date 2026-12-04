@@ -38,7 +38,7 @@ async function getContent(id, signal) {
   return data;
 }
 
-export default function Development({ react, Link, Hero, id, requestedCategory, chooseCategory }) {
+export default function Development({ react, Link, Hero, Video, id, requestedCategory, chooseCategory }) {
   const h = react.createElement;
   const filterBar = react.useRef(null);
   const [request, setRequest] = react.useState(0);
@@ -136,10 +136,9 @@ export default function Development({ react, Link, Hero, id, requestedCategory, 
         project.stack && h("p", { className: "dev-stack" }, "技术栈 · " + project.stack),
         prototype && h("a", { className: "dev-action", href: prototype, target: "_blank", rel: "noopener noreferrer" }, "打开原型 ↗")),
       project.cover && h("div", { className: "dev-cover" }, picture(project.cover, "", { width: 1280, height: 720, loading: "eager" })),
-      video && section("开发视频", h("video", {
-        controls: true, playsInline: true, preload: "none", src: video,
-        "aria-label": project.title + "开发视频",
-      }, "该浏览器无法播放此视频。"), "dev-video"),
+      video && section("开发视频", h(Video, {
+        src: video, poster: mediaUrl(project.cover), label: project.title + "开发视频",
+      }), "dev-video"),
       Boolean(project.screenshots.length) && section("工程截图", h("div", { className: "dev-gallery" }, project.screenshots.map(
         (image, index) => h(react.Fragment, { key: index }, figure(image.url, image.caption || "工程截图 " + (index + 1)))))),
       project.architecture && section("技术架构图", figure(project.architecture, project.title + "技术架构图")),
