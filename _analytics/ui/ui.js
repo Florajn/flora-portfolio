@@ -9,6 +9,7 @@ const eventLabels = {
 };
 const defaultPages = {
   "/home": "首页", "/projects": "游戏作品", "/teardown": "游戏策划", "/resume": "在线简历", "/lab": "可玩实验室",
+  "/development": "游戏开发",
 };
 const pageNames = { ...defaultPages };
 const deviceNames = { desktop: "桌面端", mobile: "手机", tablet: "平板" };

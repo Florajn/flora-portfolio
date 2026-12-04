@@ -5,6 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="flora-analytics-endpoint" content="https://flora-private-analytics.flora-fxy.workers.dev">
+    <meta name="flora-development-endpoint" content="https://flora-private-analytics.flora-fxy.workers.dev">
     <meta name="flora-umami-script" content="">
     <meta name="flora-umami-site" content="">
     <title>作品集 · Portfolio</title>
@@ -12,9 +13,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
-    <script type="module" src="./app.js?v=d2461080db"></script>
+    <script type="module" src="./app.js?v=development-1"></script>
     <link rel="stylesheet" href="/game-design-lab.css?v=catalog-left-1">
-    <link rel="stylesheet" href="/home-arcade.css?v=homepage-drag-1">
+    <link rel="stylesheet" href="/home-arcade.css?v=development-1">
     <link rel="stylesheet" href="/game-projects.css?v=project-preview-1">
   </head>
   <body>
@@ -54,7 +55,7 @@
         };
         window.addEventListener("flora:analytics", buffer);
         const load = () => {
-          import("./analytics/tracker.js?v=85f6cf4340").then(({ startTracker }) => {
+          import("./analytics/tracker.js?v=development-1").then(({ startTracker }) => {
             window.removeEventListener("flora:analytics", buffer);
             startTracker({ endpoint, initial, queued, umami: {
               url: document.querySelector('meta[name="flora-umami-script"]').content,

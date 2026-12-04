@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>游戏开发管理 · FLORA</title>
+  <link rel="stylesheet" href="/ui.css">
+  <script type="module" src="/development-editor.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">FLORA <small>私有后台</small></div>
+    <nav aria-label="后台导航"><a href="/admin">返回管理后台</a></nav>
+  </header>
+  <main>
+    <div class="section-title">
+      <div><h1>游戏开发项目</h1><p>草稿保存后，可单独发布到作品集。</p></div>
+      <button type="button" class="primary" id="new-project" disabled>新增项目</button>
+    </div>
+    <p id="editor-status" role="status"></p>
+    <div class="dev-editor-layout">
+      <section class="panel dev-editor-library" aria-label="项目列表">
+        <label>按分类查看<select id="category-filter"></select></label>
+        <ul id="project-list" class="dev-editor-list"></ul>
+      </section>
+      <form class="panel dev-editor-form" id="dev-project-form" hidden>
+        <h2 id="form-heading">新增项目</h2>
+        <label>项目标题<input required name="title" maxlength="90"></label>
+        <div class="dev-editor-fields">
+          <label>分类<select required name="category"></select></label>
+          <label>开发状态<select required name="status"></select></label>
+        </div>
+        <label>项目简介<textarea required name="summary" maxlength="360" rows="3"></textarea></label>
+        <label>技术栈<input name="stack" maxlength="240" placeholder="例如 Unity、C#"></label>
+        <details>
+          <summary>视频、工程截图与架构图</summary>
+          <p class="muted">填写 HTTPS 链接或作品集站内路径。视频建议使用可直接播放的 MP4 或 WebM。</p>
+          <label>封面图片<input name="cover" maxlength="1024" placeholder="/images/example.webp"></label>
+          <label>开发视频<input name="video" maxlength="1024" placeholder="https://…/demo.mp4"></label>
+          <label>工程截图<textarea name="screenshots" maxlength="14000" rows="4" placeholder="每行一张：/images/example.webp | 截图说明"></textarea></label>
+          <label>技术架构图<input name="architecture" maxlength="1024"></label>
+          <label>可玩原型链接<input name="prototype" maxlength="1024"></label>
+        </details>
+        <details>
+          <summary>代码、开发流程与技术复盘</summary>
+          <label>代码标题或语言<input name="codeLabel" maxlength="80" placeholder="例如 C# · 输入控制"></label>
+          <label>代码片段<textarea name="code" maxlength="12000" rows="7" spellcheck="false"></textarea></label>
+          <label>开发流程<textarea name="workflow" maxlength="5000" rows="4"></textarea></label>
+          <label>AI 工具使用说明<textarea name="aiUsage" maxlength="5000" rows="4"></textarea></label>
+          <label>技术复盘<textarea name="retrospective" maxlength="5000" rows="4"></textarea></label>
+        </details>
+        <div class="dev-editor-actions">
+          <button type="submit" class="primary">保存草稿</button>
+          <button type="button" id="publish-project" hidden>保存并发布</button>
+          <button type="button" id="unpublish-project" hidden>下架</button>
+          <a id="view-project" hidden target="_blank" rel="noopener">查看正式页面 ↗</a>
+          <button type="button" id="delete-project" class="dev-editor-delete" hidden>删除项目</button>
+        </div>
+        <p id="form-status" role="status"></p>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

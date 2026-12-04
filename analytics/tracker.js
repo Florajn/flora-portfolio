@@ -1,4 +1,4 @@
-const routePattern = /^\/(home|projects|teardown|resume|lab|project\/\d{1,9}|design\/\d{1,9}|lab\/[a-z0-9-]{1,60})$/;
+const routePattern = /^\/(home|projects|teardown|resume|lab|development|project\/\d{1,9}|design\/\d{1,9}|(?:lab|development)\/[a-z0-9-]{1,60})$/;
 const idPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const duration = 30 * 60000;
 const sourceCodes = new Set(["boss", "linkedin", "liepin", "lagou", "zhaopin", "job51", "indeed", "email", "website", "other"]);

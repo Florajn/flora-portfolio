@@ -20,9 +20,9 @@ const buttons = {
   info: ["Button_03_Green_Cap", "COL_Button_03", "Button_06_Green_Cap", "COL_Button_06", "Button_09_Green_Cap", "COL_Button_09"],
 };
 
-const screenCards = [22, 227, 432].map(x => ({ x, y: 110, width: 186, height: 188 }));
-
 export function createCabinetViewer(host, channels, controls) {
+  const cardWidth = (596 - 12 * (channels.length - 1)) / channels.length;
+  const screenCards = channels.map((_, index) => ({ x: 22 + index * (cardWidth + 12), y: 110, width: cardWidth, height: 188 }));
   const canvas = host.querySelector("canvas");
   const feedback = host.querySelector(".cabinet-render-status");
   let renderer;
@@ -88,7 +88,7 @@ export function createCabinetViewer(host, channels, controls) {
   const images = channels.map(channel => {
     const image = new Image();
     image.onload = () => { if (!destroyed) refresh(); };
-    image.src = channel.image;
+    if (channel.image) image.src = channel.image;
     return image;
   });
 
@@ -150,6 +150,10 @@ export function createCabinetViewer(host, channels, controls) {
             const h = image.naturalHeight * scale;
             paint.drawImage(image, (width - w) / 2, (105 - h) / 2, w, h);
             paint.restore();
+          } else if (!channel.image) {
+            paint.fillStyle = "#c8ff00";
+            paint.font = "bold 36px monospace";
+            paint.fillText("</>", width / 2, 65);
           }
           paint.strokeStyle = selected ? "#d1ff52" : "#687870";
           paint.lineWidth = selected ? 4 : 2;

@@ -1,0 +1,135 @@
+import { categories, statuses } from "./game-development-taxonomy.js";
+
+const basePath = "/development";
+const projectId = /^[a-f0-9-]{36}$/i;
+const endpoint = document.querySelector('meta[name="flora-development-endpoint"]')?.content;
+const content = new Map();
+const lifetime = 15_000;
+
+function mediaUrl(value) {
+  if (!value) return undefined;
+  try {
+    const address = new URL(value, location.origin);
+    if (address.protocol === "https:" || address.origin === location.origin) return address.href;
+  } catch {}
+  return undefined;
+}
+
+async function getContent(id, signal) {
+  if (id && !projectId.test(id)) return null;
+  const path = "/public/development" + (id ? "/" + id : "");
+  const cached = content.get(path);
+  if (cached && Date.now() < cached.expires) return cached.data;
+  if (!endpoint) throw new Error("项目服务未配置。");
+  const response = await fetch(new URL(path, endpoint), { signal, credentials: "omit" });
+  if (response.status === 404 && id) return null;
+  if (!response.ok) throw new Error("项目读取失败。");
+  const data = await response.json();
+  if (content.size >= 32) content.delete(content.keys().next().value);
+  content.set(path, { data, expires: Date.now() + lifetime });
+  return data;
+}
+
+export default function Development({ react, Link, id, requestedCategory, chooseCategory }) {
+  const h = react.createElement;
+  const [request, setRequest] = react.useState(0);
+  const [loaded, setLoaded] = react.useState(null);
+  const key = (id || "catalog") + ":" + request;
+  const current = loaded?.key === key ? loaded : null;
+  const category = Object.hasOwn(categories, requestedCategory) ? requestedCategory : "";
+  const query = category ? "?category=" + category : "";
+
+  react.useEffect(() => {
+    const controller = new AbortController();
+    getContent(id, controller.signal).then(data => {
+      if (!controller.signal.aborted) setLoaded({ key, data });
+    }).catch(() => {
+      if (!controller.signal.aborted) setLoaded({ key, failed: true });
+    });
+    return () => controller.abort();
+  }, [id, key]);
+
+  function picture(url, alt, extra = {}) {
+    return h("img", { src: mediaUrl(url), alt, loading: "lazy", decoding: "async", ...extra });
+  }
+
+  function badge(project) {
+    return h("span", { className: "dev-badge", "data-status": project.status }, statuses[project.status]);
+  }
+
+  function listCard(project) {
+    return h(Link, { key: project.id, className: "dev-card", to: basePath + "/" + project.id + query },
+      h("div", { className: "dev-card-media" }, project.cover ? picture(project.cover, "", { width: 640, height: 360 }) :
+        h("span", { className: "dev-card-placeholder", "aria-hidden": "true" }, "</>")),
+      h("div", { className: "dev-card-body" },
+        h("div", { className: "dev-card-meta" }, h("span", null, categories[project.category]), badge(project)),
+        h("h2", null, project.title),
+        h("p", null, project.summary),
+        h("span", { className: "dev-card-link", "aria-hidden": "true" }, "查看项目 →")));
+  }
+
+  function filters() {
+    return h("div", { className: "dev-filters", role: "group", "aria-label": "项目分类" },
+      [["", "全部项目"], ...Object.entries(categories)].map(([value, label]) =>
+        h("button", { key: value, type: "button", "aria-pressed": category === value,
+          onClick: () => chooseCategory(value) }, label)));
+  }
+
+  function section(title, children, className = "") {
+    return h("section", { className: "dev-section " + className }, h("h2", null, title), children);
+  }
+
+  function figure(url, caption) {
+    return h("figure", null,
+      h("a", { href: mediaUrl(url), target: "_blank", rel: "noopener noreferrer", "aria-label": caption + "，在新窗口查看" },
+        picture(url, caption, { width: 1280, height: 720 })),
+      h("figcaption", null, caption));
+  }
+
+  function detail(project) {
+    const video = mediaUrl(project.video);
+    const prototype = mediaUrl(project.prototype);
+    return h("article", { className: "dev-wrap dev-detail" },
+      h("header", null,
+        h("div", { className: "dev-card-meta" }, h("span", null, categories[project.category]), badge(project)),
+        h("h1", null, project.title),
+        h("p", { className: "dev-summary" }, project.summary),
+        project.stack && h("p", { className: "dev-stack" }, "技术栈 · " + project.stack),
+        prototype && h("a", { className: "dev-action", href: prototype, target: "_blank", rel: "noopener noreferrer" }, "打开原型 ↗")),
+      project.cover && h("div", { className: "dev-cover" }, picture(project.cover, "", { width: 1280, height: 720, loading: "eager" })),
+      video && section("开发视频", h("video", {
+        controls: true, playsInline: true, preload: "none", src: video,
+        "aria-label": project.title + "开发视频",
+      }, "该浏览器无法播放此视频。"), "dev-video"),
+      Boolean(project.screenshots.length) && section("工程截图", h("div", { className: "dev-gallery" }, project.screenshots.map(
+        (image, index) => h(react.Fragment, { key: index }, figure(image.url, image.caption || "工程截图 " + (index + 1)))))),
+      project.architecture && section("技术架构图", figure(project.architecture, project.title + "技术架构图")),
+      project.code && section("代码展示", h("div", { className: "dev-code" },
+        project.codeLabel && h("p", null, project.codeLabel),
+        h("pre", { tabIndex: 0 }, h("code", null, project.code)))),
+      project.workflow && section("开发流程", h("p", { className: "dev-prose" }, project.workflow)),
+      project.aiUsage && section("AI 工具使用说明", h("p", { className: "dev-prose" }, project.aiUsage)),
+      project.retrospective && section("技术复盘", h("p", { className: "dev-prose" }, project.retrospective)));
+  }
+
+  let body;
+  if (!current) body = h("p", { className: "dev-message", role: "status" }, "正在加载项目…");
+  else if (current.failed) body = h("div", { className: "dev-message", role: "status" },
+    h("p", null, "暂时无法加载开发项目。"), h("button", { className: "dev-action", onClick: () => setRequest(request + 1) }, "重试"));
+  else if (id) body = current.data ? detail(current.data) : h("div", { className: "dev-message" },
+    h("h1", null, "未找到该项目"), h("p", null, "该项目可能尚未发布或已下架。"));
+  else {
+    const projects = current.data.projects.filter(project => !category || project.category === category);
+    body = projects.length ? h("div", { className: "dev-grid" }, projects.map(listCard)) :
+      h("p", { className: "dev-message" }, category ? "这个分类暂无已发布项目。" : "暂无已发布的开发项目。");
+  }
+
+  if (id) return h("main", { className: "development-page" },
+    h("div", { className: "dev-wrap dev-back" }, h(Link, { to: basePath + query }, "← 返回游戏开发")),
+    current?.data ? body : h("div", { className: "dev-wrap" }, body));
+  return h("main", { className: "development-page" },
+    h("header", { className: "dev-hero" }, h("div", { className: "dev-wrap" },
+      h("p", { lang: "en" }, "GAME DEVELOPMENT"),
+      h("h1", null, "游戏开发"))),
+    h("div", { className: "dev-wrap dev-catalog" }, filters(), body));
+}

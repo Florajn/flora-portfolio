@@ -1,8 +1,10 @@
 import { report } from "./report.js";
 import { adminHashIterations, adminHashVersion } from "./admin-hash.mjs";
+import { adminDevelopment, publicDevelopment } from "./development.js";
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const pagePath = /^\/(home|projects|teardown|resume|lab|project\/\d{1,9}|design\/\d{1,9}|lab\/[a-z0-9-]{1,60})$/;
+const pagePath = /^\/(home|projects|teardown|resume|lab|development|project\/\d{1,9}|design\/\d{1,9}|(?:lab|development)\/[a-z0-9-]{1,60})$/;
+const developmentPath = /^\/(public\/development|api\/development)(?:\/([0-9a-f-]{36}))?$/i;
 const bot = /bot|crawler|spider|preview|headless|slurp|curl|wget|facebookexternalhit|telegrambot|googleinspection|lighthouse/i;
 const names = new Set([
   "pageview", "page_time", "arcade_interaction", "project_click", "video_play", "video_complete",
@@ -171,17 +173,26 @@ export default {
     const path = url.pathname;
     try {
       if (path === "/collect") return await collect(request, env);
-      if (path === "/ui.css" || path === "/ui.js" || path === "/login.js") return await asset(request, env, path);
+      const development = path.match(developmentPath);
+      if (development?.[1] === "public/development") return await publicDevelopment(request, env, json, development[2]);
+      if (["/ui.css", "/ui.js", "/login.js", "/development-editor.js"].includes(path)) return await asset(request, env, path);
       const authenticated = await isAdmin(request, env);
+      if (request.method === "GET" && path === "/admin/development") {
+        if (!authenticated) return Response.redirect(new URL("/login?next=development", url), 303);
+        return await asset(request, env, "/development-editor.html");
+      }
       if (request.method === "GET" && (path === "/" || path === "/admin" || path === "/login")) {
         if (!authenticated && path !== "/login") return Response.redirect(new URL("/login", url), 303);
-        if (authenticated && path === "/login") return Response.redirect(new URL("/admin", url), 303);
+        if (authenticated && path === "/login") {
+          return Response.redirect(new URL(url.searchParams.get("next") === "development" ? "/admin/development" : "/admin", url), 303);
+        }
         return await asset(request, env, authenticated ? "/dashboard.html" : "/login.html");
       }
       if (!path.startsWith("/api/")) return json({ error: "Not found" }, 404);
       if (request.method !== "GET" && request.headers.get("Origin") !== url.origin) return json({ error: "Forbidden" }, 403);
       if (path === "/api/login" && request.method === "POST") return await login(request, env);
       if (!authenticated) return json({ error: "请先登录。" }, 401);
+      if (development?.[1] === "api/development") return await adminDevelopment(request, env, json, body, development[2]);
       if (path === "/api/logout" && request.method === "POST") {
         return json({ ok: true }, 200, { "Set-Cookie": sessionCookie(request, "", 0) });
       }

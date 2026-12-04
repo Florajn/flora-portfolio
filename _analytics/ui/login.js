@@ -11,7 +11,7 @@ form.addEventListener("submit", async event => {
       body: JSON.stringify({ password: new FormData(form).get("password") }),
     });
     if (!response.ok) throw new Error((await response.json()).error);
-    location.replace("/admin");
+    location.replace(new URLSearchParams(location.search).get("next") === "development" ? "/admin/development" : "/admin");
   } catch (error) {
     notice.textContent = error.message || "登录失败，请稍后再试。";
     button.disabled = false;

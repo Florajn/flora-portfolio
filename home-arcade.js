@@ -2,6 +2,7 @@ const channels = [
   { title: "在线简历", label: "RESUME", href: "#/resume", theme: "resume", description: "傅秀叶的项目经历与专业能力", image: "/resume-interactive/envelope-front.webp?v=clean" },
   { title: "游戏作品", label: "GAMES", href: "#/projects", theme: "games", description: "游戏项目与开发实录", image: "/images/home-cabinet.webp" },
   { title: "游戏策划", label: "DESIGN LAB", href: "#/teardown", theme: "lab", description: "玩法设计、系统研究与作品拆解", image: "/images/design-lab/category-art.webp" },
+  { title: "游戏开发", label: "GAME DEVELOPMENT", href: "#/development", theme: "development", description: "功能实现、技术原型与开发复盘" },
 ];
 
 const directions = {
@@ -227,7 +228,7 @@ export function mountArcade(root) {
 
   function startViewer() {
     if (viewer || viewerLoad) return;
-    viewerLoad = import("./cabinet-viewer.js?v=45ce603c92").then(({ createCabinetViewer }) => {
+    viewerLoad = import("./cabinet-viewer.js?v=development-1").then(({ createCabinetViewer }) => {
       if (disposed) return;
       viewer = createCabinetViewer(modelHost, channels, { action, move, openChannel, showChannels, motion });
       viewer?.rotateBy(queuedTurn);

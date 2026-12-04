@@ -19,3 +19,19 @@ h1,h2,h3,p{margin:0}h1{font-size:1.75rem}h2{font-size:1.35rem}h3{font-size:1rem}
 .login-page{display:grid;min-height:100svh;place-items:center}.login-panel{width:min(92vw,25rem);display:grid;gap:1.25rem}.login-panel form{display:grid;gap:.8rem}
 @media(max-width:850px){.campaign-form{grid-template-columns:repeat(2,minmax(0,1fr))}.campaign-form .primary{grid-column:1/-1}}
 @media(max-width:560px){.top{flex-wrap:wrap;gap:.65rem}.top nav{order:3;width:100%}.reports{grid-template-columns:minmax(0,1fr)}.section-title{align-items:flex-start}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding-top:.7rem}}
+
+.dev-editor-layout { display:grid; grid-template-columns:minmax(12rem, .7fr) minmax(0, 2fr); gap:1rem; align-items:start; }
+.dev-editor-list { display:grid; gap:.5rem; padding:0; list-style:none; }
+.dev-editor-list button { display:grid; gap:.2rem; text-align:left; width:100%; overflow-wrap:anywhere; }
+.dev-editor-list button[aria-current] { border-color:var(--green); }
+.dev-editor-list small { color:var(--muted); }
+.dev-editor-form:not([hidden]) { display:grid; gap:.85rem; }
+.dev-editor-form :is(input,textarea,select), .dev-editor-library select { width:100%; min-width:0; }
+.dev-editor-form textarea { background:#202228; color:var(--white); border:1px solid var(--line); border-radius:.25rem; padding:.55rem .7rem; font:inherit; resize:vertical; }
+.dev-editor-fields { display:grid; gap:.7rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.dev-editor-form details { border-top:1px solid var(--line); padding-top:.7rem; }
+.dev-editor-form details label,.dev-editor-form details p { margin-top:.65rem; }
+.dev-editor-form summary { cursor:pointer; color:var(--green); }
+.dev-editor-actions { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+.dev-editor-delete { color:#ffb5b5; }
+@media(max-width:700px) { .dev-editor-layout { grid-template-columns:minmax(0,1fr); } }
