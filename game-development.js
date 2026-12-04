@@ -5,6 +5,14 @@ const projectId = /^[a-f0-9-]{36}$/i;
 const endpoint = document.querySelector('meta[name="flora-development-endpoint"]')?.content;
 const content = new Map();
 const lifetime = 15_000;
+const categoryCards = {
+  gameplay: ["GAMEPLAY & SYSTEMS", "玩法、交互与核心系统实现", "#ff4594"],
+  "ai-assisted": ["AI-ASSISTED DEVELOPMENT", "AI 辅助编程、调试与原型验证", "#8ff5fa"],
+  "game-ai": ["GAME AI", "NPC 行为、对话与游戏内决策", "#c8ff00"],
+  "art-workflow": ["ART & TECH WORKFLOW", "AI 美术、资产制作与自动化流程", "#d38af4"],
+  prototype: ["PLAYABLE PROTOTYPES", "可操作的机制与技术原型", "#fff551"],
+  engineering: ["TESTING & OPTIMIZATION", "工程测试、性能分析与迭代", "#7ce8bb"],
+};
 
 function mediaUrl(value) {
   if (!value) return undefined;
@@ -30,8 +38,9 @@ async function getContent(id, signal) {
   return data;
 }
 
-export default function Development({ react, Link, id, requestedCategory, chooseCategory }) {
+export default function Development({ react, Link, Hero, id, requestedCategory, chooseCategory }) {
   const h = react.createElement;
+  const filterBar = react.useRef(null);
   const [request, setRequest] = react.useState(0);
   const [loaded, setLoaded] = react.useState(null);
   const key = (id || "catalog") + ":" + request;
@@ -69,10 +78,40 @@ export default function Development({ react, Link, id, requestedCategory, choose
   }
 
   function filters() {
-    return h("div", { className: "dev-filters", role: "group", "aria-label": "项目分类" },
-      [["", "全部项目"], ...Object.entries(categories)].map(([value, label]) =>
-        h("button", { key: value, type: "button", "aria-pressed": category === value,
-          onClick: () => chooseCategory(value) }, label)));
+    return h("div", { ref: filterBar, className: "dev-filters border-b border-guofeng-bark/40" },
+      h("div", { className: "container mx-auto flex flex-wrap items-center gap-2 px-6 py-4", role: "group", "aria-label": "项目分类" },
+        [["", "全部项目"], ...Object.entries(categories)].map(([value, label], index) =>
+          h("button", { key: value, type: "button", "aria-pressed": category === value,
+            className: "flora-tap btn-pop flora-filter text-[12.5px]" + (category === value ? " is-active" : ""),
+            onClick: () => chooseCategory(value) },
+          index > 0 && h("span", { className: "mr-1.5 font-mono text-[10px] tracking-wider opacity-50", "aria-hidden": "true" }, String(index).padStart(2, "0")),
+          label))));
+  }
+
+  function browseCategories() {
+    return h("section", { className: "gdl-cards dev-categories", "aria-label": "浏览游戏开发分类" },
+      Object.entries(categories).map(([value, label], index) => {
+        const [english, description, accent] = categoryCards[value];
+        return h(Link, {
+          key: value, className: "gdl-card", style: { "--card-accent": accent }, to: basePath + "?category=" + value,
+          onClick: event => {
+            if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+              filterBar.current?.scrollIntoView({ block: "start" });
+            }
+          },
+        },
+          h("span", { className: "gdl-card-frame", "aria-hidden": "true" }),
+          h("div", { className: "gdl-card-content" },
+            h("div", { className: "gdl-card-top", "aria-hidden": "true" },
+              h("span", { className: "gdl-card-number" }, String(index + 1).padStart(2, "0")),
+              h("span", { className: "gdl-card-label" }, english)),
+            h("div", { className: "gdl-card-art", "aria-hidden": "true" },
+              picture("/images/game-development/" + value + ".webp", "", { width: 480, height: 320 })),
+            h("div", { className: "gdl-card-copy" },
+              h("div", { className: "gdl-card-heading" },
+                h("h2", null, label), h("span", { className: "gdl-card-link", "aria-hidden": "true" }, "➜")),
+              h("p", null, description))));
+      }));
   }
 
   function section(title, children, className = "") {
@@ -127,9 +166,11 @@ export default function Development({ react, Link, id, requestedCategory, choose
   if (id) return h("main", { className: "development-page" },
     h("div", { className: "dev-wrap dev-back" }, h(Link, { to: basePath + query }, "← 返回游戏开发")),
     current?.data ? body : h("div", { className: "dev-wrap" }, body));
-  return h("main", { className: "development-page" },
-    h("header", { className: "dev-hero" }, h("div", { className: "dev-wrap" },
-      h("p", { lang: "en" }, "GAME DEVELOPMENT"),
-      h("h1", null, "游戏开发"))),
-    h("div", { className: "dev-wrap dev-catalog" }, filters(), body));
+  return h("main", { className: "development-page dev-landing game-design-lab" },
+    h(Hero, { title: "游戏开发", eyebrow: "GAME DEVELOPMENT",
+      description: "从玩法实现到工程优化，记录游戏开发的实践与实验。", stamp: ["GAME", "DEVELOPMENT."] }),
+    filters(),
+    h("div", { className: "container mx-auto px-6 pb-16 pt-12" },
+      !category && browseCategories(),
+      h("div", { className: category ? undefined : "dev-catalog-results" }, body)));
 }
