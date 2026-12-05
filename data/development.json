@@ -13,7 +13,14 @@
     "screenshots": [],
     "links": [],
     "attachments": [],
-    "blocks": [],
+    "blocks": [
+      {
+        "id": "b6xd9l1ma",
+        "type": "heading",
+        "text": "载具系统开发、游戏物理应用、角色状态管理、多视角控制、交互逻辑设计、三维资产与游戏功能整合。",
+        "level": 3
+      }
+    ],
     "workflow": "",
     "aiUsage": "",
     "retrospective": "",
