@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="flora-analytics-endpoint" content="https://flora-private-analytics.flora-fxy.workers.dev">
-    <meta name="flora-development-endpoint" content="https://flora-private-analytics.flora-fxy.workers.dev">
+    <meta name="flora-development-endpoint" content="/">
     <meta name="flora-umami-script" content="">
     <meta name="flora-umami-site" content="">
     <title>作品集 · Portfolio</title>
@@ -13,7 +13,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
-    <script type="module" src="./app.js?v=video-2"></script>
+    <script type="module">
+      const isAdminRoute = location.hash.startsWith("#/admin");
+      if (isAdminRoute) {
+        document.body.classList.add("cms-admin");
+        document.title = "FLORA CMS · 管理后台";
+        import("./admin/main.js");
+      } else {
+        import("./app.js?v=video-2");
+      }
+    </script>
     <link rel="stylesheet" href="/game-design-lab.css?v=catalog-left-1">
     <link rel="stylesheet" href="/home-arcade.css?v=development-1">
     <link rel="stylesheet" href="/game-projects.css?v=project-preview-1">
@@ -22,6 +31,7 @@
     <div id="root"></div>
     <script>
       (() => {
+        if (location.hash.startsWith("#/admin")) return;
         const params = new URLSearchParams(location.search);
         const hash = location.hash.slice(1).split("?");
         const hashParams = new URLSearchParams(hash[1]);

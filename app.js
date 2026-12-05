@@ -356,8 +356,7 @@ E：与指定容器交互`,feedback:`物品变化实时更新背包显示。
 容器之间共享统一物品管理逻辑。
 章节完成后获得对应纪念品。
 旅行日记逐步记录玩家的旅途经历。`,flow:"",media:[]}],designModules:[{id:"jrco2bh",key:"system",title:"系统设计",text:"",images:[],flow:"",table:"",docs:[]},{id:"01y1rx8",key:"level",title:"关卡设计",text:"",images:[],flow:"",table:"",docs:[]},{id:"4sta8dg",key:"balance",title:"数值设计",text:"",images:[],flow:"",table:"",docs:[]},{id:"advo71s",key:"ui",title:"UI 与交互设计",text:"",images:[],flow:"",table:"",docs:[]}],devTests:[],resultEntries:[{id:"ir4l4wt",key:"demo",label:"Demo 试玩链接",url:"",text:""},{id:"s6xrdya",key:"steam",label:"Steam 商店链接",url:"",text:""},{id:"q735zw9",key:"download",label:"游戏下载链接",url:"",text:""},{id:"bdg30z6",key:"platform",label:"发布平台",url:"",text:""},{id:"ssjkcfw",key:"competition",label:"比赛成果",url:"",text:""},{id:"4xp0ecb",key:"doc",label:"策划文档",url:"",text:""},{id:"cbc9emn",key:"retro",label:"项目复盘",url:"",text:""}],id:1,created_at:"2026-11-27T04:16:05.238Z",updated_at:"2026-11-27T14:31:18.783Z",leader:"队长",download_url:""}],t5=[],n5=[];function us(o){if(o==null)return o;if(typeof o=="string")return o.replace(/\/uploads\//g,"uploads/");if(Array.isArray(o))return o.map(us);if(typeof o=="object"){const n={};for(const r of Object.keys(o))n[r]=us(o[r]);return n}return o}const r5={"profile.json":us($z),"projects.json":us(e5),"portfolio.json":us(t5),"design-articles.json":us(n5)},s5=()=>window.location.protocol==="file:";
-const isPagesHost = ["flora-fxy.com", "www.flora-fxy.com"].includes(location.hostname)
-  || location.hostname.endsWith(".github.io");
+const isPagesHost = false;
 const canEditContent = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 const pendingStaticData = new Map();
 const contentRevision = Date.now().toString(36);

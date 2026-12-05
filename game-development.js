@@ -1,8 +1,10 @@
 import { categories, statuses } from "./game-development-taxonomy.js";
+import { renderBlocks } from "./shared/blocks.js";
 
 const basePath = "/development";
 const projectId = /^[a-f0-9-]{36}$/i;
-const endpoint = document.querySelector('meta[name="flora-development-endpoint"]')?.content;
+const endpointMeta = document.querySelector('meta[name="flora-development-endpoint"]')?.content;
+const endpoint = endpointMeta && endpointMeta !== "/" ? endpointMeta : location.origin;
 const content = new Map();
 const lifetime = 15_000;
 const categoryCards = {
@@ -25,7 +27,7 @@ function mediaUrl(value) {
 
 async function getContent(id, signal) {
   if (id && !projectId.test(id)) return null;
-  const path = "/public/development" + (id ? "/" + id : "");
+  const path = "/api/public/development" + (id ? "/" + id : "");
   const cached = content.get(path);
   if (cached && Date.now() < cached.expires) return cached.data;
   if (!endpoint) throw new Error("项目服务未配置。");
@@ -136,10 +138,12 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
         project.stack && h("p", { className: "dev-stack" }, "技术栈 · " + project.stack),
         prototype && h("a", { className: "dev-action", href: prototype, target: "_blank", rel: "noopener noreferrer" }, "打开原型 ↗")),
       project.cover && h("div", { className: "dev-cover" }, picture(project.cover, "", { width: 1280, height: 720, loading: "eager" })),
+      Boolean(project.blocks?.length) && section("项目正文",
+        h("div", { className: "dev-blocks", dangerouslySetInnerHTML: { __html: renderBlocks(project.blocks) } }), "dev-blocks-section"),
       video && section("开发视频", h(Video, {
         src: video, poster: mediaUrl(project.cover), label: project.title + "开发视频",
       }), "dev-video"),
-      Boolean(project.screenshots.length) && section("工程截图", h("div", { className: "dev-gallery" }, project.screenshots.map(
+      Boolean(project.screenshots?.length) && section("工程截图", h("div", { className: "dev-gallery" }, project.screenshots.map(
         (image, index) => h(react.Fragment, { key: index }, figure(image.url, image.caption || "工程截图 " + (index + 1)))))),
       project.architecture && section("技术架构图", figure(project.architecture, project.title + "技术架构图")),
       project.code && section("代码展示", h("div", { className: "dev-code" },
@@ -147,7 +151,12 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
         h("pre", { tabIndex: 0 }, h("code", null, project.code)))),
       project.workflow && section("开发流程", h("p", { className: "dev-prose" }, project.workflow)),
       project.aiUsage && section("AI 工具使用说明", h("p", { className: "dev-prose" }, project.aiUsage)),
-      project.retrospective && section("技术复盘", h("p", { className: "dev-prose" }, project.retrospective)));
+      project.retrospective && section("技术复盘", h("p", { className: "dev-prose" }, project.retrospective)),
+      Boolean(project.links?.length) && section("项目链接", h("ul", { className: "dev-attachments" }, project.links.map(
+        (link, index) => h("li", { key: index }, h("a", { href: mediaUrl(link.url), target: "_blank", rel: "noopener noreferrer" }, link.label || link.url))))),
+      Boolean(project.attachments?.length) && section("附件", h("ul", { className: "dev-attachments" }, project.attachments.map(
+        (file, index) => h("li", { key: index }, h("a", { href: mediaUrl(file.url), target: "_blank", rel: "noopener noreferrer", download: true },
+          "📎 " + file.name + (file.size ? " · " + file.size : "")))))));
   }
 
   let body;
