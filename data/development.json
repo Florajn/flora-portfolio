@@ -4,7 +4,7 @@
     "category": "gameplay",
     "status": "completed",
     "summary": "基于《今日宜远行》治愈旅行游戏的核心玩法需求，围绕房车载具构建驾驶控制、车辆悬挂、角色上下车、车门交互、多视角切换及车内交互等功能模块。结合 Unity、C# 与 Cinemachine，将三维房车资产与游戏控制系统进行整合，形成集驾驶探索、角色交互与空间体验于一体的载具系统，并应用于森林、沙漠、山村及海岸章节。",
-    "stack": "",
+    "stack": "Unity / C# / Cinemachine / 载具控制 / 物理系统 / 状态机 / 镜头管理 / AI辅助开发",
     "tools": "",
     "cover": "",
     "video": "",
