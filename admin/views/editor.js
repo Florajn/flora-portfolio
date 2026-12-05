@@ -295,7 +295,7 @@ export async function renderEditor(container, { kind, id, defaultCategory = "", 
       const result = await api.post(`/api/admin/content/${encodeURIComponent(item.id)}/publish${kindQuery}`);
       item = result.data;
       updateStatusSlot();
-      toast("已发布，前台刷新即可看到最新内容。", "success");
+      toast("已发布", "success");
     } catch (error) {
       toast(error.message, "error");
     }
@@ -306,7 +306,7 @@ export async function renderEditor(container, { kind, id, defaultCategory = "", 
       const result = await api.post(`/api/admin/content/${encodeURIComponent(item.id)}/unpublish${kindQuery}`);
       item = result.data;
       updateStatusSlot();
-      toast("已下架，公开接口不再返回该内容。", "success");
+      toast("已下架", "success");
     } catch (error) {
       toast(error.message, "error");
     }

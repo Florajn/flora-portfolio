@@ -4,15 +4,22 @@ import { handlePublicApi } from "./public-api.mjs";
 import { handleAdminApi, handleProfileApi, handleSettingsApi } from "./admin-api.mjs";
 import { handleMediaApi } from "./media-api.mjs";
 import { handlePreview } from "./preview.mjs";
+import { createPagesPublisher } from "./pages-publish.mjs";
 import { sendJson, serveStatic, HttpError } from "./http.mjs";
 
 export async function createApp(config) {
   const store = await createStore(config);
   const storage = createStorage(config);
-  const ctx = { config, store, storage };
+  const pages = createPagesPublisher(config, store);
+  const ctx = { config, store, storage, pages };
+  pages?.schedule();
 
   const handler = async (req, res) => {
     try {
+      if (pages && !/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(req.headers.host || "")) {
+        sendJson(res, 403, { success: false, error: "启用 GitHub Pages 同步时，CMS 仅接受本机访问。" });
+        return;
+      }
       const url = new URL(req.url || "/", "http://localhost");
       if (url.pathname.startsWith("/api/")) {
         if (await handlePreview(ctx, req, res, url)) return;

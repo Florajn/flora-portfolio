@@ -33,7 +33,7 @@ export async function renderDashboard(container, ctx) {
       el("div", {},
         el("p", { class: "cms-eyebrow" }, "OVERVIEW"),
         el("h1", {}, "管理概览"),
-        el("p", { class: "cms-muted" }, "所有改动即时保存到内容库，发布后前台自动生效，无需重新部署。")),
+        el("p", { class: "cms-muted" }, ctx.pagesSync ? "发布与下架会自动同步到正式站，可在顶部查看提交状态。" : "发布后，已连接内容库的前台会显示最新内容。")),
       el("div", { class: "cms-mode" },
         el("span", { class: "cms-chip cms-chip-live" }, "数据 · " + data.mode),
         el("span", { class: "cms-chip" }, "素材 · " + (ctx.storage || "local")))),

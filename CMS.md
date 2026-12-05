@@ -4,7 +4,7 @@
 
 - 后台入口：`/#/admin`（不在公开导航中显示）
 - 前台地址：`/#/home`、`/#/projects`、`/#/resume`、`/#/development?category=art-workflow`
-- 发布后前台直接读取数据库，**不需要提交 GitHub，也不需要重新部署**
+- 连接 CMS API 的前台直接读取内容库。GitHub Pages 由本地后台自动导出并触发发布。
 
 ---
 
@@ -50,6 +50,14 @@ npm start
 首次启动会在 `.data/db.json` 自动建立本地内容库（来自 `data/*.json`），并索引 `uploads/` 下已有素材。`.data/`、`.env`、`uploads/cms/`、`backups/` 均已在 `.gitignore` 中。
 
 > 本工作区已经生成过一个**仅供本机开发**的 `.env`：账号 `admin@flora.local`，密码 `flora-local-dev-2026`。正式部署前请删除 `.env` 并重新生成强密码。
+
+### GitHub Pages 自动同步
+
+在本地 .env 中保留 DATA_MODE=local，设置 PAGES_PUBLISH_BRANCH 为 GitHub Pages 的源分支（本站为 main）。确保本机 Git 已登录并有权推送 origin，重启 CMS。本地服务仅监听回环地址，无需开通付费存储。
+
+发布、下架、编辑已发布内容、调整顺序和保存简历都会自动同步。后台顶部显示提交状态，失败时可点「重试同步」。GitHub 收到提交后还需要部署，完成后刷新正式站即可看到更新。
+
+提交包含四个前台 JSON 文件和它们引用的本地素材。草稿、后台数据库、密钥和工作区改动留在本地。GitHub 单文件上限为 100 MiB。自动提交直接写入远程分支，继续在本地修改站点代码前请先同步远程提交。
 
 ### 环境变量
 

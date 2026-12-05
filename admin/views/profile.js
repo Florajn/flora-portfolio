@@ -51,7 +51,7 @@ export async function renderProfile(container) {
       profile = result.data;
       dirty = false;
       json.value = JSON.stringify(profile, null, 2);
-      toast("简历数据已保存，前台刷新即可生效。", "success");
+      toast("简历数据已保存。", "success");
     } catch (error) {
       toast(error.message, "error");
     }
@@ -62,7 +62,7 @@ export async function renderProfile(container) {
       el("div", {},
         el("p", { class: "cms-eyebrow" }, "RESUME"),
         el("h1", {}, "在线简历"),
-        el("p", { class: "cms-muted" }, "对应前台 /#/resume 页面。保存后无需重新部署。")),
+        el("p", { class: "cms-muted" }, "对应前台 /#/resume 页面。")),
       el("div", { class: "cms-row" },
         el("a", { class: "cms-btn cms-btn-ghost", href: "/#/resume", target: "_blank", rel: "noopener" }, "查看前台"),
         el("button", { class: "cms-btn cms-btn-primary", type: "button", onClick: save }, "保存简历"))),

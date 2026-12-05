@@ -129,7 +129,7 @@ export async function renderList(container, options, ctx) {
             const action = item.status === "published" ? "unpublish" : "publish";
             try {
               await api.post(`/api/admin/content/${encodeURIComponent(item.id)}/${action}${kindQuery}`);
-              toast(action === "publish" ? "已发布，前台即刻生效" : "已下架，前台不再展示", "success");
+              toast(action === "publish" ? "已发布" : "已下架", "success");
               await reload();
             } catch (error) {
               toast(error.message, "error");

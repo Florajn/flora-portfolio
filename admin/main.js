@@ -85,6 +85,50 @@ function currentNavId(route) {
   return first;
 }
 
+function pagesSyncControl() {
+  let checking = false;
+  const button = el("button", {
+    class: "cms-btn cms-btn-ghost cms-btn-xs",
+    type: "button",
+    onClick: () => refresh(true),
+  }, "同步正式站");
+  const labels = {
+    queued: "等待同步…",
+    publishing: "正在同步…",
+    submitted: "已提交 GitHub Pages",
+    unchanged: "GitHub 内容已是最新",
+    failed: "重试同步正式站",
+  };
+
+  async function refresh(submit = false) {
+    if (checking) return;
+    checking = true;
+    if (submit) button.disabled = true;
+    try {
+      const endpoint = "/api/admin/pages-sync";
+      const { data } = submit ? await api.post(endpoint) : await api.get(endpoint);
+      const busy = data.phase === "queued" || data.phase === "publishing";
+      button.textContent = labels[data.phase] || "同步正式站";
+      button.title = data.message || "提交后，正式站会在 GitHub Pages 部署完成时更新。";
+      button.disabled = busy;
+      button.classList.toggle("cms-danger", data.phase === "failed");
+      if (submit && data.phase === "failed") toast(data.message, "error");
+    } catch (error) {
+      button.disabled = false;
+      if (submit) toast(error.message, "error");
+    } finally {
+      checking = false;
+    }
+  }
+
+  const timer = setInterval(() => {
+    if (!button.isConnected) clearInterval(timer);
+    else if (!document.hidden) refresh();
+  }, 3000);
+  refresh();
+  return button;
+}
+
 function buildShell() {
   const nav = el("nav", { class: "cms-nav", "aria-label": "后台导航" });
   for (const item of NAV) {
@@ -119,6 +163,7 @@ function buildShell() {
   const topbar = el("header", { class: "cms-topbar" },
     el("div", { class: "cms-topbar-left" }, el("span", { class: "cms-topbar-dot" }), crumb),
     el("div", { class: "cms-topbar-right" },
+      session?.pagesSync ? pagesSyncControl() : null,
       el("span", { class: "cms-chip cms-chip-long" }, session?.email || ""),
       el("span", { class: "cms-chip" }, session?.mode === "supabase" ? "Supabase" : "Local"),
       el("span", { class: "cms-chip cms-chip-live" }, session?.storage === "r2" ? "R2" : "Local Storage")));
@@ -141,6 +186,7 @@ async function renderRoute() {
     email: session.email,
     mode: session.mode,
     storage: session.storage,
+    pagesSync: session.pagesSync,
   };
 
   const first = route.segments[0];

@@ -5,7 +5,7 @@ import { createApp } from "./app.mjs";
 const { ctx, handler } = await createApp(config);
 const server = http.createServer(handler);
 
-server.listen(config.port, () => {
+server.listen(config.port, ctx.pages ? "127.0.0.1" : undefined, () => {
   const base = `http://localhost:${config.port}`;
   console.log("");
   console.log("  FLORA CMS 已启动");

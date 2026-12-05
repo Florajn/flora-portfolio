@@ -86,6 +86,7 @@ export function getConfig(env = process.env) {
   return Object.freeze({
     root: ROOT,
     dataMode,
+    pagesPublishBranch: (env.PAGES_PUBLISH_BRANCH || "").trim(),
     dataDir,
     siteUrl,
     port: int(env.PORT, 4173),

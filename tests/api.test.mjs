@@ -17,6 +17,7 @@ function makeConfig(extra = {}) {
   return getConfig({
     ...process.env,
     DATA_MODE: "local",
+    PAGES_PUBLISH_BRANCH: "",
     DATA_DIR: dataDir,
     SESSION_SECRET: "test-secret-0123456789abcdef0123456789abcdef",
     ADMIN_EMAIL: "admin@flora.local",

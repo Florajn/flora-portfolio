@@ -171,8 +171,16 @@ export async function handleAdminApi(ctx, req, res, url) {
   if (!guard(ctx, req, res)) return true;
 
   if (pathname === "/api/admin/me" && req.method === "GET") {
-    sendJson(res, 200, { success: true, data: { email: config.adminEmail, mode: store.mode, storage: ctx.storage.mode } });
+    sendJson(res, 200, { success: true, data: { email: config.adminEmail, mode: store.mode, storage: ctx.storage.mode, pagesSync: Boolean(ctx.pages) } });
     return true;
+  }
+
+  if (pathname === "/api/admin/pages-sync" && ctx.pages) {
+    if (req.method === "POST") ctx.pages.schedule();
+    if (req.method === "GET" || req.method === "POST") {
+      sendJson(res, 200, { success: true, data: ctx.pages.status() });
+      return true;
+    }
   }
 
   if (pathname === "/api/admin/taxonomy" && req.method === "GET") {
@@ -201,6 +209,7 @@ export async function handleAdminApi(ctx, req, res, url) {
     const normalized = normalizeContent(body.kind, body);
     normalized.data = prepareData(body.kind, normalized.data);
     const item = await store.createContent(normalized, config.adminEmail);
+    if (item.status === "published") ctx.pages?.schedule();
     sendJson(res, 201, { success: true, data: item });
     return true;
   }
@@ -209,6 +218,7 @@ export async function handleAdminApi(ctx, req, res, url) {
     const body = await readJson(req, 1024 * 1024);
     if (!CONTENT_KINDS.includes(body.kind) || !Array.isArray(body.ids)) throw new HttpError(400, "排序参数无效。");
     const changed = await store.reorder(body.kind, body.ids.map(String));
+    if (changed) ctx.pages?.schedule();
     sendJson(res, 200, { success: true, data: { changed } });
     return true;
   }
@@ -244,12 +254,15 @@ export async function handleAdminApi(ctx, req, res, url) {
     const normalized = normalizeContent(existing.kind, body, existing);
     normalized.data = prepareData(existing.kind, normalized.data);
     const item = await store.updateContent(id, normalized, { actor: config.adminEmail, label: body.label || "保存草稿", kind });
+    if (item?.status === "published" || existing.status === "published") ctx.pages?.schedule();
     sendJson(res, 200, { success: true, data: item });
     return true;
   }
 
   if (!action && req.method === "DELETE") {
+    const existing = ctx.pages && await store.getContent(id, { kind });
     const removed = await store.deleteContent(id, kind);
+    if (removed && existing?.status === "published") ctx.pages.schedule();
     sendJson(res, removed ? 200 : 404, removed ? { success: true } : { success: false, error: "内容不存在。" });
     return true;
   }
@@ -263,6 +276,7 @@ export async function handleAdminApi(ctx, req, res, url) {
     const normalized = normalizeContent(existing.kind, { data: existing.data, status: "published", pinned: existing.pinned, sortOrder: existing.sortOrder }, existing);
     normalized.data = prepareData(existing.kind, normalized.data);
     const item = await store.updateContent(id, normalized, { actor: config.adminEmail, label: "发布", kind });
+    if (item) ctx.pages?.schedule();
     sendJson(res, 200, { success: true, data: item });
     return true;
   }
@@ -275,6 +289,7 @@ export async function handleAdminApi(ctx, req, res, url) {
     }
     const normalized = normalizeContent(existing.kind, { data: existing.data, status: "draft", pinned: existing.pinned, sortOrder: existing.sortOrder }, existing);
     const item = await store.updateContent(id, normalized, { actor: config.adminEmail, label: "下架", kind });
+    if (item) ctx.pages?.schedule();
     sendJson(res, 200, { success: true, data: item });
     return true;
   }
@@ -282,6 +297,7 @@ export async function handleAdminApi(ctx, req, res, url) {
   if (action === "pin" && req.method === "POST") {
     const body = await readJson(req, 4096);
     const item = await store.setPinned(id, Boolean(body.pinned), config.adminEmail, kind);
+    if (item?.status === "published") ctx.pages?.schedule();
     sendJson(res, item ? 200 : 404, item ? { success: true, data: item } : { success: false, error: "内容不存在。" });
     return true;
   }
@@ -294,6 +310,7 @@ export async function handleAdminApi(ctx, req, res, url) {
   if (action === "revisions" && req.method === "POST" && extra === "restore") {
     const body = await readJson(req, 4096);
     const item = await store.restoreRevision(id, String(body.revisionId || ""), config.adminEmail, kind);
+    if (item?.status === "published") ctx.pages?.schedule();
     sendJson(res, item ? 200 : 404, item ? { success: true, data: item } : { success: false, error: "历史版本不存在。" });
     return true;
   }
@@ -324,6 +341,7 @@ export async function handleProfileApi(ctx, req, res, url) {
     const body = await readJson(req, 1024 * 1024);
     if (!body || typeof body !== "object" || Array.isArray(body)) throw new HttpError(400, "简历数据格式无效。");
     const profile = await ctx.store.setProfile(body);
+    ctx.pages?.schedule();
     sendJson(res, 200, { success: true, data: profile });
     return true;
   }
