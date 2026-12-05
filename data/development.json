@@ -1,12 +1,84 @@
 [
   {
+    "title": "Astra × Blender｜房车建模与内饰制作",
+    "category": "art-workflow",
+    "status": "completed",
+    "summary": "基于《今日宜远行》项目中的房车场景需求，采用 Astra 与 Blender 协同开发方式，开展风格化房车载具建模与内饰资产制作。围绕房车外观结构、车顶露营组件、可进入式内饰空间、家具模块及生活化道具，完成从需求拆解、AI辅助设计、三维建模、资产拆分到展示落地的完整制作流程。项目重点体现载具类资产制作、空间布局设计与模块化资源管理能力。",
+    "stack": "Astra / Blender / AI辅助设计 / 载具建模 / 内饰制作 / 模块化资产 / 风格化3D / Unity",
+    "tools": "",
+    "cover": "/uploads/eb16fb05-mxa3o09l-1eb17499-房车建模与内饰_原图封面.png",
+    "video": "",
+    "prototype": "",
+    "architecture": "",
+    "screenshots": [],
+    "links": [],
+    "attachments": [
+      {
+        "name": "用astra_blender实现房车搭建.docx",
+        "url": "/uploads/ec20bd3d-mxa3o69r-a9d73406-用astra_blender实现房车搭建.docx",
+        "size": "22.4 MB",
+        "type": ""
+      }
+    ],
+    "blocks": [],
+    "workflow": "",
+    "aiUsage": "",
+    "retrospective": "",
+    "publishStatus": "published",
+    "code": "",
+    "codeLabel": "",
+    "projectType": "",
+    "role": "",
+    "duration": "",
+    "id": "f5186e94-f06e-436e-832a-7311cb338551",
+    "pinned": false,
+    "order": 0,
+    "publishedAt": "2026-12-05T07:38:00.813Z"
+  },
+  {
+    "title": "DeepSeek API × Unity｜NPC AI 自由对话系统",
+    "category": "game-ai",
+    "status": "completed",
+    "summary": "基于《今日宜远行》治愈旅行游戏，结合 DeepSeek API 与 Unity 游戏交互系统，构建具有独立角色设定、自然语言输入及多轮对话能力的 AI NPC 系统。围绕四个章节的 NPC，设计角色专属对话、世界观知识、剧情引导与任务联动，并开展客户端、服务端及策划数据的工程联调。",
+    "stack": "Unity、C#、DeepSeek API、LLM、Prompt Engineering、AI NPC、多轮对话、上下文管理、剧情联动、JSON、工程联调。",
+    "tools": "",
+    "cover": "/uploads/50d084b8-mxa3ly8x-625befee-深Seek_Unity游戏AI远行指南.png",
+    "video": "",
+    "prototype": "",
+    "architecture": "",
+    "screenshots": [],
+    "links": [],
+    "attachments": [
+      {
+        "name": "DeepSeek_NPC自由对话系统技术文档.docx",
+        "url": "/uploads/1700e4ae-mxa3m5em-ffbb4e62-DeepSeek_NPC自由对话系统技术文档.docx",
+        "size": "1.2 MB",
+        "type": ""
+      }
+    ],
+    "blocks": [],
+    "workflow": "",
+    "aiUsage": "",
+    "retrospective": "",
+    "publishStatus": "published",
+    "code": "",
+    "codeLabel": "",
+    "projectType": "",
+    "role": "",
+    "duration": "",
+    "id": "6a2d53f4-d705-448f-839e-10242f4a8c65",
+    "pinned": false,
+    "order": 0,
+    "publishedAt": "2026-12-05T07:35:33.966Z"
+  },
+  {
     "title": "Astra × Blender｜沙漠科研营地模块化资产制作",
     "category": "art-workflow",
     "status": "completed",
     "summary": "基于《今日宜远行》沙漠章节的场景需求，采用 Astra 与 Blender 协同开发方式，开展风格化三维资产制作与模块化场景搭建。围绕科研通信站、露营帐篷、太阳能设施、生态温室、实验苗圃及环境道具，构建统一的场景资产体系，形成从需求拆解、AI辅助建模、材质设计、资产管理到场景组装的完整制作流程。",
     "stack": "Astra / Blender / AI辅助建模 / 模块化资产 / 风格化3D / 场景搭建 / Unity",
     "tools": "",
-    "cover": "/uploads/20261205-desert-camp-cover.png",
+    "cover": "/uploads/15a17948-mxa1lvo5-0a2509f1-沙漠科研营地_原图封面.png",
     "video": "",
     "prototype": "",
     "architecture": "",
@@ -15,7 +87,7 @@
     "attachments": [
       {
         "name": "沙漠科研营地_场景资产工作流.docx",
-        "url": "/uploads/20261205-desert-camp-workflow.docx",
+        "url": "/uploads/1b51a568-mxa1m5tz-1a61c132-沙漠科研营地_场景资产工作流.docx",
         "size": "1.2 MB",
         "type": ""
       }
