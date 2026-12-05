@@ -1,0 +1,19 @@
+{
+  "name": "flora-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FLORA portfolio site with a self-hosted CMS admin (Supabase + Cloudflare R2 ready).",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node server/index.mjs",
+    "test": "node --test tests/api.test.mjs",
+    "migrate": "node scripts/migrate-content.mjs",
+    "backup": "node scripts/backup-data.mjs",
+    "hash-password": "node scripts/hash-password.mjs"
+  },
+  "dependencies": {}
+}

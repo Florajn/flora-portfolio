@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# local CMS data & credentials
+.data/
+.env
+.env.local
+.env.*.local
+
+# migration backups (content snapshots may contain private drafts)
+backups/
+
+# runtime temp uploads
+uploads/cms/
+.tmp/
+
+# editor / OS noise
+.DS_Store
+Thumbs.db
+*.log
+
+# legacy snapshot kept out of the repository
+_baseline_1128/
