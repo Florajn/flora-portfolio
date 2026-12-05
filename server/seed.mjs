@@ -72,10 +72,6 @@ export function buildSeed(root, now = Date.now()) {
   const skipped = [];
 
   (Array.isArray(projects) ? projects : []).forEach((project, index) => {
-    if (isBannedRecord(project)) {
-      skipped.push({ kind: "project", title: project.title, reason: "禁用的《烽火邮局》相关内容" });
-      return;
-    }
     content.push({
       id: String(project.id ?? index + 1),
       kind: "project",

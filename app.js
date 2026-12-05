@@ -635,7 +635,7 @@ function loadDevelopment() {
       stylesheet.onerror = reject;
     });
     document.head.append(stylesheet);
-    developmentBundle = Promise.all([import("./game-development.js?v=media-3"), stylesReady])
+    developmentBundle = Promise.all([import("./game-development.js?v=media-4"), stylesReady])
       .then(([module]) => module.default)
       .catch(error => {
         stylesheet.remove();

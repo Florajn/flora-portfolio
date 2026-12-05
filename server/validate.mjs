@@ -246,12 +246,12 @@ export function normalizeContent(kind, input, existing = null) {
   if (!input || typeof input !== "object" || Array.isArray(input)) fail("内容数据无效。");
   const existingData = existing?.data || {};
   const source = input.data && typeof input.data === "object" ? input.data : input;
-  assertNoBannedContent(source);
+  if (kind !== "project") assertNoBannedContent(source);
   let data;
   if (kind === "project") data = normalizeProject(source, existingData);
   else if (kind === "design") data = normalizeDesign(source, existingData);
   else data = normalizeDevelopment(source, existingData);
-  assertNoBannedContent(data);
+  if (kind !== "project") assertNoBannedContent(data);
 
   const status = CONTENT_STATUSES.includes(input.status) ? input.status : existing?.status || "draft";
   const pinned = typeof input.pinned === "boolean" ? input.pinned : Boolean(existing?.pinned);

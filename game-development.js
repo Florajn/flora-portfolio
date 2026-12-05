@@ -12,9 +12,9 @@ const staticContent = !hasConfiguredEndpoint && isStaticContentHost();
 const gridImageSizes = "(max-width: 540px) calc(100vw - 48px), (max-width: 1023px) 46vw, 24vw";
 const content = new Map();
 const lifetime = 15_000;
+const visibleCategories = Object.entries(categories).filter(([value]) => value !== "ai-assisted");
 const categoryCards = {
   gameplay: ["GAMEPLAY & SYSTEMS", "玩法、交互与核心系统实现", "#ff4594"],
-  "ai-assisted": ["AI-ASSISTED DEVELOPMENT", "AI 辅助编程、调试与原型验证", "#8ff5fa"],
   "game-ai": ["GAME AI", "NPC 行为、对话与游戏内决策", "#c8ff00"],
   "art-workflow": ["ART & TECH WORKFLOW", "AI 美术、资产制作与自动化流程", "#d38af4"],
   prototype: ["PLAYABLE PROTOTYPES", "可操作的机制与技术原型", "#fff551"],
@@ -121,7 +121,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
   function filters() {
     return h("div", { ref: filterBar, className: "dev-filters border-b border-guofeng-bark/40" },
       h("div", { className: "container mx-auto flex flex-wrap items-center gap-2 px-6 py-4", role: "group", "aria-label": "项目分类" },
-        [["", "全部项目"], ...Object.entries(categories)].map(([value, label], index) =>
+        [["", "全部项目"], ...visibleCategories].map(([value, label], index) =>
           h("button", { key: value, type: "button", "aria-pressed": category === value,
             className: "flora-tap btn-pop flora-filter text-[12.5px]" + (category === value ? " is-active" : ""),
             onClick: () => chooseCategory(value) },
@@ -131,7 +131,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
 
   function browseCategories() {
     return h("section", { className: "gdl-cards dev-categories", "aria-label": "浏览游戏开发分类" },
-      Object.entries(categories).map(([value, label], index) => {
+      visibleCategories.map(([value, label], index) => {
         const [english, description, accent] = categoryCards[value];
         return h(Link, {
           key: value, className: "gdl-card", style: { "--card-accent": accent }, to: basePath + "?category=" + value,
