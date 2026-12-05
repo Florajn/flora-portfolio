@@ -1,6 +1,36 @@
 [
   {
     "slug": "",
+    "title": "《星露谷物语》游戏深度拆解与机制分析",
+    "cover": "/uploads/1796192417044-oqK1qsMzbN9CAWZFHk7YBDWDngObcSpJ3WsKCWNnSc1DeastXr.webp",
+    "category": "breakdown",
+    "template": "breakdown",
+    "summary": "从系统策划、玩法策划、数值策划与关卡策划角度，系统拆解《星露谷物语》的农场经营、资源循环、时间与体力约束、生产链、地图探索、村民社交及长期成长机制，研究高自由度模拟经营游戏如何通过多元目标、弱引导、自动化成长与情感反馈构建持续游玩动力。",
+    "tags": "星露谷、游戏拆解",
+    "publishDate": "2026-12-02",
+    "updatedDate": "2026-12-02",
+    "readTime": 6,
+    "status": "published",
+    "body": "",
+    "images": [],
+    "attachments": [
+      {
+        "name": "游戏拆解",
+        "url": "/uploads/1796192449815-星露谷游戏拆解.docx"
+      },
+      {
+        "name": "游戏策划专项分析",
+        "url": "/uploads/1796192455071-星露谷物语_游戏策划专项分析.docx"
+      }
+    ],
+    "order": 0,
+    "id": 7,
+    "created_at": "2026-12-02T06:21:08.934Z",
+    "updated_at": "2026-12-02T06:21:08.934Z",
+    "pinned": false
+  },
+  {
+    "slug": "",
     "title": "动物庄园：私藏",
     "cover": "/uploads/1796100844883-动物农场：私藏账本.webp",
     "category": "concept",
@@ -38,7 +68,8 @@
     "order": 0,
     "id": 1,
     "created_at": "2026-12-01T04:56:35.537Z",
-    "updated_at": "2026-12-01T04:56:35.537Z"
+    "updated_at": "2026-12-01T04:56:35.537Z",
+    "pinned": false
   },
   {
     "slug": "",
@@ -67,7 +98,8 @@
     "order": 0,
     "id": 2,
     "created_at": "2026-12-01T13:05:08.876Z",
-    "updated_at": "2026-12-01T13:05:08.876Z"
+    "updated_at": "2026-12-01T13:05:08.876Z",
+    "pinned": false
   },
   {
     "slug": "",
@@ -96,7 +128,8 @@
     "order": 0,
     "id": 3,
     "created_at": "2026-12-01T13:54:50.444Z",
-    "updated_at": "2026-12-01T13:54:50.444Z"
+    "updated_at": "2026-12-01T13:54:50.444Z",
+    "pinned": false
   },
   {
     "slug": "",
@@ -121,7 +154,8 @@
     "order": 0,
     "id": 4,
     "created_at": "2026-12-01T14:09:24.105Z",
-    "updated_at": "2026-12-01T14:09:24.105Z"
+    "updated_at": "2026-12-01T14:09:24.105Z",
+    "pinned": false
   },
   {
     "slug": "",
@@ -146,7 +180,8 @@
     "order": 0,
     "id": 5,
     "created_at": "2026-12-01T14:16:03.388Z",
-    "updated_at": "2026-12-01T14:16:03.388Z"
+    "updated_at": "2026-12-01T14:16:03.388Z",
+    "pinned": false
   },
   {
     "slug": "",
@@ -171,35 +206,7 @@
     "order": 0,
     "id": 6,
     "created_at": "2026-12-01T14:44:37.817Z",
-    "updated_at": "2026-12-01T14:44:37.817Z"
-  },
-  {
-    "slug": "",
-    "title": "《星露谷物语》游戏深度拆解与机制分析",
-    "cover": "/uploads/1796192417044-oqK1qsMzbN9CAWZFHk7YBDWDngObcSpJ3WsKCWNnSc1DeastXr.webp",
-    "category": "breakdown",
-    "template": "breakdown",
-    "summary": "从系统策划、玩法策划、数值策划与关卡策划角度，系统拆解《星露谷物语》的农场经营、资源循环、时间与体力约束、生产链、地图探索、村民社交及长期成长机制，研究高自由度模拟经营游戏如何通过多元目标、弱引导、自动化成长与情感反馈构建持续游玩动力。",
-    "tags": "星露谷、游戏拆解",
-    "publishDate": "2026-12-02",
-    "updatedDate": "2026-12-02",
-    "readTime": 6,
-    "status": "published",
-    "body": "",
-    "images": [],
-    "attachments": [
-      {
-        "name": "游戏拆解",
-        "url": "/uploads/1796192449815-星露谷游戏拆解.docx"
-      },
-      {
-        "name": "游戏策划专项分析",
-        "url": "/uploads/1796192455071-星露谷物语_游戏策划专项分析.docx"
-      }
-    ],
-    "order": 0,
-    "id": 7,
-    "created_at": "2026-12-02T06:21:08.934Z",
-    "updated_at": "2026-12-02T06:21:08.934Z"
+    "updated_at": "2026-12-01T14:44:37.817Z",
+    "pinned": false
   }
 ]

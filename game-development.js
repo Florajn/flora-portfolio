@@ -26,19 +26,52 @@ function mediaUrl(value) {
   return undefined;
 }
 
+let staticProjects;
+
+/** 纯静态部署（GitHub Pages）没有 CMS 接口时，读取导出好的 data/development.json。 */
+async function loadStaticDevelopments() {
+  staticProjects = staticProjects || fetch("/data/development.json", { credentials: "omit" })
+    .then(response => {
+      if (!response.ok) throw new Error("静态数据不可用。");
+      return response.json();
+    })
+    .then(data => (Array.isArray(data) ? data : data.projects || []))
+    .catch(error => {
+      staticProjects = undefined;
+      throw error;
+    });
+  return staticProjects;
+}
+
 async function getContent(id, signal) {
   if (id && !projectId.test(id)) return null;
   const path = "/api/public/development" + (id ? "/" + id : "");
   const cached = content.get(path);
   if (cached && Date.now() < cached.expires) return cached.data;
-  if (!endpoint) throw new Error("项目服务未配置。");
-  const response = await fetch(new URL(path, endpoint), { signal, credentials: "omit" });
-  if (response.status === 404 && id) return null;
-  if (!response.ok) throw new Error("项目读取失败。");
-  const data = await response.json();
-  if (content.size >= 32) content.delete(content.keys().next().value);
-  content.set(path, { data, expires: Date.now() + lifetime });
-  return data;
+  try {
+    if (!endpoint) throw new Error("项目服务未配置。");
+    const response = await fetch(new URL(path, endpoint), { signal, credentials: "omit" });
+    if (!response.ok) throw new Error("项目读取失败。");
+    const data = await response.json();
+    if (content.size >= 32) content.delete(content.keys().next().value);
+    content.set(path, { data, expires: Date.now() + lifetime });
+    return data;
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    const projects = await loadStaticDevelopments();
+    if (id) return projects.find(project => String(project.id) === id) || null;
+    return {
+      projects: projects.map(project => ({
+        id: project.id,
+        title: project.title,
+        summary: project.summary,
+        category: project.category,
+        status: project.status,
+        cover: project.cover,
+        pinned: Boolean(project.pinned),
+      })),
+    };
+  }
 }
 
 export default function Development({ react, Link, Hero, Video, id, requestedCategory, chooseCategory }) {
