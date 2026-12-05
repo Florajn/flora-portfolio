@@ -30,7 +30,7 @@ let staticProjects;
 
 /** 纯静态部署（GitHub Pages）没有 CMS 接口时，读取导出好的 data/development.json。 */
 async function loadStaticDevelopments() {
-  staticProjects = staticProjects || fetch("/data/development.json", { credentials: "omit" })
+  staticProjects = staticProjects || fetch("/data/development.json?v=" + Date.now(), { credentials: "omit" })
     .then(response => {
       if (!response.ok) throw new Error("静态数据不可用。");
       return response.json();
