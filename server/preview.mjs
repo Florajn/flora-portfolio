@@ -1,5 +1,5 @@
 import { verifyPreviewToken } from "./auth.mjs";
-import { escapeHtml, renderBlocks, renderMarkdown } from "../shared/blocks.js";
+import { escapeHtml, renderAttachmentList, renderBlocks, renderMarkdown } from "../shared/blocks.js";
 import { sendText } from "./http.mjs";
 
 const STYLE = `
@@ -32,6 +32,13 @@ const STYLE = `
   .cms-table th { background: #F7F8F3; }
   .cms-divider { border: 0; border-top: 1px solid #E0E0DA; margin: 30px 0; }
   .cms-attachment a { color: #3F6212; }
+  .cms-attachments { list-style: none; margin: 12px 0; padding: 0; }
+  .cms-attachment { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; padding: 8px 12px; border: 1px solid #E4E4E0; }
+  .cms-attachment-name { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+  .cms-attachment-size { color: #777; font-size: 12px; }
+  .cms-attachment-actions { display: inline-flex; gap: 6px; margin-left: auto; }
+  .cms-attachment-actions a { display: inline-flex; align-items: center; min-height: 30px; padding: 2px 10px; border: 1px solid #DDE6D6; border-radius: 4px; background: #fff; color: #3F6212; font-size: 12.5px; text-decoration: none; }
+  .cms-attachment-actions a:hover { background: #EAF5DF; }
   .cms-video video { max-width: 100%; }
   blockquote { margin: 18px 0; padding: 10px 16px; border-left: 3px solid #C8FF00; background: #FAFBF5; color: #555; }
   a { color: #3F6212; }
@@ -56,18 +63,14 @@ function detailFields(item) {
         .join("")}</ul>`);
     }
     if (Array.isArray(data.attachments) && data.attachments.length) {
-      sections.push(`<h2>附件</h2><ul>${data.attachments
-        .map(file => `<li><a href="${escapeHtml(file.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(file.name)}</a></li>`)
-        .join("")}</ul>`);
+      sections.push(`<h2>附件</h2>${renderAttachmentList(data.attachments)}`);
     }
   } else if (item.kind === "design") {
     if (data.summary) sections.push(`<p class="summary">${escapeHtml(data.summary)}</p>`);
     if (blocks) sections.push(blocks);
     if (!blocks && data.body) sections.push(renderMarkdown(data.body));
     if (Array.isArray(data.attachments) && data.attachments.length) {
-      sections.push(`<h2>附件</h2><ul>${data.attachments
-        .map(file => `<li><a href="${escapeHtml(file.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(file.name)}</a></li>`)
-        .join("")}</ul>`);
+      sections.push(`<h2>附件</h2>${renderAttachmentList(data.attachments)}`);
     }
   } else {
     if (data.intro) sections.push(`<p class="summary">${escapeHtml(data.intro)}</p>`);
@@ -85,6 +88,8 @@ function detailFields(item) {
     ]) {
       if (data[key]) sections.push(`<h2>${label}</h2><p>${escapeHtml(data[key])}</p>`);
     }
+    const documents = renderAttachmentList(data.documents);
+    if (documents) sections.push(`<h2>文档</h2>${documents}`);
   }
   return sections.join("\n");
 }
@@ -126,6 +131,7 @@ export async function handlePreview(ctx, req, res, url) {
   ${detailFields(item)}
   <div class="draft-hint">该页面通过一次性签名链接生成，仅用于后台预览，请勿分享。刷新前台页面不会读取此内容。</div>
 </main>
+<script type="module" src="/shared/attachment-preview.js"></script>
 </body></html>`;
   sendText(res, 200, paper, {
     "Content-Type": "text/html; charset=utf-8",

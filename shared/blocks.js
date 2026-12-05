@@ -247,7 +247,7 @@ export function blockToHtml(block) {
       const href = safeUrl(block.url);
       if (!href) return "";
       const size = block.size ? `<span class="cms-attachment-size">${escapeHtml(block.size)}</span>` : "";
-      return `<p class="cms-attachment"><a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" download>📎 ${escapeHtml(block.name || "附件")}</a>${size}</p>`;
+      return `<p class="cms-attachment"><span class="cms-attachment-name">📎 ${escapeHtml(block.name || "附件")}</span>${size}${attachmentActions(block.name || "附件", href)}</p>`;
     }
     case "divider":
       return '<hr class="cms-divider">';
@@ -259,6 +259,28 @@ export function blockToHtml(block) {
 export function renderBlocks(blocks) {
   if (!Array.isArray(blocks)) return "";
   return blocks.map(blockToHtml).filter(Boolean).join("\n");
+}
+
+/** 文档统一提供“预览”与“下载”两个入口；预览链接由 shared/attachment-preview.js 接管。 */
+function attachmentActions(name, href) {
+  return '<span class="cms-attachment-actions">' +
+    `<a class="cms-attachment-preview" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-preview-url="${escapeHtml(href)}" data-preview-name="${escapeHtml(name)}">预览</a>` +
+    `<a class="cms-attachment-download" href="${escapeHtml(href)}" download>下载</a>` +
+    "</span>";
+}
+
+/** 渲染附件列表（开发附件、设计附件、项目文档共用），每项可选择预览或下载。 */
+export function renderAttachmentList(items) {
+  const list = (Array.isArray(items) ? items : []).filter(item => safeUrl(item?.url));
+  if (!list.length) return "";
+  return `<ul class="cms-attachments">${list
+    .map(item => {
+      const href = safeUrl(item.url);
+      const name = item.name || "附件";
+      const size = item.size ? `<span class="cms-attachment-size">${escapeHtml(item.size)}</span>` : "";
+      return `<li class="cms-attachment"><span class="cms-attachment-name">📎 ${escapeHtml(name)}</span>${size}${attachmentActions(name, href)}</li>`;
+    })
+    .join("")}</ul>`;
 }
 
 /** 把块内容序列化为 Markdown，供设计文章等 Markdown 前台渲染。 */

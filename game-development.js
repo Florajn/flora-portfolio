@@ -1,5 +1,6 @@
 import { categories, statuses } from "./game-development-taxonomy.js";
 import { renderBlocks } from "./shared/blocks.js";
+import "./shared/attachment-preview.js";
 
 const basePath = "/development";
 const projectId = /^[a-f0-9-]{36}$/i;
@@ -155,8 +156,16 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
       Boolean(project.links?.length) && section("项目链接", h("ul", { className: "dev-attachments" }, project.links.map(
         (link, index) => h("li", { key: index }, h("a", { href: mediaUrl(link.url), target: "_blank", rel: "noopener noreferrer" }, link.label || link.url))))),
       Boolean(project.attachments?.length) && section("附件", h("ul", { className: "dev-attachments" }, project.attachments.map(
-        (file, index) => h("li", { key: index }, h("a", { href: mediaUrl(file.url), target: "_blank", rel: "noopener noreferrer", download: true },
-          "📎 " + file.name + (file.size ? " · " + file.size : "")))))));
+        (file, index) => {
+          const url = mediaUrl(file.url);
+          if (!url) return null;
+          const name = file.name || "附件";
+          return h("li", { key: index, className: "dev-attachment" },
+            h("span", { className: "dev-attachment-name" }, "📎 " + name + (file.size ? " · " + file.size : "")),
+            h("div", { className: "dev-attachment-actions" },
+              h("a", { href: url, target: "_blank", rel: "noopener noreferrer", "data-preview-url": url, "data-preview-name": name }, "预览"),
+              h("a", { href: url, download: true }, "下载")));
+        }))));
   }
 
   let body;

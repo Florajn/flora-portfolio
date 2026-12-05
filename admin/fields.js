@@ -1,6 +1,7 @@
 import { api } from "./api.js";
 import { el, openModal, toast, formatBytes } from "./ui.js";
 import { uploadFiles } from "./upload.js";
+import { previewAttachment } from "/shared/attachment-preview.js";
 
 export function field(label, control, hint) {
   return el("label", { class: "cms-field" },
@@ -345,16 +346,35 @@ export function attachmentListField(label, items, onChange, { hint = "" } = {}) 
   function render() {
     list.innerHTML = "";
     (items || []).forEach((item, index) => {
+      const href = item.url ? item.url.trim() : "";
       list.append(el("div", { class: "cms-list-row" },
         el("div", { class: "cms-list-fields cms-list-fields-row" },
           el("input", { class: "cms-input", value: item.name || "", placeholder: "附件名称", onInput: event => { item.name = event.target.value; } }),
           el("input", { class: "cms-input is-mono", value: item.url || "", placeholder: "/uploads/…", onInput: event => { item.url = event.target.value; } })),
-        el("button", {
-          class: "cms-icon-btn",
-          type: "button",
-          title: "删除",
-          onClick: () => { items.splice(index, 1); onChange([...items]); render(); },
-        }, "✕")));
+        el("div", { class: "cms-list-actions" },
+          el("button", {
+            class: "cms-btn cms-btn-ghost cms-btn-sm",
+            type: "button",
+            title: "预览文档",
+            disabled: !href,
+            onClick: () => previewAttachment(href, item.name || href),
+          }, "预览"),
+          el("a", {
+            class: "cms-btn cms-btn-ghost cms-btn-sm",
+            href: href || undefined,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            download: true,
+            title: "下载原文件",
+            "aria-disabled": href ? undefined : "true",
+            onClick: event => { if (!href) event.preventDefault(); },
+          }, "下载"),
+          el("button", {
+            class: "cms-icon-btn",
+            type: "button",
+            title: "删除",
+            onClick: () => { items.splice(index, 1); onChange([...items]); render(); },
+          }, "✕"))));
     });
     list.append(el("div", { class: "cms-row" },
       el("button", {

@@ -440,7 +440,7 @@ function DocumentItem({document: attachment}) {
   const canPreview = url?.origin === location.origin && ["docx", "pdf"].includes(type);
   const warm = v.useCallback(() => {
     if (!canPreview || type !== "docx" || navigator.connection?.saveData) return;
-    void import("./document-preview.js?v=d067c6a122").then(({ warmDocumentPreview }) => {
+    void import("./document-preview.js?v=doc-preview-2").then(({ warmDocumentPreview }) => {
       warmDocumentPreview(url.href);
     }).catch(() => {});
   }, [canPreview, type, url?.href]);
@@ -460,7 +460,7 @@ function DocumentItem({document: attachment}) {
   async function preview() {
     setError(false);
     try {
-      const { openDocumentPreview } = await import("./document-preview.js?v=d067c6a122");
+      const { openDocumentPreview } = await import("./document-preview.js?v=doc-preview-2");
       openDocumentPreview(url.href, name);
     } catch {
       setError(true);

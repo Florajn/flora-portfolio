@@ -438,3 +438,19 @@ test("静态站点与后台资源可访问，服务端文件不可下载", async
   assert.equal((await request("/server/config.mjs")).status, 404);
   assert.equal((await request("/.env")).status, 404);
 });
+
+test("文档附件同时提供预览与下载入口", async () => {
+  const { renderAttachmentList, renderBlocks } = await import("../shared/blocks.js");
+  const list = renderAttachmentList([{ name: "技术方案.docx", url: "/uploads/plan.docx", size: "1.2 MB" }]);
+  assert.match(list, /data-preview-url="\/uploads\/plan\.docx"/);
+  assert.match(list, />预览</);
+  assert.match(list, /download>下载</);
+  assert.match(list, /技术方案\.docx/);
+
+  const block = renderBlocks([{ type: "attachment", name: "复盘.pdf", url: "/uploads/review.pdf" }]);
+  assert.match(block, /data-preview-url="\/uploads\/review\.pdf"/);
+  assert.match(block, />预览</);
+  assert.match(block, />下载</);
+
+  assert.equal(renderAttachmentList([{ name: "无地址", url: "" }]), "");
+});

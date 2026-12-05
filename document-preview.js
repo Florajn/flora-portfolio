@@ -17,6 +17,28 @@ const preparedPreviews = {
 };
 
 const previewCache = new Map();
+const PREVIEW_CACHE_PREFIX = "flora:doc-preview:";
+const PREVIEW_TIMEOUT = 20000;
+
+function readCachedPreview(filename) {
+  try {
+    return sessionStorage.getItem(PREVIEW_CACHE_PREFIX + filename) || "";
+  } catch {
+    return "";
+  }
+}
+
+function writeCachedPreview(filename, html) {
+  // 预生成预览约 200KB，只缓存最近的几份，避免超出 sessionStorage 配额。
+  if (!html || html.length > 400_000) return;
+  try {
+    sessionStorage.setItem(PREVIEW_CACHE_PREFIX + filename, html);
+  } catch {
+    try {
+      sessionStorage.removeItem(PREVIEW_CACHE_PREFIX + filename);
+    } catch {}
+  }
+}
 
 export function warmDocumentPreview(documentUrl) {
   const url = new URL(documentUrl, location.href);
@@ -28,15 +50,35 @@ export function warmDocumentPreview(documentUrl) {
 
 function fetchPreparedPreview(filename) {
   if (previewCache.has(filename)) return previewCache.get(filename);
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 12000);
-  const request = fetch(`/document-previews/${filename}`, { signal: controller.signal }).then(response => {
-    if (!response.ok) throw new Error("Unable to load the prepared preview");
-    return response.text();
-  }).catch(error => {
+  const cached = readCachedPreview(filename);
+  if (cached) {
+    const ready = Promise.resolve(cached);
+    previewCache.set(filename, ready);
+    return ready;
+  }
+  const request = (async () => {
+    let lastError;
+    // 网络抖动时自动重试一次，避免偶发失败直接提示“无法预览”。
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), PREVIEW_TIMEOUT);
+      try {
+        const response = await fetch(`/document-previews/${filename}`, { signal: controller.signal });
+        if (!response.ok) throw new Error("Unable to load the prepared preview");
+        const html = await response.text();
+        writeCachedPreview(filename, html);
+        return html;
+      } catch (error) {
+        lastError = error;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+    throw lastError || new Error("Unable to load the prepared preview");
+  })();
+  request.catch(() => {
     if (previewCache.get(filename) === request) previewCache.delete(filename);
-    throw error;
-  }).finally(() => clearTimeout(timeout));
+  });
   if (previewCache.size >= 4) previewCache.delete(previewCache.keys().next().value);
   previewCache.set(filename, request);
   return request;

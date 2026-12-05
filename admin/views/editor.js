@@ -23,7 +23,7 @@ import {
   toggleField,
 } from "../fields.js";
 import { blocksEditor } from "../blocks.js";
-import { blocksToMarkdown, renderBlocks, renderMarkdown } from "/shared/blocks.js";
+import { blocksToMarkdown, renderAttachmentList, renderBlocks, renderMarkdown } from "/shared/blocks.js";
 
 const STATUS_OPTIONS = [
   { value: "draft", label: "草稿（前台不可见）" },
@@ -115,9 +115,13 @@ function previewDocument(item) {
     body = [
       data.summary ? `<p class="summary">${escapeText(data.summary)}</p>` : "",
       renderBlocks(data.blocks || []),
+      data.attachments?.length ? `<h2>附件</h2>${renderAttachmentList(data.attachments)}` : "",
     ].join("");
   } else if (item.kind === "design") {
-    body = data.blocks?.length ? renderBlocks(data.blocks) : renderMarkdown(data.body || "");
+    body = [
+      data.blocks?.length ? renderBlocks(data.blocks) : renderMarkdown(data.body || ""),
+      data.attachments?.length ? `<h2>附件</h2>${renderAttachmentList(data.attachments)}` : "",
+    ].join("");
   } else {
     body = [
       data.intro ? `<p class="summary">${escapeText(data.intro)}</p>` : "",
@@ -125,6 +129,7 @@ function previewDocument(item) {
       data.dev_process ? `<h2>开发过程</h2><p>${escapeText(data.dev_process)}</p>` : "",
       data.challenges ? `<h2>难点与挑战</h2><p>${escapeText(data.challenges)}</p>` : "",
       data.review ? `<h2>复盘总结</h2><p>${escapeText(data.review)}</p>` : "",
+      data.documents?.length ? `<h2>文档</h2>${renderAttachmentList(data.documents)}` : "",
     ].join("");
   }
   return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -143,6 +148,12 @@ function previewDocument(item) {
     .cms-gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cms-gallery img{width:100%;aspect-ratio:16/10;object-fit:cover}
     blockquote{margin:14px 0;padding:8px 14px;border-left:3px solid #C8FF00;background:#FAFBF5;color:#555}
     a{color:#3F6212}
+    .cms-attachments{list-style:none;margin:12px 0;padding:0}
+    .cms-attachment{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;padding:8px 10px;border:1px solid #E2E2DC}
+    .cms-attachment-name{flex:1 1 10rem;min-width:0;overflow-wrap:anywhere;font-size:13px}
+    .cms-attachment-size{color:#888;font-size:11.5px}
+    .cms-attachment-actions{display:inline-flex;gap:6px;margin-left:auto}
+    .cms-attachment-actions a{display:inline-flex;align-items:center;min-height:28px;padding:2px 9px;border:1px solid #DDE6D6;border-radius:4px;background:#fff;font-size:12px;text-decoration:none}
     .empty{color:#999;font-size:13px;padding:40px 0;text-align:center}
   </style></head><body>
   <div class="meta">${escapeText(item.category || "")} · ${item.status === "published" ? "已发布" : "草稿预览"}</div>
