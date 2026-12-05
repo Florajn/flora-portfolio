@@ -1,3 +1,5 @@
+import { cardImageSizes, publicImageProps, publicVideoPoster } from "./public-media.js?v=1";
+
 /**
  * FLORA CMS 共享内容渲染器
  * 同构模块：服务端预览、后台实时预览、前台详情页共用，保证三端一致。
@@ -66,12 +68,18 @@ export function safeUrl(value) {
   return "";
 }
 
+function imageAttributes(url, sizes) {
+  const props = publicImageProps(url, sizes);
+  return Object.entries(props).map(([name, value]) =>
+    (name === "srcSet" ? "srcset" : name) + '="' + escapeHtml(value) + '"').join(" ");
+}
+
 function inline(text) {
   let html = escapeHtml(text);
   html = html.replace(/`([^`]+)`/g, (_, code) => `<code>${code}</code>`);
   html = html.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, url) => {
     const href = safeUrl(url);
-    return href ? `<img src="${escapeHtml(href)}" alt="${alt}" loading="lazy" decoding="async">` : alt;
+    return href ? `<img ${imageAttributes(href)} alt="${alt}" loading="lazy" decoding="async">` : alt;
   });
   html = html.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
     const href = safeUrl(url);
@@ -192,7 +200,7 @@ function renderTable(headers, rows) {
 function renderVideo(url, poster, caption) {
   const src = safeUrl(url);
   if (!src) return "";
-  const posterUrl = safeUrl(poster);
+  const posterUrl = publicVideoPoster(safeUrl(poster));
   const isFile = /\.(mp4|webm|ogg|mov|m4v)(\?|#|$)/i.test(src);
   const media = isFile
     ? `<video controls preload="none" playsinline${posterUrl ? ` poster="${escapeHtml(posterUrl)}"` : ""} src="${escapeHtml(src)}"></video>`
@@ -227,7 +235,7 @@ export function blockToHtml(block) {
       const src = safeUrl(block.url);
       if (!src) return "";
       const caption = block.caption ? `<figcaption>${inline(block.caption)}</figcaption>` : "";
-      return `<figure class="cms-figure"><a href="${escapeHtml(src)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(src)}" alt="${escapeHtml(block.alt || block.caption || "")}" loading="lazy" decoding="async"></a>${caption}</figure>`;
+      return `<figure class="cms-figure"><a href="${escapeHtml(src)}" target="_blank" rel="noopener noreferrer"><img ${imageAttributes(src)} alt="${escapeHtml(block.alt || block.caption || "")}" loading="lazy" decoding="async"></a>${caption}</figure>`;
     }
     case "gallery": {
       const items = (Array.isArray(block.items) ? block.items : []).filter(item => safeUrl(item?.url));
@@ -236,7 +244,7 @@ export function blockToHtml(block) {
       const figures = items
         .map(
           item =>
-            `<figure class="cms-figure"><a href="${escapeHtml(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(safeUrl(item.url))}" alt="${escapeHtml(item.caption || "")}" loading="lazy" decoding="async"></a>${item.caption ? `<figcaption>${inline(item.caption)}</figcaption>` : ""}</figure>`,
+            `<figure class="cms-figure"><a href="${escapeHtml(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer"><img ${imageAttributes(safeUrl(item.url), cardImageSizes)} alt="${escapeHtml(item.caption || "")}" loading="lazy" decoding="async"></a>${item.caption ? `<figcaption>${inline(item.caption)}</figcaption>` : ""}</figure>`,
         )
         .join("");
       return `<section class="cms-gallery">${title}<div class="cms-gallery-grid">${figures}</div></section>`;

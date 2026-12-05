@@ -1,6 +1,10 @@
 let activePreview;
 
 const preparedPreviews = {
+  "/uploads/1700e4ae-mxa3m5em-ffbb4e62-DeepSeek_NPC自由对话系统技术文档.docx": "cms-3768d3b909c76b2135.html",
+  "/uploads/1b51a568-mxa1m5tz-1a61c132-沙漠科研营地_场景资产工作流.docx": "cms-6a6e6fab496fa4dfb9.html",
+  "/uploads/cms-published/mxa5htwf-be4ffbd3-Unity房车载具控制与交互系统技术文档.docx": "cms-7a5075df7c8f845eae.html",
+  "/uploads/ec20bd3d-mxa3o69r-a9d73406-用astra_blender实现房车搭建.docx": "cms-28ea4c00500305bb06.html",
   "/uploads/1795955078273-今日宜远行_游戏策划设计文档.docx": "1795955078273-46a133368a.html",
   "/uploads/1795964656501-烽火邮局游戏设计说明.docx": "1795964656501-98a44c11a6.html",
   "/uploads/1796173134127-动物庄园：私藏.docx": "1796173134127-8527b38562.html",
@@ -18,7 +22,7 @@ const preparedPreviews = {
 
 const previewCache = new Map();
 const PREVIEW_CACHE_PREFIX = "flora:doc-preview:";
-const PREVIEW_TIMEOUT = 20000;
+const PREVIEW_TIMEOUT = 5500;
 
 function readCachedPreview(filename) {
   try {
@@ -64,6 +68,7 @@ function fetchPreparedPreview(filename) {
       const timeout = setTimeout(() => controller.abort(), PREVIEW_TIMEOUT);
       try {
         const response = await fetch(`/document-previews/${filename}`, { signal: controller.signal });
+        if (response.status === 404) break;
         if (!response.ok) throw new Error("Unable to load the prepared preview");
         const html = await response.text();
         writeCachedPreview(filename, html);
@@ -123,9 +128,12 @@ export function openDocumentPreview(documentUrl, name) {
     const timeout = setTimeout(() => {
       controller.abort();
       status.textContent = "预览加载超时，可重新打开或下载原文件。";
-    }, 15000);
+    }, 25000);
     const load = prepared
-      ? loadPreparedPreview(prepared, frame, controller.signal)
+      ? loadPreparedPreview(prepared, frame, controller.signal).catch(() => {
+        controller.signal.throwIfAborted();
+        return renderWordDocument(url, frame, controller.signal);
+      })
       : renderWordDocument(url, frame, controller.signal);
     load.then(() => {
       if (!controller.signal.aborted) status.replaceWith(frame);
