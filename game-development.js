@@ -12,10 +12,15 @@ const staticContent = !hasConfiguredEndpoint && isStaticContentHost();
 const gridImageSizes = "(max-width: 540px) calc(100vw - 48px), (max-width: 1023px) 46vw, 24vw";
 const content = new Map();
 const lifetime = 15_000;
-const visibleCategories = Object.entries(categories).filter(([value]) => value !== "ai-assisted");
+function categoryGroup(category) {
+  return category === "game-ai" ? "gameplay" : category;
+}
+
+const publicCategories = { ...categories, gameplay: "游戏功能与 AI" };
+const visibleCategories = Object.entries(publicCategories).filter(([value]) =>
+  value !== "ai-assisted" && categoryGroup(value) === value);
 const categoryCards = {
-  gameplay: ["GAMEPLAY & SYSTEMS", "玩法、交互与核心系统实现", "#ff4594"],
-  "game-ai": ["GAME AI", "NPC 行为、对话与游戏内决策", "#c8ff00"],
+  gameplay: ["GAMEPLAY, SYSTEMS & AI", "玩法交互、核心系统与游戏内 AI", "#ff4594"],
   "art-workflow": ["ART & TECH WORKFLOW", "AI 美术、资产制作与自动化流程", "#d38af4"],
   prototype: ["PLAYABLE PROTOTYPES", "可操作的机制与技术原型", "#fff551"],
   engineering: ["TESTING & OPTIMIZATION", "工程测试、性能分析与迭代", "#7ce8bb"],
@@ -86,7 +91,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
   const [loaded, setLoaded] = react.useState(null);
   const key = (id || "catalog") + ":" + request;
   const current = loaded?.key === key ? loaded : null;
-  const category = Object.hasOwn(categories, requestedCategory) ? requestedCategory : "";
+  const category = Object.hasOwn(categories, requestedCategory) ? categoryGroup(requestedCategory) : "";
   const query = category ? "?category=" + category : "";
 
   react.useEffect(() => {
@@ -112,7 +117,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
       h("div", { className: "dev-card-media" }, project.cover ? picture(project.cover, "", { width: 640, height: 360, sizes: gridImageSizes }) :
         h("span", { className: "dev-card-placeholder", "aria-hidden": "true" }, "</>")),
       h("div", { className: "dev-card-body" },
-        h("div", { className: "dev-card-meta" }, h("span", null, categories[project.category]), badge(project)),
+        h("div", { className: "dev-card-meta" }, h("span", null, publicCategories[categoryGroup(project.category)]), badge(project)),
         h("h2", null, project.title),
         h("p", null, project.summary),
         h("span", { className: "dev-card-link", "aria-hidden": "true" }, "查看项目 →")));
@@ -171,7 +176,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
     const prototype = mediaUrl(project.prototype);
     return h("article", { className: "dev-wrap dev-detail" },
       h("header", null,
-        h("div", { className: "dev-card-meta" }, h("span", null, categories[project.category]), badge(project)),
+        h("div", { className: "dev-card-meta" }, h("span", null, publicCategories[categoryGroup(project.category)]), badge(project)),
         h("h1", null, project.title),
         h("p", { className: "dev-summary" }, project.summary),
         project.stack && h("p", { className: "dev-stack" }, "技术栈 · " + project.stack),
@@ -213,7 +218,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
   else if (id) body = current.data ? detail(current.data) : h("div", { className: "dev-message" },
     h("h1", null, "未找到该项目"), h("p", null, "该项目可能尚未发布或已下架。"));
   else {
-    const projects = current.data.projects.filter(project => !category || project.category === category);
+    const projects = current.data.projects.filter(project => !category || categoryGroup(project.category) === category);
     body = projects.length ? h("div", { className: "dev-grid" }, projects.map(listCard)) :
       h("p", { className: "dev-message" }, category ? "这个分类暂无已发布项目。" : "暂无已发布的开发项目。");
   }
