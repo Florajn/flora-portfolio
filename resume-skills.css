@@ -1,0 +1,59 @@
+.resume-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 770px;
+}
+
+.resume-skill-card {
+  padding: 12px;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.resume-skill-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 20px;
+  padding: 1px 0 22px;
+  border-bottom: 1px solid #e4ebd3;
+  color: #151515;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.resume-skill-icon { width: 16px; height: 16px; flex: none; color: #668b10; }
+
+.resume-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resume-skill-tags li {
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid #c5df91;
+  border-radius: 6px;
+  background: #f6f9ef;
+  color: #181818;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.resume-skill-positioning { max-width: 770px; margin-top: 24px; color: #171717; }
+.resume-skill-positioning h3, .resume-skill-headline { font-size: 16px; font-weight: 700; }
+.resume-skill-positioning p { margin-top: 10px; line-height: 1.65; }
+.resume-skill-positioning p:last-child { margin-top: 16px; }
+
+@media (max-width: 600px) {
+  .resume-skills-grid { grid-template-columns: minmax(0, 1fr); }
+  .resume-skill-title { margin-bottom: 14px; padding-bottom: 14px; }
+}

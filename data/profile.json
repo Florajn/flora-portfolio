@@ -80,46 +80,73 @@
   "evaluation": "热爱游戏创作，对待项目责任心强，对作品自我要求高，抗压能力良好，遇到问题主动承担；乐于持续学习新技术，注重协作沟通，愿意在项目约束下不断打磨游玩体验。",
   "skill_groups": [
     {
-      "title": "游戏策划能力",
+      "title": "游戏策划",
       "items": [
         "核心玩法设计",
         "系统策划",
         "关卡策划",
+        "数值策划",
         "任务流程设计",
-        "数值与经济设计",
-        "剧情与叙事设计",
-        "交互体验设计"
+        "游戏机制设计",
+        "交互体验设计",
+        "游戏拆解",
+        "玩法原型验证",
+        "策划文档撰写"
       ]
     },
     {
-      "title": "软件与开发工具",
+      "title": "游戏开发",
       "items": [
         "Unity",
-        "C#",
         "UE5",
-        "Excel",
-        "PowerPoint",
-        "XMind",
-        "Figma",
-        "Blender",
-        "GPT",
-        "Codex",
-        "Trae"
+        "C#",
+        "Blueprint",
+        "游戏功能开发",
+        "UI交互实现",
+        "场景搭建",
+        "API接口接入",
+        "游戏测试",
+        "打包部署",
+        "Git / GitHub"
       ]
     },
     {
-      "title": "项目落地能力",
+      "title": "AI 工具与智能开发",
       "items": [
-        "策划文档撰写",
-        "流程图设计",
-        "原型搭建",
-        "玩法测试与迭代",
-        "需求拆解",
-        "Bug跟进",
-        "团队协作",
-        "Unity 工程整合",
-        "玩法与 UI 交互",
-        "NPC 对话接入"
+        "GPT",
+        "Codex",
+        "Claude",
+        "Trae",
+        "Cursor",
+        "Astra",
+        "DeepSeek",
+        "ERNIE",
+        "Tripo AI",
+        "MCP",
+        "AI Agent",
+        "Prompt Engineering",
+        "LLM API",
+        "AI NPC",
+        "AI辅助编程",
+        "AI自动化工作流"
+      ]
+    },
+    {
+      "title": "美术设计与项目落地",
+      "items": [
+        "Blender",
+        "3ds Max",
+        "Substance Painter",
+        "World Creator",
+        "Quixel Mixer",
+        "Figma",
+        "Excel",
+        "XMind",
+        "三维建模",
+        "场景美术",
+        "资源整合",
+        "性能优化",
+        "项目管理"
       ]
     }
   ],
@@ -204,5 +231,9 @@
       ]
     }
   ],
-  "resume_subtitle": "数字媒体专业"
+  "resume_subtitle": "数字媒体专业",
+  "skill_positioning": {
+    "headline": "游戏策划 × 游戏开发 × AI 驱动开发",
+    "description": "熟悉 Unity、UE5 游戏开发工作流，具备玩法策划、系统设计、场景制作及功能开发能力。熟练运用 GPT、Codex、Claude、Trae、Cursor、Astra 等 AI 工具，结合 MCP、AI Agent 与大语言模型 API，实现 AI 辅助编程、智能 NPC、自动化资产生产、快速原型验证及游戏开发迭代。"
+  }
 }
