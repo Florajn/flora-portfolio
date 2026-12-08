@@ -1,6 +1,6 @@
 {
   "name": "傅秀叶",
-  "title": "游戏开发/策划",
+  "title": "游戏策划 / AI 辅助开发",
   "avatar": "/uploads/1783265724183.webp",
   "logo_text": "Flora",
   "job_target": "游戏策划 / 游戏开发",
@@ -73,11 +73,11 @@
   "motto": "好奇心驱动创意，热爱让设计落地；",
   "resume_pdf": "/resume/本科数字媒体技术傅秀叶游戏策划简历.pdf",
   "wechat": "ohhsehunly",
-  "intro_subtitle": "不止于想，更成于玩。",
-  "expertise_tags": "场景搭建,地形编辑,光照氛围,关卡美术",
-  "software_skills": "UE5,Unity,Blender,3DS MAX\n",
-  "project_overview": "具备完整的场景编辑与关卡美术制作经验，从白模搭建到成品打磨，擅长场景搭建与光照氛围营造，熟悉UE5与Unity场景制作流程。",
-  "evaluation": "热爱游戏创作，对待项目责任心强，对作品自我要求高，抗压能力良好，遇到问题主动承担；乐于持续学习新技术，注重协作沟通，愿意在项目约束下不断打磨游玩体验。",
+  "intro_subtitle": "从玩法构想到可玩原型，用 AI 放大创造力。",
+  "expertise_tags": "玩法设计,系统策划,关卡设计,AI辅助开发,原型搭建",
+  "software_skills": "UE5,Unity,Blender,Figma,Excel,GPT,Codex,Trae",
+  "project_overview": "具备游戏策划与 Unity 原型开发经验，能够独立完成玩法拆解、系统设计、关卡规划与可玩原型搭建；熟练使用 GPT、Codex、Trae 等 AI 工具辅助策划、美术与开发，推动创意快速落地。",
+  "evaluation": "热爱游戏与玩法研究，具备从策划文档、系统设计到 Unity 原型落地的完整实践；熟练运用 GPT、Codex、Trae 等 AI 工具提升策划与开发效率，注重协作和快速迭代，持续打磨可玩体验。",
   "skill_groups": [
     {
       "title": "游戏策划",
@@ -155,7 +155,7 @@
     "major": "计算机数字媒体技术专业",
     "date": "2024 - 2028"
   },
-  "skills": "",
+  "skills": "AI 辅助玩法设计,Prompt 工程,AI 美术生成,AI 自动化测试",
   "skill_tree": [
     {
       "title": "策划能力",
