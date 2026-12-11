@@ -8,14 +8,29 @@ const endpointMeta = document.querySelector('meta[name="flora-development-endpoi
 const endpoint = endpointMeta && endpointMeta !== "/" ? endpointMeta : location.origin;
 const content = new Map();
 const lifetime = 15_000;
+function categoryGroup(category) {
+  return category === "game-ai" ? "gameplay" : category;
+}
+
+const publicCategories = { ...categories, gameplay: "游戏功能与 AI" };
+const visibleCategories = Object.entries(publicCategories).filter(([value]) =>
+  value !== "ai-assisted" && categoryGroup(value) === value);
 const categoryCards = {
-  gameplay: ["GAMEPLAY & SYSTEMS", "玩法、交互与核心系统实现", "#ff4594"],
-  "ai-assisted": ["AI-ASSISTED DEVELOPMENT", "AI 辅助编程、调试与原型验证", "#8ff5fa"],
-  "game-ai": ["GAME AI", "NPC 行为、对话与游戏内决策", "#c8ff00"],
+  gameplay: ["GAMEPLAY, SYSTEMS & AI", "玩法交互、核心系统与游戏内 AI", "#ff4594"],
   "art-workflow": ["ART & TECH WORKFLOW", "AI 美术、资产制作与自动化流程", "#d38af4"],
   prototype: ["PLAYABLE PROTOTYPES", "可操作的机制与技术原型", "#fff551"],
   engineering: ["TESTING & OPTIMIZATION", "工程测试、性能分析与迭代", "#7ce8bb"],
+  "technical-art": ["TECHNICAL ART", "实时渲染、程序化生成与技术美术工具。", "#FF983E"],
 };
+
+const technicalArtTags = ["Shader 材质", "PCG 程序化生成", "实时特效", "渲染技术", "美术工具", "场景技术"];
+const categoryArt = {
+  "technical-art": "/images/game-development/technical-art.svg",
+};
+
+function projectTags(project) {
+  return Array.isArray(project?.tags) ? project.tags.filter(Boolean) : [];
+}
 
 function mediaUrl(value) {
   if (!value) return undefined;
@@ -24,6 +39,20 @@ function mediaUrl(value) {
     if (address.protocol === "https:" || address.origin === location.origin) return address.href;
   } catch {}
   return undefined;
+}
+
+function playable(project) {
+  const game = project?.game;
+  return Boolean(game?.enabled && (game.playUrl || game.buildId));
+}
+
+function playHref(project) {
+  return "/play.html?id=" + encodeURIComponent(project.id);
+}
+
+function gameTags(project) {
+  const game = project?.game;
+  return game?.tags || project?.stack || "";
 }
 
 let staticProjects;
@@ -69,6 +98,8 @@ async function getContent(id, signal) {
         status: project.status,
         cover: project.cover,
         pinned: Boolean(project.pinned),
+        tags: Array.isArray(project.tags) ? project.tags : [],
+        game: project.game,
       })),
     };
   }
@@ -79,10 +110,15 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
   const filterBar = react.useRef(null);
   const [request, setRequest] = react.useState(0);
   const [loaded, setLoaded] = react.useState(null);
+  const [tag, setTag] = react.useState("");
   const key = (id || "catalog") + ":" + request;
   const current = loaded?.key === key ? loaded : null;
-  const category = Object.hasOwn(categories, requestedCategory) ? requestedCategory : "";
+  const category = Object.hasOwn(categories, requestedCategory) ? categoryGroup(requestedCategory) : "";
   const query = category ? "?category=" + category : "";
+
+  react.useEffect(() => {
+    setTag("");
+  }, [category]);
 
   react.useEffect(() => {
     const controller = new AbortController();
@@ -103,20 +139,45 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
   }
 
   function listCard(project) {
+    if (project.category === "prototype") return prototypeCard(project);
     return h(Link, { key: project.id, className: "dev-card", to: basePath + "/" + project.id + query },
       h("div", { className: "dev-card-media" }, project.cover ? picture(project.cover, "", { width: 640, height: 360 }) :
         h("span", { className: "dev-card-placeholder", "aria-hidden": "true" }, "</>")),
       h("div", { className: "dev-card-body" },
-        h("div", { className: "dev-card-meta" }, h("span", null, categories[project.category]), badge(project)),
+        h("div", { className: "dev-card-meta" }, h("span", null, publicCategories[categoryGroup(project.category)]), badge(project)),
         h("h2", null, project.title),
         h("p", null, project.summary),
+        projectTags(project).length > 0 && h("ul", { className: "dev-card-tech" },
+          projectTags(project).map(name => h("li", { key: name }, name))),
         h("span", { className: "dev-card-link", "aria-hidden": "true" }, "查看项目 →")));
+  }
+
+  function prototypeCard(project) {
+    const game = project.game || {};
+    const detailUrl = basePath + "/" + project.id + query;
+    return h("article", { key: project.id, className: "dev-card dev-card--prototype" },
+      h(Link, { className: "dev-card-media", to: detailUrl, tabIndex: -1, "aria-hidden": "true" },
+        project.cover ? picture(project.cover, "", { width: 640, height: 360 }) :
+          h("span", { className: "dev-card-placeholder", "aria-hidden": "true" }, "</>"),
+        game.enabled && h("span", { className: "dev-card-play-tag" }, "PLAYABLE")),
+      h("div", { className: "dev-card-body" },
+        h("div", { className: "dev-card-meta" }, h("span", null, publicCategories[categoryGroup(project.category)]), badge(project)),
+        h("h2", null, h(Link, { to: detailUrl }, project.title)),
+        h("p", null, project.summary),
+        h("div", { className: "dev-card-specs" },
+          game.unityVersion && h("span", null, game.unityVersion),
+          gameTags(project) && h("span", { className: "dev-card-tags" }, gameTags(project))),
+        h("div", { className: "dev-card-actions" },
+          playable(project)
+            ? h("a", { className: "dev-play-btn", href: playHref(project) }, h("span", { "aria-hidden": "true" }, "▶"), "在线试玩")
+            : h("span", { className: "dev-play-btn is-disabled", role: "note" }, game.buildId ? "试玩未启用" : "构建待上传"),
+          h(Link, { className: "dev-tech-link", to: detailUrl }, "查看技术解析"))));
   }
 
   function filters() {
     return h("div", { ref: filterBar, className: "dev-filters border-b border-guofeng-bark/40" },
       h("div", { className: "container mx-auto flex flex-wrap items-center gap-2 px-6 py-4", role: "group", "aria-label": "项目分类" },
-        [["", "全部项目"], ...Object.entries(categories)].map(([value, label], index) =>
+        [["", "全部项目"], ...visibleCategories].map(([value, label], index) =>
           h("button", { key: value, type: "button", "aria-pressed": category === value,
             className: "flora-tap btn-pop flora-filter text-[12.5px]" + (category === value ? " is-active" : ""),
             onClick: () => chooseCategory(value) },
@@ -124,9 +185,17 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
           label))));
   }
 
+  function tagFilters() {
+    return h("div", { className: "dev-tech-filters", role: "group", "aria-label": "技术标签筛选" },
+      [["", "全部作品"], ...technicalArtTags.map(name => [name, name])].map(([value, label]) =>
+        h("button", { key: value || "all", type: "button", "aria-pressed": tag === value,
+          className: "dev-tech-chip" + (tag === value ? " is-active" : ""),
+          onClick: () => setTag(value) }, label)));
+  }
+
   function browseCategories() {
     return h("section", { className: "gdl-cards dev-categories", "aria-label": "浏览游戏开发分类" },
-      Object.entries(categories).map(([value, label], index) => {
+      visibleCategories.map(([value, label], index) => {
         const [english, description, accent] = categoryCards[value];
         return h(Link, {
           key: value, className: "gdl-card", style: { "--card-accent": accent }, to: basePath + "?category=" + value,
@@ -142,7 +211,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
               h("span", { className: "gdl-card-number" }, String(index + 1).padStart(2, "0")),
               h("span", { className: "gdl-card-label" }, english)),
             h("div", { className: "gdl-card-art", "aria-hidden": "true" },
-              picture("/images/game-development/" + value + ".webp", "", { width: 480, height: 320 })),
+              picture(categoryArt[value] || "/images/game-development/" + value + ".webp", "", { width: 480, height: 320 })),
             h("div", { className: "gdl-card-copy" },
               h("div", { className: "gdl-card-heading" },
                 h("h2", null, label), h("span", { className: "gdl-card-link", "aria-hidden": "true" }, "➜")),
@@ -164,14 +233,26 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
   function detail(project) {
     const video = mediaUrl(project.video);
     const prototype = mediaUrl(project.prototype);
+    const game = project.game || {};
+    const canPlay = playable(project);
     return h("article", { className: "dev-wrap dev-detail" },
       h("header", null,
-        h("div", { className: "dev-card-meta" }, h("span", null, categories[project.category]), badge(project)),
+        h("div", { className: "dev-card-meta" }, h("span", null, publicCategories[categoryGroup(project.category)]), badge(project)),
         h("h1", null, project.title),
         h("p", { className: "dev-summary" }, project.summary),
         project.stack && h("p", { className: "dev-stack" }, "技术栈 · " + project.stack),
+        projectTags(project).length > 0 && h("ul", { className: "dev-tech-tags" },
+          projectTags(project).map(name => h("li", { key: name }, name))),
+        (game.unityVersion || gameTags(project)) && h("p", { className: "dev-stack dev-game-spec" },
+          [game.unityVersion, gameTags(project)].filter(Boolean).join(" · ")),
+        canPlay && h("div", { className: "dev-detail-playbar" },
+          h("a", { className: "dev-play-btn", href: playHref(project) }, h("span", { "aria-hidden": "true" }, "▶"), "在线试玩"),
+          h("span", { className: "dev-play-note" }, "Unity WebGL · 桌面浏览器体验最佳")),
         prototype && h("a", { className: "dev-action", href: prototype, target: "_blank", rel: "noopener noreferrer" }, "打开原型 ↗")),
       project.cover && h("div", { className: "dev-cover" }, picture(project.cover, "", { width: 1280, height: 720, loading: "eager" })),
+      game.objective && section("游戏目标与玩法", h("p", { className: "dev-prose" }, game.objective)),
+      game.controls && section("操作说明", h("p", { className: "dev-prose dev-controls" }, game.controls)),
+      game.tech && section("技术实现", h("p", { className: "dev-prose" }, game.tech)),
       Boolean(project.blocks?.length) && section("项目正文",
         h("div", { className: "dev-blocks", dangerouslySetInnerHTML: { __html: renderBlocks(project.blocks) } }), "dev-blocks-section"),
       video && section("开发视频", h(Video, {
@@ -186,6 +267,17 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
       project.workflow && section("开发流程", h("p", { className: "dev-prose" }, project.workflow)),
       project.aiUsage && section("AI 工具使用说明", h("p", { className: "dev-prose" }, project.aiUsage)),
       project.retrospective && section("技术复盘", h("p", { className: "dev-prose" }, project.retrospective)),
+      Boolean(game.documents?.length) && section("技术文档下载", h("ul", { className: "dev-attachments" }, game.documents.map(
+        (file, index) => {
+          const url = mediaUrl(file.url);
+          if (!url) return null;
+          const name = file.name || "技术文档";
+          return h("li", { key: index, className: "dev-attachment" },
+            h("span", { className: "dev-attachment-name" }, "📄 " + name + (file.size ? " · " + file.size : "")),
+            h("div", { className: "dev-attachment-actions" },
+              h("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, "预览"),
+              h("a", { href: url, download: true }, "下载")));
+        }))),
       Boolean(project.links?.length) && section("项目链接", h("ul", { className: "dev-attachments" }, project.links.map(
         (link, index) => h("li", { key: index }, h("a", { href: mediaUrl(link.url), target: "_blank", rel: "noopener noreferrer" }, link.label || link.url))))),
       Boolean(project.attachments?.length) && section("附件", h("ul", { className: "dev-attachments" }, project.attachments.map(
@@ -208,9 +300,11 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
   else if (id) body = current.data ? detail(current.data) : h("div", { className: "dev-message" },
     h("h1", null, "未找到该项目"), h("p", null, "该项目可能尚未发布或已下架。"));
   else {
-    const projects = current.data.projects.filter(project => !category || project.category === category);
+    const projects = current.data.projects
+      .filter(project => !category || categoryGroup(project.category) === category)
+      .filter(project => !tag || projectTags(project).includes(tag));
     body = projects.length ? h("div", { className: "dev-grid" }, projects.map(listCard)) :
-      h("p", { className: "dev-message" }, category ? "这个分类暂无已发布项目。" : "暂无已发布的开发项目。");
+      h("p", { className: "dev-message" }, tag ? "该技术标签下暂无已发布作品。" : category ? "这个分类暂无已发布项目。" : "暂无已发布的开发项目。");
   }
 
   if (id) return h("main", { className: "development-page" },
@@ -222,5 +316,6 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
     filters(),
     h("div", { className: "container mx-auto px-6 pb-16 pt-12" },
       !category && browseCategories(),
+      category === "technical-art" && tagFilters(),
       h("div", { className: category ? undefined : "dev-catalog-results" }, body)));
 }

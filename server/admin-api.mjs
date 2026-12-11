@@ -117,9 +117,10 @@ function taxonomy() {
       { value: "gameplay", label: "游戏功能开发" },
       { value: "ai-assisted", label: "AI辅助游戏开发" },
       { value: "game-ai", label: "游戏内AI应用" },
-      { value: "art-workflow", label: "AI美术与技术工作流" },
+      { value: "art-workflow", label: "AI美术与资产工作流" },
       { value: "prototype", label: "可玩技术原型" },
       { value: "engineering", label: "工程测试与优化" },
+      { value: "technical-art", label: "TA 技术美术" },
     ],
     developmentStatuses: [
       { value: "completed", label: "已完成" },

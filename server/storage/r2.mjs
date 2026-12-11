@@ -1,4 +1,8 @@
 import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
 import { objectKeyFor, safeFileName } from "./local.mjs";
 
 function hex(buffer) {
@@ -236,6 +240,14 @@ export class R2Storage {
 
   async deleteObject(key) {
     await this.signedFetch(key, { method: "DELETE" });
+  }
+
+  async copyObjectTo(key, target) {
+    if (!this.config.r2.publicBase) throw Object.assign(new Error("R2 未配置公共访问域名，无法读取压缩包。"), { status: 400 });
+    const response = await fetch(this.publicUrl(key));
+    if (!response.ok || !response.body) throw Object.assign(new Error("从 R2 读取压缩包失败。"), { status: 502 });
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    await pipeline(Readable.fromWeb(response.body), fs.createWriteStream(target));
   }
 }
 

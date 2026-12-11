@@ -60,5 +60,30 @@ export async function collectStaticContent(store, config) {
     ["data/development.json", developments.map(developmentPayload)],
     ["data/profile.json", profile],
   ].map(([file, value]) => [file, JSON.stringify(rewrite(value), null, 2) + "\n"]));
+
+  const gameDirs = [...new Set(developments.map(item => item.data?.game?.buildId).filter(id => /^[a-z0-9-]{4,64}$/.test(id || "")))];
+  for (const buildId of gameDirs) {
+    const source = path.join(config.gamesDir, buildId);
+    const stat = fs.lstatSync(source, { throwIfNoEntry: false });
+    if (!stat?.isDirectory()) continue;
+    const walk = directory => {
+      for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+        if (entry.name.startsWith(".")) continue;
+        const target = path.join(directory, entry.name);
+        if (entry.isDirectory()) {
+          walk(target);
+          continue;
+        }
+        if (!entry.isFile()) continue;
+        const size = fs.statSync(target).size;
+        if (size > MAX_GITHUB_FILE_BYTES) {
+          throw new Error(`WebGL 构建文件超过 GitHub 的 100 MiB 单文件上限：${path.relative(source, target)}`);
+        }
+        assets.set("games/" + buildId + "/" + path.relative(source, target).split(path.sep).join("/"), target);
+      }
+    };
+    walk(source);
+  }
+
   return { data, assets };
 }

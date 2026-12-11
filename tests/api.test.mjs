@@ -87,13 +87,14 @@ test("管理员登录、会话签名与伪造 Cookie 拒绝", async () => {
   assert.equal(forged.status, 401);
 });
 
-test("公开接口返回已发布内容且排除《烽火邮局》", async () => {
+test("公开接口返回已发布内容，包括《烽火邮局》", async () => {
   const projects = await request("/api/projects");
   assert.equal(projects.status, 200);
   assert.equal(projects.json.success, true);
-  assert.deepEqual(projects.json.data.map(item => item.id).sort(), [1, 3]);
-  assert.ok(!projects.text.includes("烽火"));
-  assert.equal((await request("/api/projects?includeDrafts=1")).json.data.length, 2);
+  assert.deepEqual(projects.json.data.map(item => item.id).sort(), [1, 2, 3]);
+  assert.equal(projects.json.data.find(item => item.id === 2).title, "烽火邮局");
+  assert.equal((await request("/api/projects/2")).json.data.title, "烽火邮局");
+  assert.equal((await request("/api/projects?includeDrafts=1")).json.data.length, 3);
 
   const articles = await request("/api/design-articles");
   assert.equal(articles.json.data.length, 7);
@@ -418,13 +419,20 @@ test("独立存储实例重新加载后数据仍然保留（持久化）", async
   await new Promise(resolve => restartedServer.close(resolve));
 });
 
-test("禁止引入《烽火邮局》相关内容", async () => {
+test("后台可编辑《烽火邮局》项目，策划类内容沿用既有校验", async () => {
+  const saved = await request("/api/admin/content/2?kind=project", {
+    method: "PUT",
+    body: { data: { subtitle: "烽火邮局：作品资料" } },
+  });
+  assert.equal(saved.status, 200);
+  assert.equal(saved.json.data.data.subtitle, "烽火邮局：作品资料");
+
   const blocked = await request("/api/admin/content", {
     method: "POST",
     body: {
-      kind: "project",
+      kind: "design",
       status: "draft",
-      data: { title: "烽火邮局 资料", category: "团队项目", intro: "禁止素材" },
+      data: { title: "烽火邮局 资料", category: "research", summary: "关键词校验" },
     },
   });
   assert.equal(blocked.status, 400);

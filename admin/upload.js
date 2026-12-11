@@ -91,7 +91,7 @@ export async function uploadFile(file, { onProgress, hidden = false, prefix = "c
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-export async function uploadFiles(files, { onState } = {}) {
+export async function uploadFiles(files, { onState, prefix = "cms", hidden = false } = {}) {
   const results = [];
   for (const file of files) {
     const state = { file, name: file.name, size: file.size, progress: 0, status: "uploading", asset: null, error: "" };
@@ -100,6 +100,8 @@ export async function uploadFiles(files, { onState } = {}) {
     for (let attempt = 0; attempt < 3; attempt += 1) {
       try {
         const asset = await uploadFile(file, {
+          prefix,
+          hidden,
           onProgress: progress => {
             state.progress = progress;
             report();

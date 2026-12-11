@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node server/index.mjs",
     "dev": "node server/index.mjs",
-    "test": "node --test tests/api.test.mjs tests/pages-publish.test.mjs",
+    "test": "node --test tests/api.test.mjs tests/pages-publish.test.mjs tests/game-zip.test.mjs",
     "migrate": "node scripts/migrate-content.mjs",
     "export-static": "node scripts/export-static.mjs",
     "backup": "node scripts/backup-data.mjs",

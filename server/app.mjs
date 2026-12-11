@@ -3,6 +3,7 @@ import { createStorage } from "./storage/index.mjs";
 import { handlePublicApi } from "./public-api.mjs";
 import { handleAdminApi, handleProfileApi, handleSettingsApi } from "./admin-api.mjs";
 import { handleMediaApi } from "./media-api.mjs";
+import { handleGameApi } from "./game-api.mjs";
 import { handlePreview } from "./preview.mjs";
 import { createPagesPublisher } from "./pages-publish.mjs";
 import { sendJson, serveStatic, HttpError } from "./http.mjs";
@@ -24,6 +25,7 @@ export async function createApp(config) {
       if (url.pathname.startsWith("/api/")) {
         if (await handlePreview(ctx, req, res, url)) return;
         if (await handleMediaApi(ctx, req, res, url)) return;
+        if (await handleGameApi(ctx, req, res, url)) return;
         if (await handleProfileApi(ctx, req, res, url)) return;
         if (await handleSettingsApi(ctx, req, res, url)) return;
         if (await handlePublicApi(ctx, req, res, url)) return;

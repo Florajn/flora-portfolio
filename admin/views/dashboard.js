@@ -3,6 +3,7 @@ import { el, formatBytes, formatDate, kindLabel, spinner, statusChip, toast } fr
 
 const LINKS = [
   { hash: "#/admin/edit/development/new?category=art-workflow", label: "新建 AI 美术工作流页面", note: "游戏开发 · art-workflow" },
+  { hash: "#/admin/edit/development/new?category=technical-art", label: "新建 TA 技术美术作品", note: "游戏开发 · technical-art" },
   { hash: "#/admin/games", label: "管理游戏作品", note: "作品排序、封面与发布状态" },
   { hash: "#/admin/media", label: "上传素材", note: "图片 / 视频 / 附件" },
   { hash: "#/admin/resume", label: "维护在线简历", note: "简历数据与附件" },

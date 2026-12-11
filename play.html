@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111411" />
+    <meta name="description" content="FLORA 可玩技术原型 · Unity WebGL 在线试玩" />
+    <title>在线试玩 · FLORA</title>
+    <link rel="stylesheet" href="/play.css?v=unity-webgl-1" />
+  </head>
+  <body class="play-page">
+    <header class="play-topbar">
+      <a class="play-brand" href="/#/home" aria-label="返回 FLORA 首页">
+        <span class="play-brand-mark">FLORA</span>
+        <span class="play-brand-sub">PLAY LAB</span>
+      </a>
+      <div class="play-crumb">
+        <span class="play-crumb-eyebrow">PLAYABLE PROTOTYPE</span>
+        <strong id="crumbTitle">在线试玩</strong>
+      </div>
+      <a class="play-exit" id="exitLink" href="/#/development">退出试玩 ✕</a>
+    </header>
+
+    <main class="play-main">
+      <section class="play-intro">
+        <p class="play-eyebrow" id="eyebrow">UNITY WEBGL · PLAYABLE PROTOTYPE</p>
+        <h1 id="title">加载中…</h1>
+        <p class="play-summary" id="summary"></p>
+        <div class="play-meta" id="meta"></div>
+      </section>
+
+      <section class="play-stage-block" aria-label="游戏运行窗口">
+        <div class="play-stage-shell" id="shell">
+          <div class="play-stage" id="stage">
+            <div class="play-poster" id="poster">
+              <div class="play-poster-bg" id="posterBg" aria-hidden="true"></div>
+              <div class="play-poster-shade" aria-hidden="true"></div>
+              <div class="play-poster-content">
+                <span class="play-poster-tag">UNITY WEBGL</span>
+                <h2 id="posterTitle">可玩技术原型</h2>
+                <button class="play-start" id="startBtn" type="button" disabled>▶ 开始试玩</button>
+                <p class="play-poster-hint" id="posterHint">加载完成后点击开始，游戏资源仅在开始后加载。</p>
+              </div>
+            </div>
+
+            <div class="play-frame-host" id="frameHost" hidden></div>
+
+            <div class="play-loader" id="loader" hidden>
+              <div class="play-loader-inner">
+                <span class="play-loader-label">正在下载并初始化 Unity WebGL</span>
+                <div class="play-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap">
+                  <i id="progressBar"></i>
+                </div>
+                <span class="play-progress-text" id="progressText">0%</span>
+                <span class="play-loader-hint">首次加载需要下载 WASM 与资源包，请保持页面打开。</span>
+              </div>
+            </div>
+
+            <div class="play-error" id="error" hidden>
+              <div class="play-error-inner">
+                <strong>游戏加载失败</strong>
+                <p id="errorText">请检查网络后重试。</p>
+                <button class="play-btn" id="retryBtn" type="button">重新加载</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="play-toolbar" id="toolbar" hidden>
+            <div class="play-toolbar-group">
+              <button class="play-btn" id="fsBtn" type="button">⛶ 全屏</button>
+              <button class="play-btn" id="restartBtn" type="button">↻ 重新启动</button>
+            </div>
+            <label class="play-volume">
+              <span>音量</span>
+              <input type="range" id="volume" min="0" max="100" step="1" value="80" />
+              <span class="play-volume-value" id="volumeValue">80%</span>
+            </label>
+            <button class="play-btn play-btn-exit" id="exitBtn" type="button">退出试玩</button>
+          </div>
+        </div>
+        <p class="play-device-note" id="deviceNote">建议使用桌面版 Chrome / Edge / Firefox 体验；移动设备可能出现性能与操作适配问题。</p>
+      </section>
+
+      <section class="play-info-grid">
+        <article class="play-panel" id="objectivePanel" hidden>
+          <h2>游戏目标与玩法</h2>
+          <p id="objective"></p>
+        </article>
+        <article class="play-panel" id="controlsPanel" hidden>
+          <h2>键盘 / 鼠标操作</h2>
+          <div class="play-controls" id="controls"></div>
+        </article>
+        <article class="play-panel play-panel-wide" id="techPanel" hidden>
+          <h2>技术实现</h2>
+          <p id="tech"></p>
+        </article>
+      </section>
+
+      <section class="play-docs" id="docsSection" hidden>
+        <h2>技术文档下载</h2>
+        <div class="play-docs-list" id="documents"></div>
+      </section>
+
+      <section class="play-shots" id="shotsSection" hidden>
+        <h2>开发截图</h2>
+        <div class="play-shots-grid" id="screenshots"></div>
+      </section>
+
+      <section class="play-notice" id="notice" hidden>
+        <h2>试玩不可用</h2>
+        <p id="noticeText"></p>
+        <a class="play-btn" id="noticeBack" href="/#/development">返回游戏开发</a>
+      </section>
+    </main>
+
+    <footer class="play-footer">
+      <span>FLORA · GAME DEVELOPMENT</span>
+      <span>Unity WebGL · 实时渲染</span>
+    </footer>
+
+    <div class="play-dialog" id="mobileDialog" hidden>
+      <div class="play-dialog-card" role="dialog" aria-modal="true" aria-labelledby="mobileTitle">
+        <h2 id="mobileTitle">移动设备兼容性提示</h2>
+        <p>当前原型以键鼠操作和桌面性能为设计目标。移动设备可能无法正常操作或帧率较低，建议在桌面浏览器体验。</p>
+        <div class="play-dialog-actions">
+          <button class="play-btn" id="mobileCancel" type="button">返回</button>
+          <button class="play-btn play-btn-primary" id="mobileContinue" type="button">仍然继续</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/play.js?v=unity-webgl-1"></script>
+  </body>
+</html>

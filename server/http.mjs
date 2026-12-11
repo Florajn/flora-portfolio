@@ -37,6 +37,10 @@ const MIME = {
   ".glb": "model/gltf-binary",
   ".gltf": "model/gltf+json",
   ".zip": "application/zip",
+  ".wasm": "application/wasm",
+  ".data": "application/octet-stream",
+  ".mem": "application/octet-stream",
+  ".unityweb": "application/octet-stream",
 };
 
 export function mimeFor(file) {
@@ -172,24 +176,44 @@ export async function serveStatic(req, res, url, root) {
     const index = path.join(target, "index.html");
     try {
       stat = await fs.promises.stat(index);
-      return streamFile(req, res, index, stat, url.pathname.endsWith("/"));
+      return streamFile(req, res, index, stat, url.pathname.endsWith("/"), root);
     } catch {
       sendText(res, 404, "Not found");
       return;
     }
   }
-  return streamFile(req, res, target, stat, false);
+  return streamFile(req, res, target, stat, false, root);
 }
 
-async function streamFile(req, res, file, stat, directory) {
-  const type = mimeFor(file);
+async function streamFile(req, res, file, stat, directory, root) {
+  const relative = path.relative(root, file);
+  const inGames = relative.split(/[\\/]/)[0] === "games";
+  let contentFile = file;
+  let encoding = "";
+  if (inGames && /\.br$/i.test(file)) {
+    contentFile = file.slice(0, -3);
+    encoding = "br";
+  } else if (inGames && /\.gz$/i.test(file)) {
+    contentFile = file.slice(0, -3);
+    encoding = "gzip";
+  }
+  const type = mimeFor(contentFile);
   const headers = {
     "Content-Type": type,
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Accept-Ranges": "bytes",
   };
-  if (/\.(html)$/i.test(file)) {
+  if (encoding) {
+    headers["Content-Encoding"] = encoding;
+    headers["Vary"] = "Accept-Encoding";
+  }
+  if (inGames) {
+    headers["Cross-Origin-Resource-Policy"] = "same-origin";
+    headers["Cache-Control"] = /\.(html)$/i.test(file)
+      ? "no-cache"
+      : "public, max-age=31536000, immutable";
+  } else if (/\.(html)$/i.test(file)) {
     headers["Cache-Control"] = "no-cache";
   } else if (/\.(js|css)$/i.test(file)) {
     headers["Cache-Control"] = "no-cache";

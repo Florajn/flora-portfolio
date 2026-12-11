@@ -146,4 +146,11 @@ export class LocalStorage {
     const file = path.join(this.root, key.replace(/^uploads\//, ""));
     fs.rmSync(file, { force: true });
   }
+
+  async copyObjectTo(key, target) {
+    const file = path.join(this.root, key.replace(/^uploads\//, ""));
+    if (!fs.existsSync(file)) throw Object.assign(new Error("素材文件不存在。"), { status: 404 });
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    await fs.promises.copyFile(file, target);
+  }
 }

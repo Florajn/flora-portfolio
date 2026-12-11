@@ -1768,3 +1768,18 @@ body.cms-admin .cms-shell {
   place-self: center;
   margin: 16px;
 }
+
+/* ── Unity WebGL 构建 ── */
+.cms-game-build {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px dashed #cfd8c8;
+  border-radius: 6px;
+  background: #fafcf6;
+}
+.cms-game-build-info { display: flex; flex-direction: column; gap: 4px; }
+.cms-game-build-info p { margin: 0; overflow-wrap: anywhere; }
+.cms-game-build-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cms-game-build-row strong { font-size: 14px; }

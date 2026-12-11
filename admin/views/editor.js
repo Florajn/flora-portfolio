@@ -3,12 +3,14 @@ import {
   confirmAction,
   debounce,
   el,
+  formatBytes,
   formatDate,
   openModal,
   spinner,
   statusChip,
   toast,
 } from "../ui.js";
+import { uploadFiles } from "../upload.js";
 import {
   attachmentListField,
   dateField,
@@ -44,6 +46,7 @@ function defaults(kind, category) {
       summary: "",
       stack: "",
       tools: "",
+      tags: [],
       cover: "",
       video: "",
       prototype: "",
@@ -55,6 +58,16 @@ function defaults(kind, category) {
       workflow: "",
       aiUsage: "",
       retrospective: "",
+      game: {
+        enabled: false,
+        unityVersion: "",
+        tags: "",
+        controls: "",
+        objective: "",
+        tech: "",
+        volumeInterface: false,
+        documents: [],
+      },
     };
   }
   if (kind === "design") {
@@ -203,6 +216,19 @@ export async function renderEditor(container, { kind, id, defaultCategory = "", 
       container.append(el("p", { class: "cms-error" }, error.message));
       return;
     }
+  }
+  if (kind === "development") {
+    item.data.game = {
+      enabled: false,
+      unityVersion: "",
+      tags: "",
+      controls: "",
+      objective: "",
+      tech: "",
+      volumeInterface: false,
+      documents: [],
+      ...(item.data.game || {}),
+    };
   }
 
   let saveState = "idle";
@@ -377,6 +403,119 @@ export async function renderEditor(container, { kind, id, defaultCategory = "", 
     }
   }
 
+  function gameBuildWidget() {
+    const picker = el("input", { type: "file", accept: ".zip,application/zip", class: "cms-hidden-input" });
+    const info = el("div", { class: "cms-game-build-info" });
+    const progress = el("p", { class: "cms-field-hint", role: "status" });
+    let busy = false;
+
+    function paint() {
+      info.innerHTML = "";
+      const game = item.data.game || {};
+      if (game.buildId) {
+        const uploaded = game.uploadedAt ? new Date(game.uploadedAt).toLocaleString("zh-CN") : "";
+        info.append(
+          el("div", { class: "cms-game-build-row" },
+            el("strong", {}, game.zipName || "Unity WebGL 构建"),
+            el("span", { class: "cms-chip cms-chip-published" }, "已上传")),
+          el("p", { class: "cms-muted" }, `${game.fileCount || 0} 个文件 · ${formatBytes(game.bytes || 0)}${uploaded ? " · " + uploaded : ""}`),
+          el("p", { class: "cms-muted is-mono" }, game.playUrl || `/games/${game.buildId}/${game.entry || "index.html"}`),
+          el("div", { class: "cms-row" },
+            el("button", { class: "cms-btn cms-btn-ghost cms-btn-sm", type: "button", disabled: busy, onClick: () => picker.click() }, busy ? "处理中…" : "重新上传 ZIP"),
+            el("button", {
+              class: "cms-btn cms-btn-ghost cms-btn-sm",
+              type: "button",
+              disabled: busy,
+              onClick: () => {
+                if (!item.id || item.status !== "published") {
+                  toast("请先保存并发布该原型，再打开试玩页。", "info");
+                  return;
+                }
+                window.open("/play.html?id=" + encodeURIComponent(item.id), "_blank", "noopener");
+              },
+            }, "打开试玩页"),
+            el("button", {
+              class: "cms-btn cms-btn-ghost cms-btn-sm cms-danger",
+              type: "button",
+              disabled: busy,
+              onClick: async () => {
+                if (!(await confirmAction("删除该 WebGL 构建？前台试玩入口会立即失效。", { danger: true, confirmLabel: "删除构建" }))) return;
+                try {
+                  busy = true;
+                  paint();
+                  await api.delete(`/api/admin/games/${encodeURIComponent(game.buildId)}`);
+                  item.data.game = { ...game, enabled: false, buildId: "", baseUrl: "", playUrl: "", zipName: "", zipSize: 0, fileCount: 0, bytes: 0, uploadedAt: "" };
+                  touch();
+                  toast("构建已删除", "success");
+                } catch (error) {
+                  toast(error.message, "error");
+                } finally {
+                  busy = false;
+                  render();
+                }
+              },
+            }, "删除构建")));
+      } else {
+        info.append(
+          el("p", { class: "cms-muted" }, "尚未上传 WebGL 构建。请上传完整的 Unity WebGL ZIP 包，系统会校验目录、安全解压到独立游戏目录，并自动识别 index.html。"),
+          el("button", { class: "cms-btn cms-btn-ghost cms-btn-sm", type: "button", disabled: busy, onClick: () => picker.click() }, busy ? "处理中…" : "上传 Unity WebGL ZIP"));
+      }
+    }
+
+    picker.addEventListener("change", async () => {
+      const file = picker.files?.[0];
+      picker.value = "";
+      if (!file) return;
+      if (!/\.zip$/i.test(file.name)) {
+        toast("请选择 .zip 压缩包。", "error");
+        return;
+      }
+      busy = true;
+      paint();
+      try {
+        progress.textContent = "正在上传 " + file.name + "…";
+        const states = await uploadFiles([file], {
+          prefix: "game-zips",
+          hidden: true,
+          onState: state => { progress.textContent = `正在上传 ${Math.round((state.progress || 0) * 100)}%`; },
+        });
+        const state = states[0];
+        if (state.status !== "done") throw new Error(state.error || "上传失败。");
+        progress.textContent = "正在校验压缩包并解压…";
+        const result = await api.post("/api/admin/games/import", { assetId: state.asset.id, name: file.name });
+        const data = result.data;
+        item.data.game = {
+          ...(item.data.game || {}),
+          enabled: true,
+          buildId: data.buildId,
+          baseUrl: data.baseUrl,
+          playUrl: data.playUrl,
+          entry: data.entry,
+          zipName: data.zipName,
+          zipSize: data.zipSize,
+          fileCount: data.fileCount,
+          bytes: data.bytes,
+          uploadedAt: data.uploadedAt,
+        };
+        touch();
+        toast("WebGL 构建导入成功，开启试玩后保存发布即可上线。", "success");
+      } catch (error) {
+        toast("导入失败：" + error.message, "error");
+      } finally {
+        busy = false;
+        progress.textContent = "";
+        render();
+      }
+    });
+
+    paint();
+    return el("div", { class: "cms-game-build" },
+      el("span", { class: "cms-field-label" }, "WebGL 构建包"),
+      info,
+      el("div", { class: "cms-row" }, picker),
+      progress);
+  }
+
   function selectCategoryOptions() {
     if (kind === "development") return taxonomy.developmentCategories;
     if (kind === "design") return taxonomy.designCategories;
@@ -442,6 +581,7 @@ export async function renderEditor(container, { kind, id, defaultCategory = "", 
           textareaField("项目简介", item.data.summary, value => { item.data.summary = value; touch(); }, { rows: 3, hint: "列表卡片与详情页摘要，最多 360 字" }),
           textField("技术栈", item.data.stack, value => { item.data.stack = value; touch(); }, { hint: "例如：Unity · C# · Blender" }),
           textField("技术工具", item.data.tools, value => { item.data.tools = value; touch(); }, { hint: "AI 美术工作流页面可填写 GPT / Codex / ComfyUI 等" }),
+          textField("作品标签", Array.isArray(item.data.tags) ? item.data.tags.join(" · ") : (item.data.tags || ""), value => { item.data.tags = value; touch(); }, { hint: "以 · 或逗号分隔，例如：Shader 材质 · PCG 程序化生成 · 实时特效" }),
         ]),
         section("封面与媒体", [
           mediaField("封面图", item.data.cover, value => { item.data.cover = value; touch(); }),
@@ -450,6 +590,19 @@ export async function renderEditor(container, { kind, id, defaultCategory = "", 
           textField("可玩原型链接", item.data.prototype, value => { item.data.prototype = value; touch(); }, { mono: true }),
           imageListField("工程截图", item.data.screenshots || [], value => { item.data.screenshots = value; touch(); }),
         ]),
+        section("Unity WebGL 在线试玩", [
+          gameBuildWidget(),
+          toggleField("启用在线试玩", item.data.game.enabled, value => { item.data.game.enabled = value; touch(); }, "关闭后项目卡片与详情页不显示试玩入口。"),
+          el("div", { class: "cms-grid-3" },
+            textField("Unity 版本", item.data.game.unityVersion, value => { item.data.game.unityVersion = value; touch(); }, { hint: "例如：Unity 2022.3 LTS" }),
+            textField("技术标签", item.data.game.tags, value => { item.data.game.tags = value; touch(); }, { hint: "以 · 或逗号分隔" }),
+            textField("试玩入口", item.data.game.playUrl, value => { item.data.game.playUrl = value; touch(); }, { mono: true, hint: "留空则使用构建目录的 index.html" })),
+          toggleField("游戏已实现音量接口", item.data.game.volumeInterface, value => { item.data.game.volumeInterface = value; touch(); }, "需游戏侧实现 FloraBridge.SetVolume 或监听 postMessage。"),
+          textareaField("操作说明", item.data.game.controls, value => { item.data.game.controls = value; touch(); }, { rows: 4, hint: "每行一项，例如：WASD 移动 / 鼠标左键 射击" }),
+          textareaField("游戏目标与玩法", item.data.game.objective, value => { item.data.game.objective = value; touch(); }, { rows: 4 }),
+          textareaField("技术实现说明", item.data.game.tech, value => { item.data.game.tech = value; touch(); }, { rows: 6 }),
+          attachmentListField("技术文档", item.data.game.documents || [], value => { item.data.game.documents = value; touch(); }),
+        ], "上传完整 ZIP 后自动解压到独立游戏目录；大型构建请使用分片上传。Node 服务会自动配置 WASM/DATA MIME 与 .br/.gz 响应头；GitHub Pages 请使用未压缩构建或开启 Decompression Fallback。"),
         section("正文模块", [blocksEditor(item.data.blocks || [], blocks => { item.data.blocks = blocks; touch(); })],
           "支持标题、段落、Markdown、表格、代码块、图片组、视频、附件与分割线，可拖拽排序。"),
         section("附件与链接", [

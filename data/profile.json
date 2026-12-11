@@ -1,6 +1,6 @@
 {
   "name": "傅秀叶",
-  "title": "地编 / 关卡美术",
+  "title": "游戏策划 / AI 辅助开发",
   "avatar": "/uploads/1783265724183.webp",
   "logo_text": "Flora",
   "job_target": "游戏策划 / 游戏开发",
@@ -34,7 +34,10 @@
   ],
   "certificates": [
     {
-      "name": "100小时黑客松一等奖"
+      "name": "计算机挑战赛国赛二等奖"
+    },
+    {
+      "name": "100 小时 Game Jam 一等奖"
     },
     {
       "name": "中国好创意三等奖"
@@ -46,7 +49,7 @@
   "awards": [
     {
       "time": "2026-11",
-      "event": "限时100小时黑客松游戏开发",
+      "event": "100 小时 Game Jam",
       "award": "一等奖"
     },
     {
@@ -57,7 +60,7 @@
     {
       "time": "2026-12",
       "event": "计算机挑战赛",
-      "award": "华南赛区二等奖"
+      "award": "国赛二等奖"
     }
   ],
   "practices": [
@@ -70,49 +73,80 @@
   "motto": "好奇心驱动创意，热爱让设计落地；",
   "resume_pdf": "/resume/本科数字媒体技术傅秀叶游戏策划简历.pdf",
   "wechat": "ohhsehunly",
-  "intro_subtitle": "不止于想，更成于玩。",
-  "expertise_tags": "场景搭建,地形编辑,光照氛围,关卡美术",
-  "software_skills": "UE5,Unity,Blender,3DS MAX\n",
-  "project_overview": "具备完整的场景编辑与关卡美术制作经验，从白模搭建到成品打磨，擅长场景搭建与光照氛围营造，熟悉UE5与Unity场景制作流程。",
-  "evaluation": "热爱游戏创作，对待项目责任心强，对作品自我要求高，抗压能力良好，遇到问题主动承担；乐于持续学习新技术，注重协作沟通，愿意在项目约束下不断打磨游玩体验。",
+  "intro_subtitle": "从玩法构想到可玩原型，用 AI 放大创造力。",
+  "expertise_tags": "玩法设计,系统策划,关卡设计,AI辅助开发,原型搭建",
+  "software_skills": "UE5,Unity,Blender,Figma,Excel,GPT,Codex,Trae",
+  "project_overview": "具备游戏策划与 Unity 原型开发经验，能够独立完成玩法拆解、系统设计、关卡规划与可玩原型搭建；熟练使用 GPT、Codex、Trae 等 AI 工具辅助策划、美术与开发，推动创意快速落地。",
+  "evaluation": "热爱游戏与玩法研究，具备从策划文档、系统设计到 Unity 原型落地的完整实践；熟练运用 GPT、Codex、Trae 等 AI 工具提升策划与开发效率，注重协作和快速迭代，持续打磨可玩体验。",
   "skill_groups": [
     {
-      "title": "游戏策划能力",
+      "title": "游戏策划",
       "items": [
         "核心玩法设计",
         "系统策划",
         "关卡策划",
+        "数值策划",
         "任务流程设计",
-        "数值与经济设计",
-        "剧情与叙事设计",
-        "交互体验设计"
+        "游戏机制设计",
+        "交互体验设计",
+        "游戏拆解",
+        "玩法原型验证",
+        "策划文档撰写"
       ]
     },
     {
-      "title": "软件与开发工具",
+      "title": "游戏开发",
       "items": [
         "Unity",
         "UE5",
-        "Excel",
-        "PowerPoint",
-        "XMind",
-        "Figma",
-        "Blender",
-        "GPT",
-        "Codex",
-        "Trae"
+        "C#",
+        "Blueprint",
+        "游戏功能开发",
+        "UI交互实现",
+        "场景搭建",
+        "API接口接入",
+        "游戏测试",
+        "打包部署",
+        "Git / GitHub"
       ]
     },
     {
-      "title": "项目落地能力",
+      "title": "AI 工具与智能开发",
       "items": [
-        "策划文档撰写",
-        "流程图设计",
-        "原型搭建",
-        "玩法测试与迭代",
-        "需求拆解",
-        "Bug跟进",
-        "团队协作"
+        "GPT",
+        "Codex",
+        "Claude",
+        "Trae",
+        "Cursor",
+        "Astra",
+        "DeepSeek",
+        "ERNIE",
+        "Tripo AI",
+        "MCP",
+        "AI Agent",
+        "Prompt Engineering",
+        "LLM API",
+        "AI NPC",
+        "AI辅助编程",
+        "AI自动化工作流"
+      ]
+    },
+    {
+      "title": "美术设计与项目落地",
+      "items": [
+        "Blender",
+        "3ds Max",
+        "Substance Painter",
+        "World Creator",
+        "Quixel Mixer",
+        "Figma",
+        "Excel",
+        "XMind",
+        "三维建模",
+        "场景美术",
+        "资源整合",
+        "性能优化",
+        "项目管理"
       ]
     }
   ],
@@ -121,7 +155,7 @@
     "major": "计算机数字媒体技术专业",
     "date": "2024 - 2028"
   },
-  "skills": "",
+  "skills": "AI 辅助玩法设计,Prompt 工程,AI 美术生成,AI 自动化测试",
   "skill_tree": [
     {
       "title": "策划能力",
@@ -160,7 +194,7 @@
   ],
   "resume_projects": [
     {
-      "title": "《100小时黑客松游戏开发》｜团队组长|一等奖",
+      "title": "《100 小时 Game Jam》｜团队组长|一等奖",
       "meta": "100 小时限时开发",
       "bullets": [
         "担任项目组长，主导游戏整体设计与开发落地，承担项目绝大部分核心游戏内容的制作工作，覆盖游戏策划、美术设计、场景搭建及 Unity 开发实现。",
@@ -188,7 +222,7 @@
         "负责场景道具模型制作、PBR材质及贴图调校，完成场景资源整合、光照烘焙与碰撞配置，并通过LOD及资源管控优化场景性能。",
         "主导游戏开场PV的创意构思、分镜策划与视频剪辑，统筹视觉素材输出，参与项目展示内容制作，推动游戏从设计构思到实际呈现。"
       ],
-      "result": "",
+      "result": "国赛二等奖",
       "link": "/project/2",
       "tags": [
         "场景美术",
@@ -197,5 +231,9 @@
       ]
     }
   ],
-  "resume_subtitle": "数字媒体专业"
+  "resume_subtitle": "数字媒体专业",
+  "skill_positioning": {
+    "headline": "游戏策划 × 游戏开发 × AI 驱动开发",
+    "description": "熟悉 Unity、UE5 游戏开发工作流，具备玩法策划、系统设计、场景制作及功能开发能力。熟练运用 GPT、Codex、Claude、Trae、Cursor、Astra 等 AI 工具，结合 MCP、AI Agent 与大语言模型 API，实现 AI 辅助编程、智能 NPC、自动化资产生产、快速原型验证及游戏开发迭代。"
+  }
 }

@@ -2,7 +2,7 @@ import { BLOCK_TYPES, safeUrl, uid } from "../shared/blocks.js";
 
 export const DESIGN_CATEGORIES = ["concept", "breakdown", "research", "note"];
 export const DESIGN_TEMPLATES = ["concept", "breakdown", "note"];
-export const DEV_CATEGORIES = ["gameplay", "ai-assisted", "game-ai", "art-workflow", "prototype", "engineering"];
+export const DEV_CATEGORIES = ["gameplay", "ai-assisted", "game-ai", "art-workflow", "prototype", "engineering", "technical-art"];
 export const DEV_STATUSES = ["completed", "in-progress", "experiment"];
 export const CONTENT_KINDS = ["project", "design", "development"];
 export const CONTENT_STATUSES = ["draft", "published", "archived"];
@@ -214,6 +214,44 @@ function normalizeDesign(input, existing = {}) {
   return data;
 }
 
+function normalizeGame(value, existing = {}) {
+  if (value === undefined && !existing) return undefined;
+  const source = { ...(existing || {}), ...(value && typeof value === "object" ? value : {}) };
+  const buildId = /^[a-z0-9-]{4,64}$/.test(String(source.buildId || "")) ? String(source.buildId) : "";
+  const entry = String(source.entry || "index.html").replace(/\\/g, "/").replace(/^\/+/, "");
+  if (entry && (!/^[A-Za-z0-9._/-]+$/.test(entry) || entry.includes(".."))) {
+    fail("试玩入口路径无效。");
+  }
+  const baseUrl = buildId ? "/games/" + buildId + "/" : "";
+  const playUrl = media(source.playUrl, "试玩入口") || (buildId ? baseUrl + (entry || "index.html") : "");
+  return {
+    enabled: Boolean(source.enabled) && Boolean(playUrl || buildId),
+    engine: "Unity WebGL",
+    unityVersion: text(source.unityVersion, 60, "Unity 版本"),
+    tags: Array.isArray(source.tags) ? text(source.tags.join(" · "), 240, "技术标签") : text(source.tags, 240, "技术标签"),
+    buildId,
+    baseUrl,
+    entry: entry || "index.html",
+    playUrl,
+    volumeInterface: Boolean(source.volumeInterface),
+    controls: text(source.controls, 6000, "操作说明", { trim: false }),
+    objective: text(source.objective, 6000, "游戏目标与玩法", { trim: false }),
+    tech: text(source.tech, 8000, "技术实现说明", { trim: false }),
+    zipName: text(source.zipName, 160, "压缩包名称"),
+    zipSize: int(source.zipSize, 0, 0, Number.MAX_SAFE_INTEGER),
+    fileCount: int(source.fileCount, 0, 0, 100000),
+    bytes: int(source.bytes, 0, 0, Number.MAX_SAFE_INTEGER),
+    uploadedAt: text(source.uploadedAt, 40, "上传时间"),
+    documents: normalizeAttachments(source.documents),
+  };
+}
+
+function normalizeTags(value) {
+  if (value === undefined || value === null || value === "") return [];
+  const raw = Array.isArray(value) ? value : String(value).split(/[·,，、;；\n]+/);
+  return raw.map(item => text(item, 24, "作品标签")).filter(Boolean).slice(0, 8);
+}
+
 function normalizeDevelopment(input, existing = {}) {
   const data = { ...existing, ...input };
   data.title = text(data.title, 90, "项目标题", { required: true });
@@ -222,6 +260,7 @@ function normalizeDevelopment(input, existing = {}) {
   data.summary = text(data.summary, 360, "项目简介", { required: true });
   data.stack = text(data.stack, 240, "技术栈");
   data.tools = text(data.tools, 500, "技术工具");
+  data.tags = normalizeTags(data.tags);
   data.cover = media(data.cover, "封面图");
   data.video = media(data.video, "介绍视频");
   data.architecture = media(data.architecture, "架构图");
@@ -238,6 +277,7 @@ function normalizeDevelopment(input, existing = {}) {
   data.blocks = normalizeBlocks(data.blocks);
   data.links = normalizeLinks(data.links);
   data.attachments = normalizeAttachments(data.attachments);
+  data.game = normalizeGame(data.game, existing.game);
   return data;
 }
 
@@ -246,12 +286,12 @@ export function normalizeContent(kind, input, existing = null) {
   if (!input || typeof input !== "object" || Array.isArray(input)) fail("内容数据无效。");
   const existingData = existing?.data || {};
   const source = input.data && typeof input.data === "object" ? input.data : input;
-  assertNoBannedContent(source);
+  if (kind !== "project") assertNoBannedContent(source);
   let data;
   if (kind === "project") data = normalizeProject(source, existingData);
   else if (kind === "design") data = normalizeDesign(source, existingData);
   else data = normalizeDevelopment(source, existingData);
-  assertNoBannedContent(data);
+  if (kind !== "project") assertNoBannedContent(data);
 
   const status = CONTENT_STATUSES.includes(input.status) ? input.status : existing?.status || "draft";
   const pinned = typeof input.pinned === "boolean" ? input.pinned : Boolean(existing?.pinned);

@@ -24,6 +24,30 @@ export function designPayload(item) {
   };
 }
 
+export function publicGame(data) {
+  const game = data?.game;
+  if (!game || typeof game !== "object") return undefined;
+  return {
+    enabled: Boolean(game.enabled),
+    engine: game.engine || "Unity WebGL",
+    unityVersion: game.unityVersion || "",
+    tags: game.tags || "",
+    buildId: game.buildId || "",
+    baseUrl: game.baseUrl || "",
+    entry: game.entry || "index.html",
+    playUrl: game.playUrl || "",
+    volumeInterface: Boolean(game.volumeInterface),
+    controls: game.controls || "",
+    objective: game.objective || "",
+    tech: game.tech || "",
+    zipName: game.zipName || "",
+    fileCount: game.fileCount || 0,
+    bytes: game.bytes || 0,
+    uploadedAt: game.uploadedAt || "",
+    documents: Array.isArray(game.documents) ? game.documents : [],
+  };
+}
+
 export function developmentPayload(item) {
   const data = item.data || {};
   return {
@@ -114,6 +138,8 @@ export async function handlePublicApi(ctx, req, res, url) {
       status: item.data?.status || "completed",
       cover: item.data?.cover || "",
       pinned: Boolean(item.pinned),
+      tags: Array.isArray(item.data?.tags) ? item.data.tags : [],
+      game: publicGame(item.data),
     }));
     sendJson(res, 200, { projects: data });
     return true;

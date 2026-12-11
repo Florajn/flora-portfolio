@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="TA 技术美术：Shader 材质球、节点连线与实时粒子特效">
+  <defs>
+    <pattern id="ta-halftone" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4.5" cy="4.5" r="3" fill="#7a3b7e" opacity=".32"/>
+      <circle cx="13.5" cy="13.5" r="3" fill="#7a3b7e" opacity=".32"/>
+    </pattern>
+    <radialGradient id="ta-sphere" cx="34%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#f4d3ff"/>
+      <stop offset="38%" stop-color="#c184f0"/>
+      <stop offset="72%" stop-color="#9145d6"/>
+      <stop offset="100%" stop-color="#5a1a92"/>
+    </radialGradient>
+    <clipPath id="ta-sphere-clip">
+      <circle cx="640" cy="310" r="160"/>
+    </clipPath>
+  </defs>
+
+  <rect width="900" height="600" fill="#FF983E"/>
+  <rect width="900" height="600" fill="url(#ta-halftone)"/>
+
+  <!-- 节点连线面板 -->
+  <g transform="rotate(-7 300 300)">
+    <rect x="108" y="132" width="392" height="288" rx="20" fill="#7a2f00" opacity=".45"/>
+    <rect x="95" y="115" width="392" height="288" rx="20" fill="#221a3c" stroke="#111111" stroke-width="12"/>
+    <g stroke="#3d3160" stroke-width="3" opacity=".85">
+      <path d="M125 183 H455 M125 251 H455 M125 319 H455 M163 145 V375 M231 145 V375 M299 145 V375 M367 145 V375"/>
+    </g>
+
+    <!-- 连线 -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M248 193 H320" stroke="#111111" stroke-width="18"/>
+      <path d="M248 193 H320" stroke="#ffffff" stroke-width="8"/>
+      <path d="M189 221 V305" stroke="#111111" stroke-width="18"/>
+      <path d="M189 221 V305" stroke="#ffe14d" stroke-width="8"/>
+      <path d="M379 206 V300" stroke="#111111" stroke-width="18"/>
+      <path d="M379 206 V300" stroke="#6ff0ff" stroke-width="8"/>
+      <path d="M263 333 H330" stroke="#111111" stroke-width="18"/>
+      <path d="M263 333 H330" stroke="#ffffff" stroke-width="8"/>
+    </g>
+
+    <!-- 节点 -->
+    <rect x="130" y="165" width="118" height="56" rx="12" fill="#ff5fa2" stroke="#111111" stroke-width="10"/>
+    <rect x="320" y="150" width="118" height="56" rx="12" fill="#6ff0ff" stroke="#111111" stroke-width="10"/>
+    <rect x="145" y="305" width="118" height="56" rx="12" fill="#ffe14d" stroke="#111111" stroke-width="10"/>
+    <rect x="330" y="300" width="118" height="56" rx="12" fill="#b57bff" stroke="#111111" stroke-width="10"/>
+
+    <g fill="#111111">
+      <circle cx="248" cy="193" r="8"/>
+      <circle cx="320" cy="178" r="8"/>
+      <circle cx="189" cy="221" r="8"/>
+      <circle cx="189" cy="305" r="8"/>
+      <circle cx="379" cy="206" r="8"/>
+      <circle cx="379" cy="300" r="8"/>
+      <circle cx="263" cy="333" r="8"/>
+      <circle cx="330" cy="328" r="8"/>
+    </g>
+
+    <rect x="128" y="133" width="118" height="24" rx="9" fill="#ffe14d" stroke="#111111" stroke-width="8"/>
+  </g>
+
+  <!-- Shader 材质球 -->
+  <ellipse cx="668" cy="352" rx="168" ry="162" fill="#7a2f00" opacity=".42"/>
+
+  <!-- 粒子轨迹 -->
+  <g fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".95">
+    <path d="M508 208 L470 176"/>
+    <path d="M492 258 L452 240"/>
+    <path d="M790 392 L836 418"/>
+  </g>
+
+  <g clip-path="url(#ta-sphere-clip)">
+    <circle cx="640" cy="310" r="160" fill="url(#ta-sphere)"/>
+    <g fill="none" stroke="#531a86" stroke-width="5" opacity=".5">
+      <ellipse cx="640" cy="310" rx="56" ry="160"/>
+      <ellipse cx="640" cy="310" rx="112" ry="160"/>
+      <path d="M480 310 H800"/>
+      <ellipse cx="640" cy="310" rx="160" ry="54"/>
+      <ellipse cx="640" cy="310" rx="160" ry="108"/>
+    </g>
+    <ellipse cx="578" cy="238" rx="54" ry="33" transform="rotate(-26 578 238)" fill="#ffffff" opacity=".92"/>
+    <circle cx="546" cy="196" r="13" fill="#ffffff" opacity=".8"/>
+  </g>
+  <circle cx="640" cy="310" r="160" fill="none" stroke="#111111" stroke-width="12"/>
+
+  <!-- 实时粒子 -->
+  <g stroke="#111111" stroke-width="10" stroke-linejoin="round">
+    <path d="M795 58 L812 104 L858 121 L812 138 L795 184 L778 138 L732 121 L778 104 Z" fill="#ffe14d"/>
+    <path d="M856 206 L864 226 L884 234 L864 242 L856 262 L848 242 L828 234 L848 226 Z" fill="#ffffff" stroke-width="7"/>
+    <path d="M742 432 L750 452 L770 460 L750 468 L742 488 L734 468 L714 460 L734 452 Z" fill="#6ff0ff" stroke-width="7"/>
+  </g>
+
+  <g stroke="#111111" stroke-width="7">
+    <rect x="726" y="236" width="72" height="20" rx="10" fill="#ffffff" transform="rotate(-22 762 246)"/>
+    <rect x="762" y="272" width="50" height="16" rx="8" fill="#ffe14d" transform="rotate(-22 787 280)"/>
+    <rect x="548" y="446" width="64" height="18" rx="9" fill="#ff5fa2" transform="rotate(14 580 455)"/>
+  </g>
+
+  <g stroke="#111111" stroke-width="6">
+    <circle cx="722" cy="96" r="12" fill="#ffffff"/>
+    <circle cx="872" cy="318" r="9" fill="#6ff0ff"/>
+    <circle cx="866" cy="454" r="12" fill="#ffe14d"/>
+    <circle cx="522" cy="112" r="9" fill="#ff5fa2"/>
+    <circle cx="470" cy="506" r="11" fill="#ffffff"/>
+    <circle cx="596" cy="538" r="8" fill="#b57bff"/>
+  </g>
+</svg>
