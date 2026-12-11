@@ -1,11 +1,15 @@
 import { categories, statuses } from "./game-development-taxonomy.js";
-import { renderBlocks } from "./shared/blocks.js";
-import "./shared/attachment-preview.js";
+import { renderBlocks } from "./shared/blocks.js?v=media-3";
+import { isStaticContentHost, publicImageProps } from "./shared/public-media.js?v=1";
+import "./shared/attachment-preview.js?v=media-3";
 
 const basePath = "/development";
 const projectId = /^[a-f0-9-]{36}$/i;
 const endpointMeta = document.querySelector('meta[name="flora-development-endpoint"]')?.content;
-const endpoint = endpointMeta && endpointMeta !== "/" ? endpointMeta : location.origin;
+const hasConfiguredEndpoint = endpointMeta && endpointMeta !== "/";
+const endpoint = hasConfiguredEndpoint ? endpointMeta : location.origin;
+const staticContent = !hasConfiguredEndpoint && isStaticContentHost();
+const gridImageSizes = "(max-width: 540px) calc(100vw - 48px), (max-width: 1023px) 46vw, 24vw";
 const content = new Map();
 const lifetime = 15_000;
 function categoryGroup(category) {
@@ -77,32 +81,34 @@ async function getContent(id, signal) {
   const path = "/api/public/development" + (id ? "/" + id : "");
   const cached = content.get(path);
   if (cached && Date.now() < cached.expires) return cached.data;
-  try {
-    if (!endpoint) throw new Error("项目服务未配置。");
-    const response = await fetch(new URL(path, endpoint), { signal, credentials: "omit" });
-    if (!response.ok) throw new Error("项目读取失败。");
-    const data = await response.json();
-    if (content.size >= 32) content.delete(content.keys().next().value);
-    content.set(path, { data, expires: Date.now() + lifetime });
-    return data;
-  } catch (error) {
-    if (signal?.aborted) throw error;
-    const projects = await loadStaticDevelopments();
-    if (id) return projects.find(project => String(project.id) === id) || null;
-    return {
-      projects: projects.map(project => ({
-        id: project.id,
-        title: project.title,
-        summary: project.summary,
-        category: project.category,
-        status: project.status,
-        cover: project.cover,
-        pinned: Boolean(project.pinned),
-        tags: Array.isArray(project.tags) ? project.tags : [],
-        game: project.game,
-      })),
-    };
+  if (!staticContent) {
+    try {
+      if (!endpoint) throw new Error("项目服务未配置。");
+      const response = await fetch(new URL(path, endpoint), { signal, credentials: "omit" });
+      if (!response.ok) throw new Error("项目读取失败。");
+      const data = await response.json();
+      if (content.size >= 32) content.delete(content.keys().next().value);
+      content.set(path, { data, expires: Date.now() + lifetime });
+      return data;
+    } catch (error) {
+      if (signal?.aborted) throw error;
+    }
   }
+  const projects = await loadStaticDevelopments();
+  if (id) return projects.find(project => String(project.id) === id) || null;
+  return {
+    projects: projects.map(project => ({
+      id: project.id,
+      title: project.title,
+      summary: project.summary,
+      category: project.category,
+      status: project.status,
+      cover: project.cover,
+      pinned: Boolean(project.pinned),
+      tags: Array.isArray(project.tags) ? project.tags : [],
+      game: project.game,
+    })),
+  };
 }
 
 export default function Development({ react, Link, Hero, Video, id, requestedCategory, chooseCategory }) {
@@ -130,8 +136,8 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
     return () => controller.abort();
   }, [id, key]);
 
-  function picture(url, alt, extra = {}) {
-    return h("img", { src: mediaUrl(url), alt, loading: "lazy", decoding: "async", ...extra });
+  function picture(url, alt, { sizes, ...extra } = {}) {
+    return h("img", { ...publicImageProps(mediaUrl(url), sizes), alt, loading: "lazy", decoding: "async", ...extra });
   }
 
   function badge(project) {
@@ -141,7 +147,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
   function listCard(project) {
     if (project.category === "prototype") return prototypeCard(project);
     return h(Link, { key: project.id, className: "dev-card", to: basePath + "/" + project.id + query },
-      h("div", { className: "dev-card-media" }, project.cover ? picture(project.cover, "", { width: 640, height: 360 }) :
+      h("div", { className: "dev-card-media" }, project.cover ? picture(project.cover, "", { width: 640, height: 360, sizes: gridImageSizes }) :
         h("span", { className: "dev-card-placeholder", "aria-hidden": "true" }, "</>")),
       h("div", { className: "dev-card-body" },
         h("div", { className: "dev-card-meta" }, h("span", null, publicCategories[categoryGroup(project.category)]), badge(project)),
@@ -226,7 +232,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
   function figure(url, caption) {
     return h("figure", null,
       h("a", { href: mediaUrl(url), target: "_blank", rel: "noopener noreferrer", "aria-label": caption + "，在新窗口查看" },
-        picture(url, caption, { width: 1280, height: 720 })),
+        picture(url, caption, { width: 1280, height: 720, sizes: gridImageSizes })),
       h("figcaption", null, caption));
   }
 

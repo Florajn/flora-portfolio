@@ -1,5 +1,68 @@
 [
   {
+    "title": "Unity｜房车载具控制与交互系统开发",
+    "category": "gameplay",
+    "status": "completed",
+    "summary": "基于《今日宜远行》治愈旅行游戏的核心玩法需求，围绕房车载具构建驾驶控制、车辆悬挂、角色上下车、车门交互、多视角切换及车内交互等功能模块。结合 Unity、C# 与 Cinemachine，将三维房车资产与游戏控制系统进行整合，形成集驾驶探索、角色交互与空间体验于一体的载具系统，并应用于森林、沙漠、山村及海岸章节。",
+    "stack": "Unity / C# / Cinemachine / 载具控制 / 物理系统 / 状态机 / 镜头管理 / AI辅助开发",
+    "tools": "",
+    "cover": "/uploads/cms-published/mxa5i8uy-6165f418-%E6%88%BF%E8%BD%A6%E8%BD%BD%E5%85%B7%E4%BA%A4%E4%BA%92%E7%B3%BB%E7%BB%9F%E5%BC%80%E5%8F%91%E4%BD%9C%E5%93%81%E9%9B%86.png",
+    "video": "",
+    "prototype": "",
+    "architecture": "",
+    "screenshots": [],
+    "links": [],
+    "attachments": [
+      {
+        "name": "Unity房车载具控制与交互系统技术文档.docx",
+        "url": "/uploads/cms-published/mxa5htwf-be4ffbd3-Unity%E6%88%BF%E8%BD%A6%E8%BD%BD%E5%85%B7%E6%8E%A7%E5%88%B6%E4%B8%8E%E4%BA%A4%E4%BA%92%E7%B3%BB%E7%BB%9F%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3.docx",
+        "size": "1012.4 KB",
+        "type": ""
+      }
+    ],
+    "blocks": [
+      {
+        "id": "b6xd9l1ma",
+        "type": "heading",
+        "text": "载具系统开发、游戏物理应用、角色状态管理、多视角控制、交互逻辑设计、三维资产与游戏功能整合。",
+        "level": 4
+      }
+    ],
+    "workflow": "",
+    "aiUsage": "",
+    "retrospective": "",
+    "publishStatus": "published",
+    "code": "",
+    "codeLabel": "",
+    "projectType": "",
+    "role": "",
+    "duration": "",
+    "game": {
+      "enabled": false,
+      "engine": "Unity WebGL",
+      "unityVersion": "",
+      "tags": "",
+      "buildId": "",
+      "baseUrl": "",
+      "entry": "index.html",
+      "playUrl": "",
+      "volumeInterface": false,
+      "controls": "",
+      "objective": "",
+      "tech": "",
+      "zipName": "",
+      "zipSize": 0,
+      "fileCount": 0,
+      "bytes": 0,
+      "uploadedAt": "",
+      "documents": []
+    },
+    "id": "23a41587-c29b-459d-ab15-b79e164925cc",
+    "pinned": false,
+    "order": 0,
+    "publishedAt": "2026-12-05T08:25:09.455Z"
+  },
+  {
     "title": "Astra × Blender｜房车建模与内饰制作",
     "category": "art-workflow",
     "status": "completed",
