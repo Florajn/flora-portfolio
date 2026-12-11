@@ -27,7 +27,7 @@
 }
 .dev-categories .gdl-card-link { font-weight: 900; }
 .dev-catalog-results { margin-top: clamp(1.5rem, 3.4vw, 3rem); }
-.dev-tech-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.6rem; }
+.dev-tech-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.6rem; margin-bottom: 1.1rem; }
 .dev-tech-chip {
   padding: .38rem .85rem;
   border: 2px solid #19191d;
