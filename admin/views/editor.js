@@ -20,10 +20,12 @@ import {
   mediaField,
   numberField,
   selectField,
+  tagChoiceField,
   textField,
   textareaField,
   toggleField,
 } from "../fields.js";
+import { technicalArtTags } from "../../game-development-taxonomy.js";
 import { blocksEditor } from "../blocks.js";
 import { blocksToMarkdown, renderAttachmentList, renderBlocks, renderMarkdown } from "/shared/blocks.js";
 
@@ -581,7 +583,7 @@ export async function renderEditor(container, { kind, id, defaultCategory = "", 
           textareaField("项目简介", item.data.summary, value => { item.data.summary = value; touch(); }, { rows: 3, hint: "列表卡片与详情页摘要，最多 360 字" }),
           textField("技术栈", item.data.stack, value => { item.data.stack = value; touch(); }, { hint: "例如：Unity · C# · Blender" }),
           textField("技术工具", item.data.tools, value => { item.data.tools = value; touch(); }, { hint: "AI 美术工作流页面可填写 GPT / Codex / ComfyUI 等" }),
-          textField("作品标签", Array.isArray(item.data.tags) ? item.data.tags.join(" · ") : (item.data.tags || ""), value => { item.data.tags = value; touch(); }, { hint: "以 · 或逗号分隔，例如：Shader 材质 · PCG 程序化生成 · 实时特效" }),
+          tagChoiceField("作品标签", item.data.tags, technicalArtTags, value => { item.data.tags = value; touch(); }, { hint: "点击选择要显示在作品卡片上的技术标签，可多选" }),
         ]),
         section("封面与媒体", [
           mediaField("封面图", item.data.cover, value => { item.data.cover = value; touch(); }),

@@ -32,6 +32,27 @@ export function textareaField(label, value, onChange, { rows = 4, mono = false, 
   return field(label, area, hint);
 }
 
+export function tagChoiceField(label, value, options, onChange, { hint = "" } = {}) {
+  const selected = new Set((Array.isArray(value) ? value : String(value || "").split(/[·,，、;；\n]/)).map(name => String(name).trim()).filter(Boolean));
+  const group = el("div", { class: "cms-tag-picker" });
+  for (const name of options) {
+    const chip = el("button", {
+      type: "button",
+      class: "cms-tag-choice" + (selected.has(name) ? " is-active" : ""),
+      "aria-pressed": selected.has(name) ? "true" : "false",
+      onClick: () => {
+        if (selected.has(name)) selected.delete(name);
+        else selected.add(name);
+        chip.classList.toggle("is-active", selected.has(name));
+        chip.setAttribute("aria-pressed", selected.has(name) ? "true" : "false");
+        onChange(options.filter(option => selected.has(option)));
+      },
+    }, name);
+    group.append(chip);
+  }
+  return field(label, group, hint);
+}
+
 export function selectField(label, value, options, onChange, { hint = "" } = {}) {
   const select = el("select", { class: "cms-select", onChange: event => onChange(event.target.value) });
   for (const option of options) {

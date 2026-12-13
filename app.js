@@ -634,7 +634,7 @@ function loadDevelopment() {
   if (!developmentBundle) {
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
-    stylesheet.href = "/game-development.css?v=unity-webgl-3";
+    stylesheet.href = "/game-development.css?v=unity-webgl-4";
     const stylesReady = new Promise((resolve, reject) => {
       stylesheet.onload = resolve;
       stylesheet.onerror = reject;

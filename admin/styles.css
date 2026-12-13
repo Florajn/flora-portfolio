@@ -1783,3 +1783,22 @@ body.cms-admin .cms-shell {
 .cms-game-build-info p { margin: 0; overflow-wrap: anywhere; }
 .cms-game-build-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .cms-game-build-row strong { font-size: 14px; }
+.cms-tag-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+.cms-tag-choice {
+  padding: 6px 11px;
+  border: 1px solid var(--cms-line);
+  border-radius: 999px;
+  background: #0e0e10;
+  color: var(--cms-text-dim);
+  font-family: var(--cms-sans);
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+.cms-tag-choice:hover { border-color: var(--cms-accent-dim); color: var(--cms-text); }
+.cms-tag-choice.is-active {
+  border-color: var(--cms-accent);
+  background: rgba(200, 255, 0, 0.12);
+  color: var(--cms-accent);
+  font-weight: 600;
+}

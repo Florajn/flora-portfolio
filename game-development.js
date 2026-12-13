@@ -27,7 +27,6 @@ const categoryCards = {
   "technical-art": ["TECHNICAL ART", "实时渲染、程序化生成与技术美术工具。", "#FF983E"],
 };
 
-const technicalArtTags = ["Shader 材质", "PCG 程序化生成", "实时特效", "渲染技术", "美术工具", "场景技术"];
 const categoryArt = {
   "technical-art": "/images/game-development/technical-art.svg",
 };
@@ -116,15 +115,10 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
   const filterBar = react.useRef(null);
   const [request, setRequest] = react.useState(0);
   const [loaded, setLoaded] = react.useState(null);
-  const [tag, setTag] = react.useState("");
   const key = (id || "catalog") + ":" + request;
   const current = loaded?.key === key ? loaded : null;
   const category = Object.hasOwn(categories, requestedCategory) ? categoryGroup(requestedCategory) : "";
   const query = category ? "?category=" + category : "";
-
-  react.useEffect(() => {
-    setTag("");
-  }, [category]);
 
   react.useEffect(() => {
     const controller = new AbortController();
@@ -189,14 +183,6 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
             onClick: () => chooseCategory(value) },
           index > 0 && h("span", { className: "mr-1.5 font-mono text-[10px] tracking-wider opacity-50", "aria-hidden": "true" }, String(index).padStart(2, "0")),
           label))));
-  }
-
-  function tagFilters() {
-    return h("div", { className: "dev-tech-filters", role: "group", "aria-label": "技术标签筛选" },
-      [["", "全部作品"], ...technicalArtTags.map(name => [name, name])].map(([value, label]) =>
-        h("button", { key: value || "all", type: "button", "aria-pressed": tag === value,
-          className: "dev-tech-chip" + (tag === value ? " is-active" : ""),
-          onClick: () => setTag(value) }, label)));
   }
 
   function browseCategories() {
@@ -307,10 +293,9 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
     h("h1", null, "未找到该项目"), h("p", null, "该项目可能尚未发布或已下架。"));
   else {
     const projects = current.data.projects
-      .filter(project => !category || categoryGroup(project.category) === category)
-      .filter(project => !tag || projectTags(project).includes(tag));
+      .filter(project => !category || categoryGroup(project.category) === category);
     body = projects.length ? h("div", { className: "dev-grid" }, projects.map(listCard)) :
-      h("p", { className: "dev-message" }, tag ? "该技术标签下暂无已发布作品。" : category ? "这个分类暂无已发布项目。" : "暂无已发布的开发项目。");
+      h("p", { className: "dev-message" }, category ? "这个分类暂无已发布项目。" : "暂无已发布的开发项目。");
   }
 
   if (id) return h("main", { className: "development-page" },
@@ -322,6 +307,5 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
     filters(),
     h("div", { className: "container mx-auto px-6 pb-16 pt-12" },
       !category && browseCategories(),
-      category === "technical-art" && tagFilters(),
       h("div", { className: category ? undefined : "dev-catalog-results" }, body)));
 }

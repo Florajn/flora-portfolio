@@ -13,3 +13,5 @@ export const statuses = {
   "in-progress": "开发中",
   experiment: "技术实验",
 };
+
+export const technicalArtTags = ["Shader 材质", "PCG 程序化生成", "实时特效", "渲染技术", "美术工具", "场景技术"];

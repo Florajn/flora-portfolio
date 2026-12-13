@@ -27,23 +27,6 @@
 }
 .dev-categories .gdl-card-link { font-weight: 900; }
 .dev-catalog-results { margin-top: clamp(1.5rem, 3.4vw, 3rem); }
-.dev-tech-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.6rem; margin-bottom: 1.1rem; }
-.dev-tech-chip {
-  padding: .38rem .85rem;
-  border: 2px solid #19191d;
-  border-radius: 999px;
-  background: #fff;
-  color: #232327;
-  font: inherit;
-  font-size: .82rem;
-  font-weight: 700;
-  line-height: 1.2;
-  cursor: pointer;
-  box-shadow: 3px 3px #ff983e;
-  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
-}
-.dev-tech-chip:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px #ff983e; }
-.dev-tech-chip.is-active { background: #ff983e; box-shadow: 3px 3px #19191d; }
 .dev-tech-tags, .dev-card-tech { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; margin: .35rem 0 0; padding: 0; }
 .dev-tech-tags li, .dev-card-tech li {
   padding: .14rem .5rem;

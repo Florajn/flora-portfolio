@@ -10,7 +10,7 @@ import { renderSettings } from "./views/settings.js";
 
 const link = document.createElement("link");
 link.rel = "stylesheet";
-link.href = "/admin/styles.css";
+link.href = "/admin/styles.css?v=tag-picker-1";
 document.head.append(link);
 document.body.classList.add("cms-admin");
 
