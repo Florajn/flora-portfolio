@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EXP-010 · PBR 实时材质实验室 — FLORA LAB</title>
+    <link rel="icon" href="../../favicon.svg" />
+    <link rel="stylesheet" href="./lab.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <a href="/#/development?category=prototype" title="返回可玩技术原型" class="brand">
+          <svg viewBox="0 0 40 40" width="33" height="33" fill="currentColor" aria-hidden="true">
+            <path id="petal" d="M18 19Q3 20 3 6Q16 5 18 19M20 17Q11 6 20 0Q29 6 20 17" />
+            <use href="#petal" transform="rotate(90 20 20)" />
+            <use href="#petal" transform="rotate(180 20 20)" />
+            <use href="#petal" transform="rotate(270 20 20)" />
+          </svg>
+          <strong>FLORA <em>LAB</em></strong></a
+        >
+        <span class="line"></span>
+        <div class="title">
+          <small>EXP-010</small>
+          <h1>PBR 实时材质实验室</h1>
+        </div>
+        <nav id="nav"></nav>
+        <div id="files" class="row"></div>
+      </header>
+      <div id="desk">
+        <aside id="library"></aside>
+        <section id="center">
+          <div id="head" class="row"></div>
+          <div id="view">
+            <div id="bar"></div>
+            <div id="fps"></div>
+            <svg id="gizmo" viewBox="0 0 84 84"></svg>
+            <div id="labels"></div>
+            <div id="tools"></div>
+            <div id="waiting">正在准备材质…</div>
+          </div>
+          <section id="dock">
+            <div id="docktabs"></div>
+            <div id="lower"></div>
+          </section>
+        </section>
+        <aside id="inspector">
+          <div id="inspectHead"></div>
+          <div id="properties"></div>
+        </aside>
+      </div>
+      <footer>
+        <div id="status"></div>
+        <div id="numbers"></div>
+        <a href="#notes">技术说明 ↓</a>
+      </footer>
+      <div role="status" id="toast" hidden></div>
+      <dialog id="dialog"></dialog>
+      <input type="file" hidden id="open" />
+    </main>
+    <article id="notes"></article>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
