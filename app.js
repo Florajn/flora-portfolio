@@ -640,7 +640,7 @@ function loadDevelopment() {
       stylesheet.onerror = reject;
     });
     document.head.append(stylesheet);
-    developmentBundle = Promise.all([import("./game-development.js?v=lab1"), stylesReady])
+    developmentBundle = Promise.all([import("./game-development.js?v=valley1"), stylesReady])
       .then(([module]) => module.default)
       .catch(error => {
         stylesheet.remove();

@@ -3,8 +3,10 @@ import { renderBlocks } from "./shared/blocks.js?v=media-3";
 import { isStaticContentHost, publicImageProps } from "./shared/public-media.js?v=1";
 import "./shared/attachment-preview.js?v=media-3";
 
+import { valleyProject } from "./lab/lost-valley/catalog.js";
 import { labProject } from "./lab/extraction/catalog.js";
 
+const localLabs = [valleyProject, labProject];
 const basePath = "/development";
 const projectId = /^[a-f0-9-]{36}$/i;
 const endpointMeta = document.querySelector('meta[name="flora-development-endpoint"]')?.content;
@@ -57,7 +59,7 @@ function playable(project) {
 }
 
 function playHref(project) {
-  if (project.id === labProject.id) return labProject.game.playUrl;
+  if (localLabs.includes(project)) return project.game.playUrl;
   return "/play.html?id=" + encodeURIComponent(project.id);
 }
 
@@ -84,7 +86,8 @@ async function loadStaticDevelopments() {
 }
 
 async function getContent(id, signal) {
-  if (id === labProject.id) return labProject;
+  const lab = localLabs.find(item => item.id === id);
+  if (lab) return lab;
   if (id && !projectId.test(id)) return null;
   const path = "/api/public/development" + (id ? "/" + id : "");
   const cached = content.get(path);
@@ -302,7 +305,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
   else if (id) body = current.data ? detail(current.data) : h("div", { className: "dev-message" },
     h("h1", null, "未找到该项目"), h("p", null, "该项目可能尚未发布或已下架。"));
   else {
-    const projects = [labProject, ...current.data.projects.filter(item => item.id !== labProject.id)]
+    const projects = [...localLabs, ...current.data.projects.filter(item => !localLabs.some(lab => lab.id === item.id))]
       .filter(project => !category || categoryGroup(project.category) === category);
     body = projects.length ? h("div", { className: "dev-grid" }, projects.map(listCard)) :
       h("p", { className: "dev-message" }, category ? "这个分类暂无已发布项目。" : "暂无已发布的开发项目。");

@@ -1,16 +1,309 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>body{margin:0}canvas{width:100vw;height:100vh;display:block}p{position:fixed;top:0;left:1em;background:#222;color:white}</style>
-<canvas></canvas><p>失落山谷 / WASD · Shift · E</p><script type=module>
-import {createView} from './engine.js'
-import * as W from './world.js'
-const view=createView(document.querySelector("canvas"),true),p=W.spawn(),keys=new Set();
-addEventListener("keydown",e=>{keys.add(e.code);if(e.code==="Space")W.jump(p);if(e.code==="KeyE"&&W.interaction(p)==='tower')document.querySelector("p").textContent="观测塔已激活"})
-addEventListener("keyup",e=>keys.delete(e.code))
-addEventListener("mousemove",e=>{if(e.buttons)p.yaw+=e.movementX*.005})
-let last=0
-function loop(t){
- let dt=Math.min(.1,(t-last)/1000);last=t;
- for(let rest=dt;rest>0;rest-=.016)W.move(p,keys,Math.min(.016,rest));
- view.update(p,dt,t/1000);requestAnimationFrame(loop);
-}
-loop(0)
-</script></html>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0f0d" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/play.css" />
+    <link rel="stylesheet" href="./lab.css" />
+    <title>失落山谷 · WORLD GUIDANCE LAB / FLORA</title>
+  </head>
+  <body class="play-page">
+    <script>
+      if (new URLSearchParams(location.search).get('study') === '1')
+        document.body.classList.add('study', 'clean');
+    </script>
+    <header>
+      <a href="/#/development?category=prototype" class="brand" aria-label="返回可玩技术原型"
+        ><svg viewBox="0 0 36 32">
+          <path fill="currentColor" d="M0 29 16 2h18l-4 7H20L8 29zm12 0 9-16h10l-4 7h-3l-5 9z" /></svg
+        >FLORA<span>LAB</span></a
+      >
+      <i></i><strong>WORLD GUIDANCE LAB</strong><small>EXP-003</small>
+      <nav><a href="#analysis">行为分析</a><a href="#report">研究报告</a></nav>
+      <a class="back" href="/#/development?category=prototype"><b data-icon="back"></b> 返回作品集</a>
+    </header>
+    <main>
+      <div class="head">
+        <div class="title">
+          <h1>失落山谷</h1>
+          <em>THE LOST VALLEY</em>
+        </div>
+        <div class="status"><span id="modeLabel">B · 弱引导</span><i></i><span id="status">载入中</span></div>
+        <button id="clean"><b data-icon="eye"></b>纯净模式</button>
+        <button id="full"><b data-icon="full"></b>全屏体验</button>
+      </div>
+      <section class="dashboard">
+        <aside id="controls">
+          <section>
+            <h3>
+              <b data-icon="sliders"></b>实验模式
+              <button id="reset" title="重置当前模式参数"><b data-icon="reset"></b>重置</button>
+            </h3>
+            <div id="modes" class="row"></div>
+            <p id="hint"></p>
+          </section>
+          <section>
+            <div class="tabs" id="switchTabs">
+              <button aria-pressed="true">引导参数</button><button aria-pressed="false">调试视图</button>
+            </div>
+            <div id="cues"></div>
+            <div id="debug" hidden></div>
+            <button id="unlock" hidden>解锁并转为调试记录</button>
+          </section>
+          <section class="help">
+            <h3><b data-icon="keyboard"></b>操作说明 <span>CONTROLS</span></h3>
+            <div><kbd>W A S D</kbd>移动 <kbd>Shift</kbd>奔跑</div>
+            <div><kbd>鼠标拖动</kbd>视角 <kbd>Space</kbd>跳跃</div>
+            <div><kbd>E</kbd>交互 <kbd>Esc</kbd>暂停</div>
+          </section>
+          <details>
+            <summary>地图图例</summary>
+            <div class="legend"><span>玩家</span><span>推荐路线</span><span>轨迹</span><span>节点</span></div>
+          </details>
+        </aside>
+        <div class="middle">
+          <section id="stage" tabindex="0" aria-label="第三人称山谷探索">
+            <canvas id="world"></canvas><canvas id="overlay"></canvas>
+            <div class="readout"><span id="fps">— FPS</span><span id="viewMode">3RD PERSON</span></div>
+            <div class="hud" hidden>
+              <div>◇ 寻找古代观测塔</div>
+              <strong><span id="arrow">↑</span> <span id="range"></span></strong
+              ><canvas id="mini" width="270" height="270"></canvas>
+            </div>
+            <div id="prompt" hidden></div>
+            <div id="lookHint" hidden>拖动鼠标环视 · 单击锁定指针 · Esc 暂停</div>
+            <div id="launch">
+              <div class="loading">正在构建山谷…</div>
+              <div id="launchPanel" hidden>
+                <div class="intro">
+                  <small>FLORA LAB　 /　 EXP-003</small>
+                  <h2>失落山谷</h2>
+                  <p>
+                    WASD 移动，Shift 奔跑，空格跳跃，E 交互。拖动鼠标环视，Esc
+                    暂停。触屏可用左侧摇杆移动，右侧拖动环视。
+                  </p>
+                  <p>本次体验会随机分配引导方式。匿名记录保存在本浏览器中，结束后可自行导出交给研究者。</p>
+                </div>
+                <div id="brief">沿山谷探索，找到古代观测塔并按 E 激活</div>
+                <div class="actions">
+                  <button class="primary" id="play"><b data-icon="play"></b>开始探索</button>
+                  <button id="formal" title="随机分配模式，锁定条件并进入纯净模式">随机正式实验</button>
+                </div>
+                <small id="privacy">记录匿名保存在本机 · 首次体验可纳入随机对照</small>
+              </div>
+            </div>
+            <div id="pausePanel" hidden>
+              <h2>探索暂停</h2>
+              <span id="pausedInfo"></span>
+              <div class="actions">
+                <button class="primary" id="resume">继续探索</button><button id="end">结束并评价</button
+                ><button id="restart">重新开始</button>
+              </div>
+              <button id="exitClean" hidden>显示实验控制台</button>
+            </div>
+            <div id="result" hidden>
+              <form>
+                <small>EXP-003 / SESSION REVIEW</small>
+                <h2 id="outcome"></h2>
+                <p id="summary"></p>
+                <div id="survey"></div>
+                <p>1 分为最低，5 分为最高。迷失感单独计分。</p>
+                <div class="actions">
+                  <button class="primary">提交评价</button><button id="skip" type="button">跳过评价</button>
+                </div>
+              </form>
+            </div>
+            <div id="touch" hidden>
+              <div id="stick"><i></i></div>
+              <button id="sprint">跑</button><button id="hop">跳</button><button id="interact">E</button
+              ><button id="break">Ⅱ</button>
+            </div>
+            <button id="showUI" hidden title="显示控制台 H"><b data-icon="sliders"></b> 控制台</button>
+          </section>
+          <div class="strip">
+            <span class="coords" id="coords">X — &nbsp; Y — &nbsp; Z —</span>
+            <button id="pause" disabled><b data-icon="pause"></b>暂停</button>
+            <button id="again" disabled><b data-icon="reset"></b>重新开始</button>
+            <button id="camera"><b data-icon="map"></b><span>俯视视角</span></button>
+          </div>
+        </div>
+        <aside id="telemetry">
+          <section>
+            <h3><b data-icon="pulse"></b>实时数据 <span class="live" id="live">STANDBY</span></h3>
+            <div class="stats">
+              <div>探索时间<strong id="time">00:00</strong></div>
+              <div>
+                移动距离<strong id="dist">0 <small>m</small></strong>
+              </div>
+              <div>访问区域<strong id="zones">0 / 6</strong></div>
+              <div>隐藏发现<strong id="secrets">0 / 3</strong></div>
+            </div>
+            <div id="details"></div>
+          </section>
+          <section>
+            <h3><b data-icon="target"></b>任务进度</h3>
+            <div class="quest"><span>寻找古代观测塔</span><small id="progress">待开始</small></div>
+            <div id="visited"></div>
+          </section>
+          <section id="logSection">
+            <h3><b data-icon="terminal"></b>事件日志 <span>EVENT LOG</span></h3>
+            <div id="log" aria-live="polite"></div>
+          </section>
+        </aside>
+      </section>
+      <div id="notice" role="status" hidden></div>
+      <section id="analysis">
+        <h2><span>01</span>行为分析 <em>EXPLORATION DATA</em></h2>
+        <div class="board">
+          <section class="mapBox">
+            <h3><b data-icon="map"></b>俯视地图 <small id="mapType">单次体验</small></h3>
+            <div id="mapTabs" class="tabs">
+              <button aria-pressed="true">移动轨迹</button><button>停留热力</button><button>区域访问</button>
+            </div>
+            <canvas id="map" width="760" height="760" aria-label="地形、节点与探索轨迹"></canvas>
+            <div id="legend" class="legend"></div>
+          </section>
+          <section class="sessionBox">
+            <h3><b data-icon="pulse"></b>单次体验 <small id="sessionId"></small></h3>
+            <div id="single"></div>
+            <h3 class="history">历史实验记录 <button id="participant">切换新玩家</button></h3>
+            <div id="history"></div>
+            <div class="exports">
+              <button id="import">导入 JSON</button><input type="file" id="file" accept=".json" hidden />
+              <button id="csv">导出 CSV</button><button id="json">导出 JSON</button>
+            </div>
+            <p id="storage"></p>
+            <a class="studyLink" href="./?study=1" target="_blank" rel="noopener">打开独立随机实验入口 ↗</a>
+          </section>
+          <section class="groupBox">
+            <h3><b data-icon="chart"></b>多玩家对照 <small id="count"></small></h3>
+            <p>
+              每个匿名编号只取第一次随机正式实验。完成时间、效率采用通关样本，其余指标包含提前结束的记录。
+            </p>
+            <div id="charts"></div>
+          </section>
+        </div>
+      </section>
+      <article id="report">
+        <h2><span>02</span>研究报告 <em>LEVEL DESIGN STUDY</em></h2>
+        <section class="essay">
+          <div>
+            <small>01 / QUESTION</small>
+            <h3>移除箭头后，玩家会看向哪里？</h3>
+            <p>
+              在开放世界中，最短的路和最想去的地方可能不在同一方向。失落山谷让玩家从高处看到山顶，再把近处的路藏进树林。研究关注玩家在岔路、失去塔影与重新见塔时，如何选择路线。
+            </p>
+            <p>
+              假设 A 组能更快到塔，B 组比 C 组更容易辨认方向，同时比 A
+              组更愿意偏离主路。通过通关时间、路径效率、支线停留和主观量表分别检验这些假设。
+            </p>
+          </div>
+          <div>
+            <small>02 / GREYBOX</small>
+            <h3>先验证动线，再调整视线</h3>
+            <p>
+              300 × 300 米地形从南侧高台下切至狭窄河谷，北岸逐级抬升至海拔约 40
+              米的塔基。灰盒阶段按角色碰撞范围检查两条路，移开阻挡西路的柱体与雕像，拉长塔前坡面过渡，再补入树冠和灯具。
+            </p>
+            <p>
+              从同一出生点拍摄下方两张实时画面。灰盒保留占地和道路采样点，方便对照植被如何改变地标的可读性。
+            </p>
+          </div>
+        </section>
+        <div class="shots">
+          <figure>
+            <img src="./grey.webp" width="1280" height="720" loading="lazy" alt="灰盒出生点视线" />
+            <figcaption>01 / 灰盒 · 体块与通路</figcaption>
+          </figure>
+          <figure>
+            <img src="./valley.webp" width="1280" height="720" loading="lazy" alt="正式美术出生点视线" />
+            <figcaption>02 / 环境美术 · 弱引导</figcaption>
+          </figure>
+        </div>
+        <section class="essay">
+          <div>
+            <small>03 / SPATIAL FLOW</small>
+            <h3>两座桥，两次方向判断</h3>
+            <p>
+              A 营地供玩家熟悉动作，B 岔路利用中心岩脊分流。西路靠近瀑布，经 C 河谷西桥穿过 D
+              石门和雕像。东路绕过山肩，经东桥从侧面接近遗迹。两线在最后一段上坡前汇合，抵达 E 塔基。
+            </p>
+            <p>
+              F
+              包括西岸洞窟、洞内宝箱和东侧废弃营地。水声可能把玩家引向支路。对比洞窟发现率和支线时间，可以检查这条声音线索是否同时鼓励了探索。
+            </p>
+          </div>
+          <div>
+            <small>04 / LANDMARKS</small>
+            <h3>从天际线到手边的线索</h3>
+            <p>
+              全局层以塔顶双环建立方向。中景层通过林隙、横跨水面的桥与遗迹门洞安排下一段可见路径。近景层以橙色织旗、暖光和碎石引向转折处。风铃的声像随镜头方向变化。
+            </p>
+            <p>
+              手动体验可以分别关闭地标强化、框景、光、路、颜色、声音和标识，再打开可见性或俯视图检查具体遮挡。正式实验会隐藏分析工具和位置读数。
+            </p>
+          </div>
+          <div>
+            <small>05 / CONDITIONS</small>
+            <h3>同一山谷，三种条件</h3>
+            <p>
+              <b>A 强引导</b>　在 B 的环境线索上增加任务 HUD、相对方位箭头、直线距离、目标小地图和推荐路线。
+            </p>
+            <p><b>B 弱引导</b>　只用场景和声音提供指向，玩家根据远景与局部线索辨认方向。</p>
+            <p>
+              <b>C 无额外引导</b
+              >　关闭上述强化。河道、坡向、树间空隙、建筑和塔体仍有空间信息，无法构造完全没有引导的自然环境。
+            </p>
+            <p>
+              三组共用几何、碰撞、起点、角色速度、交互半径与完成条件。进入塔心 7.5 米内并落地，按 E
+              激活。暂停时间单独剔除。
+            </p>
+          </div>
+          <div>
+            <small>06 / MEASUREMENT</small>
+            <h3>行为指标如何判定</h3>
+            <p>
+              停留按地面速度低于 0.18 米/秒持续至少 2 秒计算，含最初 2 秒。每移动约 2
+              米取一段位移，相邻两段夹角达到 120° 计一次回头，冷却 2 秒。进入新区域满 0.8
+              秒确认访问，离开后再次确认计重访。这些行为可能来自观察、搜集或试探，不能直接判定为迷路。
+            </p>
+            <p>
+              塔顶进入镜头且近似视线连续无遮挡 0.35 秒计一次，离开 0.6 秒后重新计数。轨迹约每 0.24
+              秒采样，探索范围以访问过的 10 米方格数表示。支线时间按两个隐藏区域的实际占用时长计算。
+            </p>
+            <p id="method"></p>
+          </div>
+          <div>
+            <small>07 / RESULTS</small>
+            <h3>玩家行为与研究局限</h3>
+            <p id="finding"></p>
+            <p>
+              同一玩家重复体验保留顺序，熟悉路径可能缩短时间。随机对照只统计不同编号的首次随机体验。匿名编号由浏览器保存，换设备可能重复计人。预先阅读地图、设备性能和音量也可能影响判断。视线检测使用简化遮挡体，不能代表玩家实际注视。方向评分仅衡量自述体验，空间记忆仍需另设复画或回忆测试。
+            </p>
+            <p>
+              下一轮优先检查两桥的选择分布。如果西桥使用率过高，先单独降低西桥灯光，再比较转向和停留位置。
+            </p>
+          </div>
+          <div>
+            <small>08 / ARCHITECTURE</small>
+            <h3>从实时场景到本地分析</h3>
+            <p>
+              独立 ES 模块加载站内
+              Three.js。地形网格同时用于渲染与行走采样，空间分桶筛选附近碰撞体。旅行者使用分关节
+              GLB，林木分批实例化，近处追加枝叶和草丛，阴影只覆盖玩家周围。
+            </p>
+            <p>
+              匿名记录写入浏览器 IndexedDB。历史列表可选择单次记录重绘轨迹、停留时长和各区域访问次数。导出
+              JSON 可在另一台设备导入汇总，重复记录按实验编号去重。CSV
+              同时包含指标和原始坐标。实验数据不会自动上传。
+            </p>
+          </div>
+        </section>
+      </article>
+      <footer>FLORA LAB &nbsp; / &nbsp; EXP-003 <a href="#top">回到顶部 ↑</a></footer>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
