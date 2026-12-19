@@ -741,5 +741,139 @@
     "updated_at": "2026-12-02T01:30:17.034Z",
     "pinned": false,
     "order": 2
+  },
+  {
+    "id": 4,
+    "title": "糖果大逃亡",
+    "project_type": "3D 第三人称平台跑酷",
+    "role": "独立开发",
+    "engine": "UE5",
+    "theme": "甜点世界",
+    "status": "已完成",
+    "category": "独立开发",
+    "platform": "PC",
+    "tools": "Unreal Engine 5.7、Blender、C++",
+    "tags": "UE5、平台跳跃、关卡设计",
+    "cover_image": "/uploads/candy/01_Win64.webp",
+    "subtitle": "穿过糖霜浮岛，躲过巧克力压机，借果冻的弹力跳上云端。",
+    "intro": "每关完成三个目标即可打开出口。第一关沿途收集彩虹糖，第二关要在工厂里按 E 启动开关，第三关则要在高低交错的浮岛上找齐水果。",
+    "designFocus": [
+      "关卡设计"
+    ],
+    "publishStatus": "published",
+    "order": 3,
+    "documents": [
+      {
+        "name": "《糖果大逃亡》关卡设计复盘",
+        "url": "/uploads/candy/levels.pdf",
+        "type": "pdf"
+      }
+    ],
+    "screenshotSet": [
+      {
+        "url": "/uploads/candy/01_Win64.webp"
+      },
+      {
+        "url": "/uploads/candy/02_Win64.webp"
+      },
+      {
+        "url": "/uploads/candy/03_Win64.webp"
+      },
+      {
+        "url": "/uploads/candy/01_Checkpoint.webp"
+      },
+      {
+        "url": "/uploads/candy/02_Press.webp"
+      },
+      {
+        "url": "/uploads/candy/03_Victory.webp"
+      }
+    ],
+    "visualGroups": [
+      {
+        "id": "crscene",
+        "key": "scene",
+        "title": "三关场景鸟瞰",
+        "items": [
+          {
+            "url": "/uploads/candy/01_Vista.webp"
+          },
+          {
+            "url": "/uploads/candy/02_Vista.webp"
+          },
+          {
+            "url": "/uploads/candy/03_Vista.webp"
+          }
+        ]
+      }
+    ],
+    "videoItems": [
+      {
+        "url": "/uploads/candy/trailer.mp4",
+        "poster": "/uploads/candy/03_Win64.webp",
+        "title": "糖果大逃亡 · 90 秒宣传片",
+        "kind": "游戏宣传片"
+      }
+    ],
+    "gameplayModules": [
+      {
+        "name": "糖果奇境",
+        "id": "cr0",
+        "intro": "用二段跳修正落点，等旋转杆扫过后起跳。碰到三颗彩虹糖，再穿过终点门。",
+        "media": [],
+        "flow": ""
+      },
+      {
+        "name": "巧克力工厂",
+        "id": "cr1",
+        "intro": "传送带推着角色前进。观察压机的起落，在控制台旁按 E。失误后回到检查点，已激活的开关依然有效。",
+        "media": [],
+        "flow": ""
+      },
+      {
+        "name": "水果果冻秘境",
+        "id": "cr2",
+        "intro": "借果冻向上弹起，跟随移动平台转向。隐现平台按固定周期消失，起跳时要预判落地的那一刻。",
+        "media": [],
+        "flow": ""
+      }
+    ],
+    "designModules": [
+      {
+        "id": "crl",
+        "key": "level",
+        "title": "关卡设计",
+        "text": "糖果奇境和巧克力工厂各有 64 个落点。把两张动线图对齐，从起点到出口，十个主要节点的平面走向与高度几乎完全重合。换掉机关和目标，玩家需要留意的事情就变了。",
+        "images": [
+          {
+            "url": "/uploads/candy/01_Route.webp"
+          },
+          {
+            "url": "/uploads/candy/02_Route.webp"
+          },
+          {
+            "url": "/uploads/candy/03_Route.webp"
+          }
+        ],
+        "docs": [
+          {
+            "name": "《糖果大逃亡》关卡设计复盘",
+            "url": "/uploads/candy/levels.pdf",
+            "type": "pdf"
+          }
+        ],
+        "flow": "",
+        "table": ""
+      }
+    ],
+    "sections": "[]",
+    "screenshots": [],
+    "videos": [],
+    "devTests": [],
+    "resultEntries": [],
+    "created_at": "2026-12-19T15:00:00Z",
+    "updated_at": "2026-12-19T15:00:00Z",
+    "team_type": "个人",
+    "responsibilities": "个人开发，负责关卡设计、场景搭建、角色控制、机关逻辑与界面实现。"
   }
 ]
