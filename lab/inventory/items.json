@@ -1,0 +1,1327 @@
+{
+  "version": 2,
+  "items": [
+    {
+      "id": "ar",
+      "name": "岚隼 AR-7",
+      "description": "轻量化高精度突击步枪，配备低倍光学瞄具。中距离交火时依然稳定。",
+      "category": "武器",
+      "rarity": "史诗",
+      "icon": 0,
+      "width": 4,
+      "height": 2,
+      "weight": 3.6,
+      "maxStack": 1,
+      "basePrice": 3240,
+      "durability": 100,
+      "slot": "主武器",
+      "attributes": {
+        "atk": 38,
+        "crit": 6,
+        "speed": -2
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "武器",
+        "主武器"
+      ],
+      "magazine": 30
+    },
+    {
+      "id": "sr",
+      "name": "荒原 M12",
+      "description": "长距精确步枪。高倍率镜组提高了弱点命中率。",
+      "category": "武器",
+      "rarity": "传说",
+      "icon": 1,
+      "width": 4,
+      "height": 2,
+      "weight": 5.2,
+      "maxStack": 1,
+      "basePrice": 5600,
+      "durability": 100,
+      "slot": "主武器",
+      "attributes": {
+        "atk": 55,
+        "crit": 9,
+        "speed": -6
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "武器",
+        "主武器"
+      ],
+      "magazine": 8
+    },
+    {
+      "id": "pistol",
+      "name": "夜鸦 P9",
+      "description": "短行程套筒，适合狭窄地带的应急防卫。",
+      "category": "武器",
+      "rarity": "稀有",
+      "icon": 2,
+      "width": 2,
+      "height": 1,
+      "weight": 1.1,
+      "maxStack": 1,
+      "basePrice": 890,
+      "durability": 100,
+      "slot": "副武器",
+      "attributes": {
+        "atk": 13,
+        "crit": 2
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "武器",
+        "副武器"
+      ],
+      "magazine": 15
+    },
+    {
+      "id": "knife",
+      "name": "寒锋野战刀",
+      "description": "磨砂刀身搭配防滑握把，轻便灵活。",
+      "category": "武器",
+      "rarity": "优良",
+      "icon": 3,
+      "width": 3,
+      "height": 1,
+      "weight": 0.48,
+      "maxStack": 1,
+      "basePrice": 390,
+      "durability": 100,
+      "slot": "副武器",
+      "attributes": {
+        "atk": 9,
+        "speed": 3
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "武器",
+        "副武器"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "cap",
+      "name": "苔原头盔",
+      "description": "带有低反光涂层的复合头盔。",
+      "category": "防具",
+      "rarity": "优良",
+      "icon": 4,
+      "width": 2,
+      "height": 2,
+      "weight": 1.4,
+      "maxStack": 1,
+      "basePrice": 620,
+      "durability": 100,
+      "slot": "头部",
+      "attributes": {
+        "def": 9
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "防具",
+        "头部"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "vest",
+      "name": "岩盾战术背心",
+      "description": "模块化胸挂，可分散正面冲击。",
+      "category": "防具",
+      "rarity": "稀有",
+      "icon": 5,
+      "width": 2,
+      "height": 2,
+      "weight": 3.2,
+      "maxStack": 1,
+      "basePrice": 1300,
+      "durability": 100,
+      "slot": "胸部",
+      "attributes": {
+        "def": 21,
+        "hp": 10,
+        "speed": -3
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "防具",
+        "胸部"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "glove",
+      "name": "砂砾手套",
+      "description": "柔韧的指关节护片兼顾防护与手感。",
+      "category": "防具",
+      "rarity": "优良",
+      "icon": 6,
+      "width": 1,
+      "height": 1,
+      "weight": 0.22,
+      "maxStack": 1,
+      "basePrice": 200,
+      "durability": 100,
+      "slot": "手部",
+      "attributes": {
+        "def": 3,
+        "crit": 1
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "防具",
+        "手部"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "pants",
+      "name": "疾行作战裤",
+      "description": "膝侧伸缩面料减少攀爬阻力。",
+      "category": "防具",
+      "rarity": "优良",
+      "icon": 7,
+      "width": 1,
+      "height": 2,
+      "weight": 0.84,
+      "maxStack": 1,
+      "basePrice": 410,
+      "durability": 100,
+      "slot": "腿部",
+      "attributes": {
+        "def": 7,
+        "speed": 3
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "防具",
+        "腿部"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "boot",
+      "name": "远征军靴",
+      "description": "深齿鞋底在湿滑岩面上提供抓力。",
+      "category": "防具",
+      "rarity": "稀有",
+      "icon": 8,
+      "width": 2,
+      "height": 2,
+      "weight": 1.2,
+      "maxStack": 1,
+      "basePrice": 560,
+      "durability": 100,
+      "slot": "鞋子",
+      "attributes": {
+        "def": 4,
+        "speed": 6
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "防具",
+        "鞋子"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "pack",
+      "name": "巡林行军包",
+      "description": "内置承重框架，扩展两行收纳空间。",
+      "category": "背包",
+      "rarity": "稀有",
+      "icon": 9,
+      "width": 2,
+      "height": 3,
+      "weight": 1.8,
+      "maxStack": 1,
+      "basePrice": 1250,
+      "durability": 100,
+      "slot": "背包",
+      "attributes": {
+        "rows": 2,
+        "load": 15
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "背包",
+        "背包"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "day",
+      "name": "橙光轻行包",
+      "description": "为短程勘探设计，扩展一行空间。",
+      "category": "背包",
+      "rarity": "优良",
+      "icon": 10,
+      "width": 2,
+      "height": 2,
+      "weight": 0.65,
+      "maxStack": 1,
+      "basePrice": 440,
+      "durability": 100,
+      "slot": "背包",
+      "attributes": {
+        "rows": 1,
+        "load": 5,
+        "speed": 4
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "背包",
+        "背包"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "watch",
+      "name": "极夜电子表",
+      "description": "记录脉搏节律，帮助把握射击时机。",
+      "category": "饰品",
+      "rarity": "稀有",
+      "icon": 11,
+      "width": 1,
+      "height": 1,
+      "weight": 0.12,
+      "maxStack": 1,
+      "basePrice": 780,
+      "durability": 100,
+      "slot": "饰品",
+      "attributes": {
+        "crit": 4
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "饰品",
+        "饰品"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "wing",
+      "name": "日冕之翼",
+      "description": "旧城工坊的金翼吊坠，内藏脉冲芯片。",
+      "category": "饰品",
+      "rarity": "传说",
+      "icon": 12,
+      "width": 1,
+      "height": 1,
+      "weight": 0.09,
+      "maxStack": 1,
+      "basePrice": 4900,
+      "durability": 100,
+      "slot": "饰品",
+      "attributes": {
+        "crit": 8,
+        "hp": 20
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "饰品",
+        "饰品"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "radio",
+      "name": "哨兵电台",
+      "description": "接收前哨定位信标，强化侦察。",
+      "category": "工具",
+      "rarity": "优良",
+      "icon": 13,
+      "width": 1,
+      "height": 2,
+      "weight": 0.4,
+      "maxStack": 1,
+      "basePrice": 300,
+      "durability": 100,
+      "slot": "快捷装备",
+      "attributes": {
+        "scout": 8
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "工具",
+        "快捷装备"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "helm",
+      "name": "白鲸面罩",
+      "description": "密闭式头盔，面板内置地形标记器。",
+      "category": "防具",
+      "rarity": "史诗",
+      "icon": 14,
+      "width": 2,
+      "height": 2,
+      "weight": 1.8,
+      "maxStack": 1,
+      "basePrice": 2100,
+      "durability": 100,
+      "slot": "头部",
+      "attributes": {
+        "def": 16,
+        "hp": 5,
+        "scout": 3
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "防具",
+        "头部"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "plate",
+      "name": "白鲸复合甲",
+      "description": "层叠的陶瓷甲片能够承受连续冲击。",
+      "category": "防具",
+      "rarity": "史诗",
+      "icon": 15,
+      "width": 3,
+      "height": 2,
+      "weight": 4.4,
+      "maxStack": 1,
+      "basePrice": 2650,
+      "durability": 100,
+      "slot": "胸部",
+      "attributes": {
+        "def": 32,
+        "hp": 18,
+        "speed": -5
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "防具",
+        "胸部"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "med",
+      "name": "野战医疗包",
+      "description": "装有止血敷料和应急护理用品。",
+      "category": "医疗用品",
+      "rarity": "稀有",
+      "icon": 16,
+      "width": 2,
+      "height": 1,
+      "weight": 0.62,
+      "maxStack": 4,
+      "basePrice": 180,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "health",
+        "amount": 45,
+        "seconds": 0
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "医疗用品",
+        "health"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "gauze",
+      "name": "无菌绷带",
+      "description": "独立封装的止血纱布，适合轻伤处理。",
+      "category": "医疗用品",
+      "rarity": "普通",
+      "icon": 17,
+      "width": 1,
+      "height": 1,
+      "weight": 0.08,
+      "maxStack": 10,
+      "basePrice": 28,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "health",
+        "amount": 12,
+        "seconds": 0
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "医疗用品",
+        "health"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "syringe",
+      "name": "凝血针剂",
+      "description": "前线医疗站发放的快速恢复针剂。",
+      "category": "医疗用品",
+      "rarity": "优良",
+      "icon": 18,
+      "width": 1,
+      "height": 1,
+      "weight": 0.1,
+      "maxStack": 6,
+      "basePrice": 92,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "health",
+        "amount": 26,
+        "seconds": 0
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "医疗用品",
+        "health"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "pills",
+      "name": "复原胶囊",
+      "description": "密封药瓶中的单次修复剂。",
+      "category": "医疗用品",
+      "rarity": "优良",
+      "icon": 19,
+      "width": 1,
+      "height": 1,
+      "weight": 0.05,
+      "maxStack": 8,
+      "basePrice": 56,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "health",
+        "amount": 18,
+        "seconds": 0
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "医疗用品",
+        "health"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "tin",
+      "name": "炖肉罐头",
+      "description": "浓汤与根茎蔬菜，打开即食。",
+      "category": "食物",
+      "rarity": "优良",
+      "icon": 20,
+      "width": 1,
+      "height": 1,
+      "weight": 0.38,
+      "maxStack": 6,
+      "basePrice": 66,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "food",
+        "amount": 32,
+        "seconds": 0
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "食物",
+        "food"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "bar",
+      "name": "谷物能量棒",
+      "description": "压实的燕麦与果干，方便随身携带。",
+      "category": "食物",
+      "rarity": "普通",
+      "icon": 21,
+      "width": 1,
+      "height": 1,
+      "weight": 0.09,
+      "maxStack": 12,
+      "basePrice": 18,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "food",
+        "amount": 15,
+        "seconds": 0
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "食物",
+        "food"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "steak",
+      "name": "烟熏肋排",
+      "description": "用杜松木慢熏的厚切肉排。",
+      "category": "食物",
+      "rarity": "稀有",
+      "icon": 22,
+      "width": 2,
+      "height": 1,
+      "weight": 0.52,
+      "maxStack": 3,
+      "basePrice": 128,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "food",
+        "amount": 52,
+        "seconds": 0
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "食物",
+        "food"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "apple",
+      "name": "红露苹果",
+      "description": "河岸果园采摘的酸甜红果。",
+      "category": "食物",
+      "rarity": "普通",
+      "icon": 23,
+      "width": 1,
+      "height": 1,
+      "weight": 0.18,
+      "maxStack": 8,
+      "basePrice": 12,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "food",
+        "amount": 10,
+        "seconds": 0
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "食物",
+        "food"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "water",
+      "name": "净化水",
+      "description": "过滤并封装的饮用水。",
+      "category": "饮料",
+      "rarity": "普通",
+      "icon": 24,
+      "width": 1,
+      "height": 2,
+      "weight": 0.55,
+      "maxStack": 5,
+      "basePrice": 24,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "water",
+        "amount": 32,
+        "seconds": 0
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "饮料",
+        "water"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "soda",
+      "name": "闪电汽水",
+      "description": "带有青柠味的电解质饮料。",
+      "category": "饮料",
+      "rarity": "优良",
+      "icon": 25,
+      "width": 1,
+      "height": 1,
+      "weight": 0.33,
+      "maxStack": 6,
+      "basePrice": 42,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "water",
+        "amount": 24,
+        "seconds": 0
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "饮料",
+        "water"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "flask",
+      "name": "山泉水壶",
+      "description": "装满山泉的耐压铝壶。",
+      "category": "饮料",
+      "rarity": "稀有",
+      "icon": 26,
+      "width": 1,
+      "height": 2,
+      "weight": 0.95,
+      "maxStack": 2,
+      "basePrice": 102,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "water",
+        "amount": 58,
+        "seconds": 0
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "饮料",
+        "water"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "round",
+      "name": "通用步枪弹",
+      "description": "适配岚隼与荒原系列，逐发补充主武器。",
+      "category": "弹药",
+      "rarity": "优良",
+      "icon": 27,
+      "width": 1,
+      "height": 1,
+      "weight": 0.016,
+      "maxStack": 60,
+      "basePrice": 6,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "main",
+        "amount": 1,
+        "seconds": 0
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "弹药",
+        "main"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "ammo",
+      "name": "P9 手枪弹",
+      "description": "副武器用轻型弹药，按弹匣空位补充。",
+      "category": "弹药",
+      "rarity": "普通",
+      "icon": 28,
+      "width": 1,
+      "height": 1,
+      "weight": 0.01,
+      "maxStack": 50,
+      "basePrice": 4,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "side",
+        "amount": 1,
+        "seconds": 0
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "弹药",
+        "side"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "kit",
+      "name": "精密维修箱",
+      "description": "优先修复耐久度最低的已穿戴装备。",
+      "category": "工具",
+      "rarity": "稀有",
+      "icon": 29,
+      "width": 2,
+      "height": 1,
+      "weight": 0.93,
+      "maxStack": 3,
+      "basePrice": 235,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "repair",
+        "amount": 55,
+        "seconds": 0
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "工具",
+        "repair"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "wrench",
+      "name": "折柄扳手",
+      "description": "可替换式扳头，修复磨损最严重的装备。",
+      "category": "工具",
+      "rarity": "普通",
+      "icon": 30,
+      "width": 2,
+      "height": 1,
+      "weight": 0.34,
+      "maxStack": 5,
+      "basePrice": 80,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "repair",
+        "amount": 20,
+        "seconds": 0
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "工具",
+        "repair"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "cell",
+      "name": "蓄能电池",
+      "description": "为工作台上的精密工具供电。",
+      "category": "制作材料",
+      "rarity": "优良",
+      "icon": 31,
+      "width": 1,
+      "height": 1,
+      "weight": 0.32,
+      "maxStack": 6,
+      "basePrice": 64,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "制作材料",
+        "物资"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "steel",
+      "name": "精炼钢板",
+      "description": "可冲压成型的轻型金属板。",
+      "category": "制作材料",
+      "rarity": "普通",
+      "icon": 32,
+      "width": 2,
+      "height": 1,
+      "weight": 0.45,
+      "maxStack": 12,
+      "basePrice": 32,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "制作材料",
+        "物资"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "tape",
+      "name": "绝缘胶带",
+      "description": "防潮粘合带，可用于封装补给。",
+      "category": "制作材料",
+      "rarity": "普通",
+      "icon": 33,
+      "width": 1,
+      "height": 1,
+      "weight": 0.08,
+      "maxStack": 10,
+      "basePrice": 15,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "制作材料",
+        "物资"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "cloth",
+      "name": "亚麻布料",
+      "description": "清洗晾晒过的高密度布料。",
+      "category": "制作材料",
+      "rarity": "普通",
+      "icon": 34,
+      "width": 1,
+      "height": 1,
+      "weight": 0.11,
+      "maxStack": 15,
+      "basePrice": 18,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "制作材料",
+        "物资"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "wire",
+      "name": "铜线圈",
+      "description": "用于制作弹药与复合材料。",
+      "category": "制作材料",
+      "rarity": "优良",
+      "icon": 35,
+      "width": 1,
+      "height": 1,
+      "weight": 0.12,
+      "maxStack": 12,
+      "basePrice": 35,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "制作材料",
+        "物资"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "chip",
+      "name": "逻辑芯片",
+      "description": "可重新编程的嵌入式控制芯片。",
+      "category": "制作材料",
+      "rarity": "稀有",
+      "icon": 36,
+      "width": 1,
+      "height": 1,
+      "weight": 0.04,
+      "maxStack": 6,
+      "basePrice": 160,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "制作材料",
+        "物资"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "carbon",
+      "name": "碳纤维板",
+      "description": "以金属骨架为芯的高强度复合材料。",
+      "category": "制作材料",
+      "rarity": "史诗",
+      "icon": 37,
+      "width": 2,
+      "height": 1,
+      "weight": 0.28,
+      "maxStack": 8,
+      "basePrice": 315,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "制作材料",
+        "物资"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "serum",
+      "name": "赤色原液",
+      "description": "密封保存的医疗原料。",
+      "category": "制作材料",
+      "rarity": "稀有",
+      "icon": 38,
+      "width": 1,
+      "height": 1,
+      "weight": 0.1,
+      "maxStack": 8,
+      "basePrice": 86,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "制作材料",
+        "物资"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "grain",
+      "name": "金穗麦束",
+      "description": "制作谷物能量棒的主要原料。",
+      "category": "制作材料",
+      "rarity": "普通",
+      "icon": 39,
+      "width": 1,
+      "height": 1,
+      "weight": 0.14,
+      "maxStack": 15,
+      "basePrice": 9,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "制作材料",
+        "物资"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "gem",
+      "name": "暮光晶簇",
+      "description": "只在旧矿坑深处出现的紫色晶体。",
+      "category": "贵重物品",
+      "rarity": "史诗",
+      "icon": 40,
+      "width": 2,
+      "height": 2,
+      "weight": 0.56,
+      "maxStack": 3,
+      "basePrice": 1880,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "贵重物品",
+        "物资"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "gold",
+      "name": "曙光金锭",
+      "description": "旧城金库的标准金锭，商人出价很高。",
+      "category": "贵重物品",
+      "rarity": "传说",
+      "icon": 41,
+      "width": 2,
+      "height": 1,
+      "weight": 1.2,
+      "maxStack": 5,
+      "basePrice": 3500,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "贵重物品",
+        "物资"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "pass",
+      "name": "前哨通行证",
+      "description": "绑定身份。随身携带可解锁复合甲配方。",
+      "category": "任务物品",
+      "rarity": "稀有",
+      "icon": 42,
+      "width": 1,
+      "height": 1,
+      "weight": 0.01,
+      "maxStack": 1,
+      "basePrice": 0,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": null,
+      "tradeable": false,
+      "droppable": false,
+      "rotatable": false,
+      "tags": [
+        "任务物品",
+        "物资"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "map",
+      "name": "谷地手绘图",
+      "description": "标有旧营地坐标，随身携带可开启战利品箱。",
+      "category": "任务物品",
+      "rarity": "优良",
+      "icon": 43,
+      "width": 2,
+      "height": 1,
+      "weight": 0.08,
+      "maxStack": 1,
+      "basePrice": 0,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": null,
+      "tradeable": false,
+      "droppable": false,
+      "rotatable": true,
+      "tags": [
+        "任务物品",
+        "物资"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "dog",
+      "name": "归队铭牌",
+      "description": "残缺的队员编号。携带时解锁精密维修箱。",
+      "category": "任务物品",
+      "rarity": "史诗",
+      "icon": 44,
+      "width": 1,
+      "height": 1,
+      "weight": 0.05,
+      "maxStack": 1,
+      "basePrice": 0,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": null,
+      "tradeable": false,
+      "droppable": false,
+      "rotatable": false,
+      "tags": [
+        "任务物品",
+        "物资"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "compass",
+      "name": "星盘罗盘",
+      "description": "以星位校准航向，提升定位精度。",
+      "category": "工具",
+      "rarity": "史诗",
+      "icon": 45,
+      "width": 1,
+      "height": 1,
+      "weight": 0.16,
+      "maxStack": 1,
+      "basePrice": 1250,
+      "durability": 100,
+      "slot": "快捷装备",
+      "attributes": {
+        "scout": 16,
+        "crit": 2
+      },
+      "useEffect": null,
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "工具",
+        "快捷装备"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "boost",
+      "name": "紫电强化剂",
+      "description": "暂时增强肌肉响应，同类增益不能叠加。",
+      "category": "消耗品",
+      "rarity": "史诗",
+      "icon": 46,
+      "width": 1,
+      "height": 1,
+      "weight": 0.08,
+      "maxStack": 5,
+      "basePrice": 275,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "atk",
+        "amount": 15,
+        "seconds": 60
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": false,
+      "tags": [
+        "消耗品",
+        "atk"
+      ],
+      "magazine": 0
+    },
+    {
+      "id": "flare",
+      "name": "引路光棒",
+      "description": "照亮附近的道路，短时间提高移动速度。",
+      "category": "消耗品",
+      "rarity": "优良",
+      "icon": 47,
+      "width": 1,
+      "height": 2,
+      "weight": 0.15,
+      "maxStack": 8,
+      "basePrice": 46,
+      "durability": 0,
+      "slot": null,
+      "attributes": {},
+      "useEffect": {
+        "kind": "speed",
+        "amount": 12,
+        "seconds": 45
+      },
+      "tradeable": true,
+      "droppable": true,
+      "rotatable": true,
+      "tags": [
+        "消耗品",
+        "speed"
+      ],
+      "magazine": 0
+    }
+  ]
+}

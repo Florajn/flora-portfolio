@@ -3,10 +3,11 @@ import { renderBlocks } from "./shared/blocks.js?v=media-3";
 import { isStaticContentHost, publicImageProps } from "./shared/public-media.js?v=1";
 import "./shared/attachment-preview.js?v=media-3";
 
+import { inventoryProject } from "./lab/inventory/catalog.js";
 import { valleyProject } from "./lab/lost-valley/catalog.js";
 import { labProject } from "./lab/extraction/catalog.js";
 
-const localLabs = [valleyProject, labProject];
+const localLabs = [inventoryProject, valleyProject, labProject];
 const basePath = "/development";
 const projectId = /^[a-f0-9-]{36}$/i;
 const endpointMeta = document.querySelector('meta[name="flora-development-endpoint"]')?.content;

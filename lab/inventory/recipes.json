@@ -1,0 +1,79 @@
+{
+  "version": 2,
+  "recipes": [
+    {
+      "output": "med",
+      "count": 1,
+      "inputs": {
+        "cloth": 2,
+        "serum": 1,
+        "tape": 1
+      },
+      "seconds": 5,
+      "unlock": null
+    },
+    {
+      "output": "kit",
+      "count": 1,
+      "inputs": {
+        "steel": 2,
+        "cell": 1,
+        "tape": 1
+      },
+      "seconds": 6,
+      "unlock": "dog"
+    },
+    {
+      "output": "round",
+      "count": 20,
+      "inputs": {
+        "steel": 1,
+        "wire": 1
+      },
+      "seconds": 3,
+      "unlock": null
+    },
+    {
+      "output": "plate",
+      "count": 1,
+      "inputs": {
+        "carbon": 2,
+        "cloth": 3,
+        "chip": 1
+      },
+      "seconds": 8,
+      "unlock": "pass"
+    },
+    {
+      "output": "bar",
+      "count": 3,
+      "inputs": {
+        "grain": 2,
+        "apple": 1
+      },
+      "seconds": 3,
+      "unlock": null
+    },
+    {
+      "output": "carbon",
+      "count": 2,
+      "inputs": {
+        "steel": 2,
+        "wire": 2,
+        "chip": 1
+      },
+      "seconds": 5,
+      "unlock": null
+    },
+    {
+      "output": "vest",
+      "count": 1,
+      "inputs": {
+        "steel": 3,
+        "cloth": 3
+      },
+      "seconds": 5,
+      "unlock": null
+    }
+  ]
+}
