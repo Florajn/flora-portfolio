@@ -754,7 +754,7 @@
     "platform": "PC",
     "tools": "Unreal Engine 5.7、Blender、C++",
     "tags": "UE5、平台跳跃、关卡设计",
-    "cover_image": "/uploads/candy/01_Win64.webp",
+    "cover_image": "/uploads/candy/cover.png",
     "subtitle": "穿过糖霜浮岛，躲过巧克力压机，借果冻的弹力跳上云端。",
     "intro": "每关完成三个目标即可打开出口。第一关沿途收集彩虹糖，第二关要在工厂里按 E 启动开关，第三关则要在高低交错的浮岛上找齐水果。",
     "designFocus": [
@@ -766,6 +766,16 @@
       {
         "name": "《糖果大逃亡》关卡设计复盘",
         "url": "/uploads/candy/levels.pdf",
+        "type": "pdf"
+      },
+      {
+        "name": "《糖果大逃亡》角色绑定与跑跳动画.pdf",
+        "url": "/uploads/candy/motion.pdf",
+        "type": "pdf"
+      },
+      {
+        "name": "《糖果大逃亡》甜点场景建模与动态材质.pdf",
+        "url": "/uploads/candy/materials.pdf",
         "type": "pdf"
       }
     ],
@@ -803,6 +813,86 @@
           },
           {
             "url": "/uploads/candy/03_Vista.webp"
+          }
+        ]
+      },
+      {
+        "id": "crproc1",
+        "key": "custom",
+        "title": "制作过程 · 角色接入 ｜ Blender 模型、骨骼绑定、UE5 跑步动画",
+        "items": [
+          {
+            "url": "/uploads/candy/Runner_Model.webp"
+          },
+          {
+            "url": "/uploads/candy/Runner_Rig.webp"
+          },
+          {
+            "url": "/uploads/candy/SK_Runner_Anim_Armature_Run.webp"
+          }
+        ]
+      },
+      {
+        "id": "crproc2",
+        "key": "custom",
+        "title": "制作过程 · 草莓城堡 ｜ 网格线框、材质分区、关卡实景",
+        "items": [
+          {
+            "url": "/uploads/candy/StrawberryCourt_Wire.webp"
+          },
+          {
+            "url": "/uploads/candy/StrawberryCourt_Material.webp"
+          },
+          {
+            "url": "/uploads/candy/01_Court.webp"
+          }
+        ]
+      },
+      {
+        "id": "crproc3",
+        "key": "custom",
+        "title": "制作过程 · 巧克力浇注 ｜ Blender 模型、UE5 材质节点、工厂实景",
+        "items": [
+          {
+            "url": "/uploads/candy/CF_Pour_Material.webp"
+          },
+          {
+            "url": "/uploads/candy/M_CF_Pour.webp"
+          },
+          {
+            "url": "/uploads/candy/02_Surface.webp"
+          }
+        ]
+      },
+      {
+        "id": "crproc4",
+        "key": "custom",
+        "title": "制作过程 · 工厂布局 ｜ 成品碰撞体重建白模、俯视布局、压机通道",
+        "items": [
+          {
+            "url": "/uploads/candy/02_Blockout.webp"
+          },
+          {
+            "url": "/uploads/candy/02_Top.webp"
+          },
+          {
+            "url": "/uploads/candy/02_Press.webp"
+          }
+        ]
+      },
+      {
+        "id": "crproc5",
+        "key": "custom",
+        "title": "制作过程 · HUD 组件 ｜ 糖果奇境、巧克力工厂、水果果冻秘境",
+        "items": [
+          {
+            "url": "/uploads/candy/01_Atlas.webp"
+          },
+          {
+            "url": "/uploads/candy/02_Atlas.webp"
+          },
+          {
+            "url": "/uploads/candy/03_Atlas.webp"
           }
         ]
       }
@@ -864,6 +954,38 @@
         ],
         "flow": "",
         "table": ""
+      },
+      {
+        "id": "work0",
+        "key": "custom",
+        "title": "角色绑定与跑跳动画",
+        "text": "从 Blender 的角色骨架到 UE5 的动作切换，跟着一次二段跳，看起跳、下落与落地怎样衔接。",
+        "docs": [
+          {
+            "name": "《糖果大逃亡》角色绑定与跑跳动画.pdf",
+            "url": "/uploads/candy/motion.pdf",
+            "type": "pdf"
+          }
+        ],
+        "images": [],
+        "flow": "",
+        "table": ""
+      },
+      {
+        "id": "work1",
+        "key": "custom",
+        "title": "甜点场景建模与动态材质",
+        "text": "同样是甜点，蛋糕靠轮廓分层，巧克力靠高光流动，水果靠切面的反光。对照 Blender 网格、UE5 材质节点与实机画面。",
+        "docs": [
+          {
+            "name": "《糖果大逃亡》甜点场景建模与动态材质.pdf",
+            "url": "/uploads/candy/materials.pdf",
+            "type": "pdf"
+          }
+        ],
+        "images": [],
+        "flow": "",
+        "table": ""
       }
     ],
     "sections": "[]",
@@ -874,6 +996,6 @@
     "created_at": "2026-12-19T15:00:00Z",
     "updated_at": "2026-12-19T15:00:00Z",
     "team_type": "个人",
-    "responsibilities": "个人开发，负责关卡设计、场景搭建、角色控制、机关逻辑与界面实现。"
+    "responsibilities": "个人开发。我在 Blender 中整理角色骨骼和场景模型，在 UE5 中搭建三关，用 C++ 控制动作切换、机关和任务计数，并为三关制作不同主题的 HUD。"
   }
 ]

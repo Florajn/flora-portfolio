@@ -169,5 +169,293 @@
     "pinned": false,
     "order": 0,
     "publishedAt": "2026-12-05T06:40:12.127Z"
+  },
+  {
+    "id": "025c79dd-88e8-463e-a501-e01e45107374",
+    "title": "《糖果大逃亡》角色绑定与跑跳动画",
+    "category": "technical-art",
+    "publishStatus": "published",
+    "status": "completed",
+    "summary": "从 Blender 的角色骨架到 UE5 的动作切换，跟着一次二段跳，看起跳、下落与落地怎样衔接。",
+    "stack": "Blender / UE5 / 骨骼动画 / C++",
+    "tags": [
+      "Blender",
+      "UE5",
+      "骨骼动画",
+      "C++"
+    ],
+    "cover": "/uploads/candy/Runner_Model.webp",
+    "role": "独立开发",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "让同一套骨架承接 12 个动作",
+        "level": 2,
+        "id": "motion0"
+      },
+      {
+        "type": "paragraph",
+        "text": "我先在 Blender 里对照角色外观和骨骼位置，再把网格、骨架和动作导入 UE5。主网格有 33,900 个顶点、68,000 个面和一套 UV。角色服装轮廓较宽，检查动作时尤其要看抬腿后裙摆与膝盖的相对位置。",
+        "id": "motion1"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/Runner_Model.webp",
+            "caption": "角色外观 · SugarRunner_Game.blend"
+          },
+          {
+            "url": "/uploads/candy/Runner_Rig.webp",
+            "caption": "骨架视图 · 30 根骨骼"
+          }
+        ],
+        "id": "motion2"
+      },
+      {
+        "type": "paragraph",
+        "text": "在 UE5 中，我让控制器加载 SK_Runner，设置 1.5 倍缩放，再由 URunnerAnim 选择动画。这样可以分别检查模型比例、骨骼变形和动作切换。",
+        "id": "motion3"
+      },
+      {
+        "type": "heading",
+        "text": "跑起来时，怎样让步频跟上速度？",
+        "level": 2,
+        "id": "motion4"
+      },
+      {
+        "type": "paragraph",
+        "text": "我用水平速度划分地面动作。速度低于 10 cm/s 时待机，达到 10 后步行，达到 225 后跑步，超过 650 后切换到冲刺。地面动作之间过渡时，代码会保留步态相位。",
+        "id": "motion5"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/SK_Runner_Anim_Armature_Run.webp",
+            "caption": "UE5 动画序列 · Run"
+          },
+          {
+            "url": "/uploads/candy/01_Win64.webp",
+            "caption": "Windows 实机 · 角色与起点的比例"
+          }
+        ],
+        "id": "motion6"
+      },
+      {
+        "type": "paragraph",
+        "text": "跑步动画的倍率取速度除以 485，限制在 0.75 到 1.37 倍。按 565 cm/s 的移动上限计算，播放倍率约为 1.16。切换到 880 cm/s 的冲刺后，改用 880 ÷ 780，约为 1.13 倍。",
+        "id": "motion7"
+      },
+      {
+        "type": "heading",
+        "text": "二段跳之后，落地动作要播多久？",
+        "level": 2,
+        "id": "motion8"
+      },
+      {
+        "type": "paragraph",
+        "text": "跳跃次数增加时，我把空中计时归零。弹射分支优先，其次才是二段跳。在第二次起跳后的 0.67 秒内，二段跳片段以 1.28 倍速播放。离开该分支后，再根据垂直速度等条件选择跳跃或下落。",
+        "id": "motion9"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/AnimState.webp",
+            "caption": "RunnerAnim.cpp · 动画选择与混合节选"
+          },
+          {
+            "url": "/uploads/candy/01_DoubleJump.webp",
+            "caption": "实机 · 空中二段跳"
+          }
+        ],
+        "id": "motion10"
+      },
+      {
+        "type": "paragraph",
+        "text": "当滞空超过 0.14 秒、向下的峰值速度超过 180 cm/s 时，角色才进入落地判断。水平速度超过 120 cm/s 时，落地计时设为 0.115 秒，否则设为 0.29 秒。前者更快接回奔跑，后者留出屈膝缓冲的时间。",
+        "id": "motion11"
+      }
+    ],
+    "links": [
+      {
+        "label": "返回《糖果大逃亡》游戏作品",
+        "url": "/#/project/4"
+      }
+    ],
+    "attachments": [
+      {
+        "name": "《糖果大逃亡》角色绑定与跑跳动画.pdf",
+        "url": "/uploads/candy/motion.pdf",
+        "type": "pdf"
+      }
+    ],
+    "screenshots": [],
+    "game": {
+      "enabled": false
+    },
+    "pinned": false,
+    "order": 4,
+    "publishedAt": "2026-12-19T16:14:19.597Z"
+  },
+  {
+    "id": "2abd66b4-6074-4e27-90a1-4562b621ad26",
+    "title": "《糖果大逃亡》甜点场景建模与动态材质",
+    "category": "technical-art",
+    "publishStatus": "published",
+    "status": "completed",
+    "summary": "同样是甜点，蛋糕靠轮廓分层，巧克力靠高光流动，水果靠切面的反光。对照 Blender 网格、UE5 材质节点与实机画面。",
+    "stack": "Blender / UE5 / 程序化建模 / 材质",
+    "tags": [
+      "Blender",
+      "UE5",
+      "程序化建模",
+      "材质"
+    ],
+    "cover": "/uploads/candy/01_Court.webp",
+    "role": "独立开发",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "草莓城堡，先看剪影再看颜色",
+        "level": 2,
+        "id": "materials0"
+      },
+      {
+        "type": "paragraph",
+        "text": "我把塔尖、圆柱塔身和层叠台座放在同一组模型中。在线框视图里，主塔与侧塔的高度差决定远处的剪影。切回材质预览后，粉色塔尖和浅色塔身将轮廓分成更容易辨认的几段。",
+        "id": "materials1"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/StrawberryCourt_Wire.webp",
+            "caption": "Blender · 城堡与台座的线框"
+          },
+          {
+            "url": "/uploads/candy/StrawberryCourt_Material.webp",
+            "caption": "材质预览 · 糖霜、塔尖和蛋糕底座"
+          }
+        ],
+        "id": "materials2"
+      },
+      {
+        "type": "paragraph",
+        "text": "放进关卡后，镜头常常只拍到台座和入口。沿台阶重复的糖霜边线能延续蛋糕的层次。M_Cake 用底色和粗糙度控制表面，避免与水果的亮面混在一起。",
+        "id": "materials3"
+      },
+      {
+        "type": "heading",
+        "text": "巧克力从管口落下，形状怎么做？",
+        "level": 2,
+        "id": "materials4"
+      },
+      {
+        "type": "paragraph",
+        "text": "我在 factory.py 的 spout 函数中沿下落方向生成一圈圈顶点。液柱环向分 48 段，纵向分 44 段。靠近管口的半径迅速收小，接近液面时再向外扩，形成落入接盘时的圆润边缘。",
+        "id": "materials5"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/CF_Pour_Wire.webp",
+            "caption": "Blender · 管道、液柱与接盘"
+          },
+          {
+            "url": "/uploads/candy/CF_Pour_Material.webp",
+            "caption": "材质预览 · 金属管件和巧克力分区"
+          }
+        ],
+        "id": "materials6"
+      },
+      {
+        "type": "paragraph",
+        "text": "每个顶点同时写入 UV。横向坐标沿圆周展开，纵向取 1 − t，其中 t 从管口的 0 增加到接盘的 1。这样，材质可以沿液柱的长度移动亮带。",
+        "id": "materials7"
+      },
+      {
+        "type": "heading",
+        "text": "让高光沿着液柱移动",
+        "level": 2,
+        "id": "materials8"
+      },
+      {
+        "type": "paragraph",
+        "text": "我在 M_CF_Pour 中把 UV、时间和速度参数组合起来，让光泽条带沿液柱移动。网格负责管口收紧和底部扩张，材质负责随时间变化的反光。右图是静帧，可以对照轮廓与高光的位置。",
+        "id": "materials9"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/M_CF_Pour.webp",
+            "caption": "UE5 · M_CF_Pour 材质节点"
+          },
+          {
+            "url": "/uploads/candy/02_Surface.webp",
+            "caption": "工厂实景 · 管口下方的液柱"
+          }
+        ],
+        "id": "materials10"
+      },
+      {
+        "type": "paragraph",
+        "text": "排查时可以先把速度设为零，观察亮带在接缝处是否连续，再恢复速度查看流向。若管口轮廓不对，回到建模脚本调整半径。若只有亮带倒流，优先检查纵向 UV 和时间偏移的符号。",
+        "id": "materials11"
+      },
+      {
+        "type": "heading",
+        "text": "水果切面，怎样保留籽粒和果肉？",
+        "level": 2,
+        "id": "materials12"
+      },
+      {
+        "type": "paragraph",
+        "text": "水果关里，切面同时承担装饰和落脚提示。我用外侧深色果皮划出平台边缘，再让放射状的籽粒围绕浅色果心排列。从玩家视角看，边缘给出落点范围，中心提供方向参照。",
+        "id": "materials13"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/M_FruitGloss.webp",
+            "caption": "UE5 · M_FruitGloss 材质输出"
+          },
+          {
+            "url": "/uploads/candy/03_Kiwi.webp",
+            "caption": "关卡近景 · 奇异果平台"
+          }
+        ],
+        "id": "materials14"
+      },
+      {
+        "type": "paragraph",
+        "text": "与蛋糕材质相比，M_FruitGloss 还连接了镜面、金属和自发光输出。检查亮面时，要从实际跳跃视角确认高光有没有盖住籽粒，也要看粉色天空下的绿色外圈能否和背景分开。",
+        "id": "materials15"
+      }
+    ],
+    "links": [
+      {
+        "label": "返回《糖果大逃亡》游戏作品",
+        "url": "/#/project/4"
+      }
+    ],
+    "attachments": [
+      {
+        "name": "《糖果大逃亡》甜点场景建模与动态材质.pdf",
+        "url": "/uploads/candy/materials.pdf",
+        "type": "pdf"
+      }
+    ],
+    "screenshots": [],
+    "game": {
+      "enabled": false
+    },
+    "pinned": false,
+    "order": 5,
+    "publishedAt": "2026-12-19T16:14:21.274Z"
   }
 ]
