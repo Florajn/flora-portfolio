@@ -10,8 +10,9 @@
   "scripts": {
     "start": "node server/index.mjs",
     "dev": "node server/index.mjs",
+    "test": "node --test tests/api.test.mjs tests/pages-publish.test.mjs tests/game-zip.test.mjs tests/extraction.test.mjs tests/valley.test.mjs tests/responsive-ui.test.mjs tests/ui-motion.test.mjs",
     "build:motion": "node scripts/build-ui-motion.mjs",
-    "test": "node --test tests/api.test.mjs tests/pages-publish.test.mjs tests/game-zip.test.mjs tests/extraction.test.mjs tests/valley.test.mjs tests/ui-motion.test.mjs",
+    "build:responsive-ui": "node scripts/check-responsive-ui.mjs",
     "migrate": "node scripts/migrate-content.mjs",
     "export-static": "node scripts/export-static.mjs",
     "backup": "node scripts/backup-data.mjs",

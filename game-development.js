@@ -6,8 +6,9 @@ import "./shared/attachment-preview.js?v=media-3";
 import { valleyProject } from "./lab/lost-valley/catalog.js";
 import { labProject } from "./lab/extraction/catalog.js";
 import { motionProject } from "./lab/ui-motion/catalog.js";
+import { responsiveUILab } from "./lab/responsive-ui/catalog.js";
 
-const localLabs = [motionProject, valleyProject, labProject];
+const localLabs = [motionProject, responsiveUILab, valleyProject, labProject];
 const basePath = "/development";
 const projectId = /^[a-f0-9-]{36}$/i;
 const endpointMeta = document.querySelector('meta[name="flora-development-endpoint"]')?.content;
