@@ -3,6 +3,8 @@ import { renderBlocks } from "./shared/blocks.js?v=media-3";
 import { isStaticContentHost, publicImageProps } from "./shared/public-media.js?v=1";
 import "./shared/attachment-preview.js?v=media-3";
 
+import { labProject } from "./lab/extraction/catalog.js";
+
 const basePath = "/development";
 const projectId = /^[a-f0-9-]{36}$/i;
 const endpointMeta = document.querySelector('meta[name="flora-development-endpoint"]')?.content;
@@ -55,6 +57,7 @@ function playable(project) {
 }
 
 function playHref(project) {
+  if (project.id === labProject.id) return labProject.game.playUrl;
   return "/play.html?id=" + encodeURIComponent(project.id);
 }
 
@@ -81,6 +84,7 @@ async function loadStaticDevelopments() {
 }
 
 async function getContent(id, signal) {
+  if (id === labProject.id) return labProject;
   if (id && !projectId.test(id)) return null;
   const path = "/api/public/development" + (id ? "/" + id : "");
   const cached = content.get(path);
@@ -245,7 +249,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
           [game.unityVersion, gameTags(project)].filter(Boolean).join(" · ")),
         canPlay && h("div", { className: "dev-detail-playbar" },
           h("a", { className: "dev-play-btn", href: playHref(project) }, h("span", { "aria-hidden": "true" }, "▶"), "在线试玩"),
-          h("span", { className: "dev-play-note" }, "Unity WebGL · 桌面浏览器体验最佳")),
+          h("span", { className: "dev-play-note" }, (game.engine || "Unity WebGL") + " · 桌面浏览器体验最佳")),
         prototype && h("a", { className: "dev-action", href: prototype, target: "_blank", rel: "noopener noreferrer" }, "打开原型 ↗")),
       project.cover && h("div", { className: "dev-cover" }, picture(project.cover, "", { width: 1280, height: 720, loading: "eager" })),
       game.objective && section("游戏目标与玩法", h("p", { className: "dev-prose" }, game.objective)),
@@ -298,7 +302,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
   else if (id) body = current.data ? detail(current.data) : h("div", { className: "dev-message" },
     h("h1", null, "未找到该项目"), h("p", null, "该项目可能尚未发布或已下架。"));
   else {
-    const projects = current.data.projects
+    const projects = [labProject, ...current.data.projects.filter(item => item.id !== labProject.id)]
       .filter(project => !category || categoryGroup(project.category) === category);
     body = projects.length ? h("div", { className: "dev-grid" }, projects.map(listCard)) :
       h("p", { className: "dev-message" }, category ? "这个分类暂无已发布项目。" : "暂无已发布的开发项目。");

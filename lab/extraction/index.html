@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>搜打撤风险收益模拟器 · FLORA LAB</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/#/development?category=prototype" title="返回可玩技术原型" class="brand"
+        ><img src="mark.svg" width="33" alt="" />FLORA <em>LAB</em></a
+      >
+      <h1>搜打撤风险收益模拟器</h1>
+      <nav class="switch">
+        <button id="manual" class="active">手动实战</button><button id="auto">自动实验</button>
+      </nav>
+      <div class="session"><i></i><span id="status">战前整备</span><b id="serial">EX–001</b></div>
+      <button id="help" class="icon" title="玩法与操作说明" aria-label="玩法与操作说明">?</button>
+      <button id="fullscreen" class="icon" title="全屏" aria-label="切换全屏">⛶</button>
+    </header>
+    <main>
+      <div class="console">
+        <aside id="left">
+          <div class="heading">
+            <h2><span class="bars">///</span> <span id="leftTitle">战前整备</span></h2>
+            <button class="link" id="params">实验参数 <span>☷</span></button>
+          </div>
+          <div id="gear"></div>
+          <div class="launch" id="launch"></div>
+        </aside>
+        <section class="field">
+          <div class="heading">
+            <h2><span class="cross">⌖</span> 雾岬港 <small>FOGCAPE</small></h2>
+            <div class="layers">
+              <button data-layer="0" class="active">战术</button><button data-layer="1">风险</button
+              ><button data-layer="2">物资</button
+              ><button id="path" class="on" title="显示或隐藏本局或最近实战的轨迹">轨迹</button>
+            </div>
+          </div>
+          <div class="viewport" id="viewport">
+            <canvas id="map" aria-label="雾岬港战术地图"></canvas>
+            <div id="ticker" hidden></div>
+            <div id="interact" hidden></div>
+            <div id="overlay" hidden></div>
+          </div>
+          <div id="legend"></div>
+        </section>
+        <aside id="right">
+          <div class="heading">
+            <h2><span class="squares">⊞</span> 战术背包</h2>
+            <span id="slots"></span>
+          </div>
+          <div id="inventory"></div>
+          <div id="telemetry"></div>
+          <div id="radio">
+            <h3>行动日志 <small>EVENT LOG</small></h3>
+            <div id="feed"></div>
+          </div>
+        </aside>
+      </div>
+      <section id="manualHelp" class="keyline">
+        <span><kbd>WASD</kbd> 移动</span><span><kbd>Shift</kbd> 奔跑</span><span><kbd>左键</kbd> 开火</span
+        ><span><kbd>E</kbd> 搜索 / 撤离</span><span><kbd>R</kbd> 换弹</span><span><kbd>H</kbd> 治疗</span
+        ><span><kbd>Tab</kbd> 背包</span><span><kbd>M</kbd> 地图</span><span><kbd>Esc</kbd> 暂停</span>
+      </section>
+      <section id="analytics">
+        <div class="reportHead">
+          <h2><span class="bars">///</span> 收益分析 <small id="dataset"></small></h2>
+          <div class="tools">
+            <button id="compare">对比记录</button><button id="csv" disabled>↓ CSV</button
+            ><button id="json" disabled>↓ JSON</button>
+          </div>
+        </div>
+        <div id="results"></div>
+        <div id="charts" hidden>
+          <div>
+            <h3>累计资金 <small>结算后总资产</small></h3>
+            <div id="curve"></div>
+          </div>
+          <div>
+            <h3>净收益分布 <small>局数</small></h3>
+            <div id="hist"></div>
+          </div>
+        </div>
+        <div id="details"></div>
+      </section>
+      <section id="model">
+        <div class="reportHead">
+          <h2>理论期望净收益 <small>MODEL</small></h2>
+          <strong id="expected"></strong>
+        </div>
+        <div class="modelrow">
+          <label
+            >目标区域
+            <select id="target"></select></label
+          ><label
+            >假设撤离率 <input id="prob" type="range" min="0" max="100" value="65" /><b id="probv"></b></label
+          ><span id="theory"></span>
+        </div>
+        <p>
+          估算一次搜索 3 个箱子、走南堤、消耗 1 个备用弹匣和 1
+          张急救贴的计划。假设所有掉落均能装下，失败按损失比例保留资产。此处的撤离率由你指定，不参与实战判定或自动模拟。
+        </p>
+      </section>
+      <article>
+        <div class="reportHead">
+          <h2>实验设计与复盘 <small>DESIGN NOTES</small></h2>
+          <a href="/#/development?category=prototype">返回可玩技术原型 ↗</a>
+        </div>
+        <p class="intro">背包越满，还值得再进一栋仓库吗？</p>
+        <p>
+          这项实验延续了<a href="/#/design/4">《搜打撤玩法设计研究》</a
+          >对撤离时机的讨论。击倒巡逻哨只会改变附近的危险，只有完成撤离才会把本局货值变成下一局的购买力。可以先跑一局南堤短线，再试一次高价值的潮芯站。
+        </p>
+        <div class="flow">
+          战前整备 <b>→</b> 搜索装包 <b>→</b> 交火或绕行 <b>→</b> 撤离判断 <b>→</b> 资产清算 <b>↻</b>
+        </div>
+        <details open>
+          <summary>01　风险收益模型与经济系统</summary>
+          <p>
+            期望净收益 = p ×（货值 + 回收装备）+（1 − p）× 失败残值 − 投入 −
+            额外成本。风险指数以区域、附近敌人数与伤害、装备、缺血缺弹、时长、最近可用出口距离和在途货值加权，范围为
+            0 至 100。它只用于判断形势，实战中的受伤由敌人视线与射击决定。
+          </p>
+          <p>
+            实战背包下的“再搜一箱”只比较在途货物。假设当前撤离率为 q，继续搜索后下降 10 个百分点至 r（最低为
+            0）。以现有货值 V、当地单箱期望 L 和失败损失比例 d 估算增量 d × [r × (V + L) − q ×
+            V] + (1 − d) × L。可在上方拖动滑块修改 q。这个简化模型忽略容量、装备差价、绕行和额外消耗。
+          </p>
+          <p>
+            出发时扣除整套报价。撤离后物资按本局售价变现，武器、防具和背包按买价的 80%
+            留存折价，备用弹药与急救贴按剩余数量计价。枪内弹药包含在枪价内，使用补给不再扣款。下次整备自动以旧换新。东闸快线从货款中最多扣
+            900 币，南堤免费。超时、放弃与阵亡采用同一损失比例，受保护部分折现。
+          </p>
+        </details>
+        <details>
+          <summary>02　资源投放与玩家策略</summary>
+          <p>
+            每个补给箱先判断是否出货，再按区域权重抽取品质，最后抽取具体物品。物资图的数字是单箱理论均值，包含空箱。区域风险图的数字是地段基准色阶，热斑叠加了巡逻点与攻击强度。
+          </p>
+          <div id="rates"></div>
+          <p>
+            保守型偏好低威胁和短路线，货值达到 5,500 或搜索 6 箱即返回。均衡型以 14,800 和 10
+            箱为上限。激进型容忍更低的生命值，目标是 33,000 或 14
+            箱。三者都会在剩余时间不足时提前寻找可用出口。
+          </p>
+        </details>
+        <details>
+          <summary>03　技术架构与复现实验</summary>
+          <p>
+            Canvas 2D 绘制战场，实战按固定时间步推进，独立 Worker
+            执行路径与交火模拟。两种模式共用装备价格、区域权重、背包碰撞、弹药、药品和结算函数。ECharts
+            在首次有数据时加载。实战进度和方案留在本机，保留最近 60 局实战明细与 80
+            条对比记录。最近一次完整批次写入 IndexedDB。
+          </p>
+          <p>
+            固定策略、装备、参数、局数和种子后运行一次，保存方案，再只改变一个参数。每个批次从指定本金开始，局与局之间继承资产，余额买不起同套装备计一次破产，下一局重置本金继续。破产率按破产局数占比计算。用对比记录核对均值和波动，导出文件保留每局种子和资金明细。
+          </p>
+        </details>
+        <details open>
+          <summary>04　真实测试结果</summary>
+          <div id="observed"></div>
+          <p>
+            发布前对照实验使用默认参数和种子 202612，三档装备与三种策略交叉组合，每组独立启动 10,000 局。<a
+              href="./benchmark.csv"
+              download
+              >下载九组实测汇总 CSV ↓</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary>05　版本迭代与已知局限</summary>
+          <p>
+            v0.1　统一掉落、资产与背包计算，建立可重放的实验种子。<br />v0.2　针对初测中标准套装过少受到反击的情况，缩短自动交战首发延迟，补入搜索后的整理时间。<br />v1.0　接入手动实战、轨迹回看、分组统计、存档及方案复现。
+          </p>
+          <p>
+            批量模式使用可通行网格路径和沿途岗哨视线，按交火事件推进时间，省略逐帧瞄准、操作失误与巡逻相位。它适合在相同假设下比较策略，无法直接预测真人胜率。实战建议使用键盘和鼠标。浏览器清理站点数据会删除本地存档，请及时导出。
+          </p>
+        </details>
+      </article>
+      <footer>FLORA LAB　/　EXTRACTION ECONOMY　　V1.0 <a href="/#/development">游戏开发 ↗</a></footer>
+    </main>
+    <dialog id="popup"><div id="inner"></div></dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
