@@ -3,7 +3,7 @@ import { el, spinner, toast } from "./ui.js";
 import { renderLogin } from "./views/login.js";
 import { renderDashboard } from "./views/dashboard.js";
 import { renderList } from "./views/list.js";
-import { renderEditor } from "./views/editor.js";
+import { renderEditor } from "./views/editor.js?v=direction1";
 import { renderMedia } from "./views/media.js";
 import { renderProfile } from "./views/profile.js";
 import { renderSettings } from "./views/settings.js";

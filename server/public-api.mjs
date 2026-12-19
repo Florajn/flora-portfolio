@@ -138,6 +138,7 @@ export async function handlePublicApi(ctx, req, res, url) {
       status: item.data?.status || "completed",
       cover: item.data?.cover || "",
       pinned: Boolean(item.pinned),
+      projectType: item.data?.projectType || "",
       tags: Array.isArray(item.data?.tags) ? item.data.tags : [],
       game: publicGame(item.data),
     }));

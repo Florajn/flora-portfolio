@@ -174,6 +174,7 @@
     "id": "025c79dd-88e8-463e-a501-e01e45107374",
     "title": "《糖果大逃亡》角色绑定与跑跳动画",
     "category": "technical-art",
+    "projectType": "角色绑定与动画",
     "publishStatus": "published",
     "status": "completed",
     "summary": "从 Blender 的角色骨架到 UE5 的动作切换，跟着一次二段跳，看起跳、下落与落地怎样衔接。",
@@ -188,15 +189,41 @@
     "role": "独立开发",
     "blocks": [
       {
+        "type": "table",
+        "headers": [
+          "地面状态",
+          "水平速度（cm/s）",
+          "播放规则"
+        ],
+        "rows": [
+          [
+            "行走",
+            "10 ≤ v < 225",
+            "v ÷ 154，限制在 0.65 至 1.45 倍"
+          ],
+          [
+            "跑步",
+            "225 ≤ v ≤ 650",
+            "v ÷ 485，限制在 0.75 至 1.37 倍"
+          ],
+          [
+            "冲刺",
+            "v > 650",
+            "v ÷ 780"
+          ]
+        ],
+        "id": "motion0"
+      },
+      {
         "type": "heading",
         "text": "让同一套骨架承接 12 个动作",
         "level": 2,
-        "id": "motion0"
+        "id": "motion1"
       },
       {
         "type": "paragraph",
         "text": "我先在 Blender 里对照角色外观和骨骼位置，再把网格、骨架和动作导入 UE5。主网格有 33,900 个顶点、68,000 个面和一套 UV。角色服装轮廓较宽，检查动作时尤其要看抬腿后裙摆与膝盖的相对位置。",
-        "id": "motion1"
+        "id": "motion2"
       },
       {
         "type": "gallery",
@@ -210,23 +237,23 @@
             "caption": "骨架视图 · 30 根骨骼"
           }
         ],
-        "id": "motion2"
+        "id": "motion3"
       },
       {
         "type": "paragraph",
         "text": "在 UE5 中，我让控制器加载 SK_Runner，设置 1.5 倍缩放，再由 URunnerAnim 选择动画。这样可以分别检查模型比例、骨骼变形和动作切换。",
-        "id": "motion3"
+        "id": "motion4"
       },
       {
         "type": "heading",
         "text": "跑起来时，怎样让步频跟上速度？",
         "level": 2,
-        "id": "motion4"
+        "id": "motion5"
       },
       {
         "type": "paragraph",
         "text": "我用水平速度划分地面动作。速度低于 10 cm/s 时待机，达到 10 后步行，达到 225 后跑步，超过 650 后切换到冲刺。地面动作之间过渡时，代码会保留步态相位。",
-        "id": "motion5"
+        "id": "motion6"
       },
       {
         "type": "gallery",
@@ -240,23 +267,23 @@
             "caption": "Windows 实机 · 角色与起点的比例"
           }
         ],
-        "id": "motion6"
+        "id": "motion7"
       },
       {
         "type": "paragraph",
         "text": "跑步动画的倍率取速度除以 485，限制在 0.75 到 1.37 倍。按 565 cm/s 的移动上限计算，播放倍率约为 1.16。切换到 880 cm/s 的冲刺后，改用 880 ÷ 780，约为 1.13 倍。",
-        "id": "motion7"
+        "id": "motion8"
       },
       {
         "type": "heading",
         "text": "二段跳之后，落地动作要播多久？",
         "level": 2,
-        "id": "motion8"
+        "id": "motion9"
       },
       {
         "type": "paragraph",
         "text": "跳跃次数增加时，我把空中计时归零。弹射分支优先，其次才是二段跳。在第二次起跳后的 0.67 秒内，二段跳片段以 1.28 倍速播放。离开该分支后，再根据垂直速度等条件选择跳跃或下落。",
-        "id": "motion9"
+        "id": "motion10"
       },
       {
         "type": "gallery",
@@ -270,12 +297,42 @@
             "caption": "实机 · 空中二段跳"
           }
         ],
-        "id": "motion10"
+        "id": "motion11"
       },
       {
         "type": "paragraph",
         "text": "当滞空超过 0.14 秒、向下的峰值速度超过 180 cm/s 时，角色才进入落地判断。水平速度超过 120 cm/s 时，落地计时设为 0.115 秒，否则设为 0.29 秒。前者更快接回奔跑，后者留出屈膝缓冲的时间。",
-        "id": "motion11"
+        "id": "motion12"
+      },
+      {
+        "type": "heading",
+        "text": "跑步换冲刺，下一步从哪里开始？",
+        "level": 2,
+        "id": "motion13"
+      },
+      {
+        "type": "paragraph",
+        "text": "若每次切换都从第零帧开始，左脚刚落地就可能再次落地。FRunnerProxy 在 Walk、Run、Sprint 之间切换时，用旧片段的播放进度定位新片段。",
+        "id": "motion14"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/Runner_Wire.webp",
+            "caption": "角色网格 · Blender 线框视图"
+          },
+          {
+            "url": "/uploads/candy/AnimState.webp",
+            "caption": "动画调用 · 地面动作之间启用步态同步"
+          }
+        ],
+        "id": "motion15"
+      },
+      {
+        "type": "paragraph",
+        "text": "例如跑步播到 40%，切入时长 0.6 秒的冲刺片段，就从 0.24 秒开始。这个例子说明计算方式。两段动画仍需在相近的相位踩地，才能保持脚步连贯。",
+        "id": "motion16"
       }
     ],
     "links": [
@@ -297,12 +354,13 @@
     },
     "pinned": false,
     "order": 4,
-    "publishedAt": "2026-12-19T16:14:19.597Z"
+    "publishedAt": "2026-12-19T16:43:14.424Z"
   },
   {
     "id": "2abd66b4-6074-4e27-90a1-4562b621ad26",
     "title": "《糖果大逃亡》甜点场景建模与动态材质",
     "category": "technical-art",
+    "projectType": "Shader 材质",
     "publishStatus": "published",
     "status": "completed",
     "summary": "同样是甜点，蛋糕靠轮廓分层，巧克力靠高光流动，水果靠切面的反光。对照 Blender 网格、UE5 材质节点与实机画面。",
@@ -317,15 +375,41 @@
     "role": "独立开发",
     "blocks": [
       {
+        "type": "table",
+        "headers": [
+          "对象",
+          "主要控制量",
+          "检查视角"
+        ],
+        "rows": [
+          [
+            "蛋糕塔",
+            "底色与粗糙度",
+            "远景剪影、近景台阶"
+          ],
+          [
+            "浇注液柱",
+            "UV、时间与速度",
+            "管口到接盘"
+          ],
+          [
+            "水果切面",
+            "镜面与自发光",
+            "跳跃时俯视平台"
+          ]
+        ],
+        "id": "materials0"
+      },
+      {
         "type": "heading",
         "text": "草莓城堡，先看剪影再看颜色",
         "level": 2,
-        "id": "materials0"
+        "id": "materials1"
       },
       {
         "type": "paragraph",
         "text": "我把塔尖、圆柱塔身和层叠台座放在同一组模型中。在线框视图里，主塔与侧塔的高度差决定远处的剪影。切回材质预览后，粉色塔尖和浅色塔身将轮廓分成更容易辨认的几段。",
-        "id": "materials1"
+        "id": "materials2"
       },
       {
         "type": "gallery",
@@ -339,23 +423,23 @@
             "caption": "材质预览 · 糖霜、塔尖和蛋糕底座"
           }
         ],
-        "id": "materials2"
+        "id": "materials3"
       },
       {
         "type": "paragraph",
         "text": "放进关卡后，镜头常常只拍到台座和入口。沿台阶重复的糖霜边线能延续蛋糕的层次。M_Cake 用底色和粗糙度控制表面，避免与水果的亮面混在一起。",
-        "id": "materials3"
+        "id": "materials4"
       },
       {
         "type": "heading",
         "text": "巧克力从管口落下，形状怎么做？",
         "level": 2,
-        "id": "materials4"
+        "id": "materials5"
       },
       {
         "type": "paragraph",
         "text": "我在 factory.py 的 spout 函数中沿下落方向生成一圈圈顶点。液柱环向分 48 段，纵向分 44 段。靠近管口的半径迅速收小，接近液面时再向外扩，形成落入接盘时的圆润边缘。",
-        "id": "materials5"
+        "id": "materials6"
       },
       {
         "type": "gallery",
@@ -369,23 +453,23 @@
             "caption": "材质预览 · 金属管件和巧克力分区"
           }
         ],
-        "id": "materials6"
+        "id": "materials7"
       },
       {
         "type": "paragraph",
         "text": "每个顶点同时写入 UV。横向坐标沿圆周展开，纵向取 1 − t，其中 t 从管口的 0 增加到接盘的 1。这样，材质可以沿液柱的长度移动亮带。",
-        "id": "materials7"
+        "id": "materials8"
       },
       {
         "type": "heading",
         "text": "让高光沿着液柱移动",
         "level": 2,
-        "id": "materials8"
+        "id": "materials9"
       },
       {
         "type": "paragraph",
         "text": "我在 M_CF_Pour 中把 UV、时间和速度参数组合起来，让光泽条带沿液柱移动。网格负责管口收紧和底部扩张，材质负责随时间变化的反光。右图是静帧，可以对照轮廓与高光的位置。",
-        "id": "materials9"
+        "id": "materials10"
       },
       {
         "type": "gallery",
@@ -399,23 +483,23 @@
             "caption": "工厂实景 · 管口下方的液柱"
           }
         ],
-        "id": "materials10"
+        "id": "materials11"
       },
       {
         "type": "paragraph",
         "text": "排查时可以先把速度设为零，观察亮带在接缝处是否连续，再恢复速度查看流向。若管口轮廓不对，回到建模脚本调整半径。若只有亮带倒流，优先检查纵向 UV 和时间偏移的符号。",
-        "id": "materials11"
+        "id": "materials12"
       },
       {
         "type": "heading",
         "text": "水果切面，怎样保留籽粒和果肉？",
         "level": 2,
-        "id": "materials12"
+        "id": "materials13"
       },
       {
         "type": "paragraph",
         "text": "水果关里，切面同时承担装饰和落脚提示。我用外侧深色果皮划出平台边缘，再让放射状的籽粒围绕浅色果心排列。从玩家视角看，边缘给出落点范围，中心提供方向参照。",
-        "id": "materials13"
+        "id": "materials14"
       },
       {
         "type": "gallery",
@@ -429,12 +513,42 @@
             "caption": "关卡近景 · 奇异果平台"
           }
         ],
-        "id": "materials14"
+        "id": "materials15"
       },
       {
         "type": "paragraph",
         "text": "与蛋糕材质相比，M_FruitGloss 还连接了镜面、金属和自发光输出。检查亮面时，要从实际跳跃视角确认高光有没有盖住籽粒，也要看粉色天空下的绿色外圈能否和背景分开。",
-        "id": "materials15"
+        "id": "materials16"
+      },
+      {
+        "type": "heading",
+        "text": "同一关里，哪些表面需要动态材质？",
+        "level": 2,
+        "id": "materials17"
+      },
+      {
+        "type": "paragraph",
+        "text": "塔身的形状主要靠轮廓和分层表达。检查时先把镜头拉远，看浅色台阶能否与云层分开，再回到玩家高度，检查入口处的深浅对比。",
+        "id": "materials18"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/01_Court.webp",
+            "caption": "糖果奇境 · 塔身与重复的糖霜边线"
+          },
+          {
+            "url": "/uploads/candy/02_Fountain.webp",
+            "caption": "巧克力工厂 · 喷泉的多股流体"
+          }
+        ],
+        "id": "materials19"
+      },
+      {
+        "type": "paragraph",
+        "text": "工厂的浇注口和喷泉共用 Pour 材质分区。调试前先区分液柱和接盘，前者沿长度移动，后者围绕落点扩散。可以分别冻结时间，对照静态反光与动态条带。",
+        "id": "materials20"
       }
     ],
     "links": [
@@ -456,6 +570,788 @@
     },
     "pinned": false,
     "order": 5,
-    "publishedAt": "2026-12-19T16:14:21.274Z"
+    "publishedAt": "2026-12-19T16:43:16.494Z"
+  },
+  {
+    "id": "43ed3b49-bd20-4a5f-93d9-ff6a03064700",
+    "title": "《糖果大逃亡》水果平台与果冻宫殿的程序化建模",
+    "category": "technical-art",
+    "projectType": "PCG 程序化生成",
+    "publishStatus": "published",
+    "status": "completed",
+    "summary": "把圆形平台拆成底座、切面和装饰。用 Blender Python 改变籽粒、分瓣和轮廓，再把同样的排布方法用于果冻宫殿。",
+    "stack": "Blender / Python / 参数化建模",
+    "tags": [
+      "Blender",
+      "Python",
+      "参数化建模"
+    ],
+    "cover": "/uploads/candy/03_Kiwi.webp",
+    "role": "独立开发",
+    "blocks": [
+      {
+        "type": "table",
+        "headers": [
+          "参数",
+          "间隔",
+          "结果"
+        ],
+        "rows": [
+          [
+            "圆周分瓣",
+            "36°",
+            "10 个柑橘分区"
+          ],
+          [
+            "奇异果籽",
+            "11.25°",
+            "32 个交替半径的点"
+          ],
+          [
+            "宫殿侧塔",
+            "60°",
+            "6 座高低交替的塔"
+          ]
+        ],
+        "id": "fruit0"
+      },
+      {
+        "type": "heading",
+        "text": "让不同水果共用一个平台底座",
+        "level": 2,
+        "id": "fruit1"
+      },
+      {
+        "type": "paragraph",
+        "text": "我把平台的外壁、夹层和顶面分开生成。slice3(k) 选取颜色组合，按同一圆心叠放半径为 3.52、3.42 和 3.19 的三层几何体。尺寸取自建模脚本。",
+        "id": "fruit2"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/03_Kiwi.webp",
+            "caption": "奇异果 · 中心与边缘的色差"
+          },
+          {
+            "url": "/uploads/candy/03_Bounce.webp",
+            "caption": "弹射台 · 双箭头标记功能"
+          }
+        ],
+        "id": "fruit3"
+      },
+      {
+        "type": "paragraph",
+        "text": "顶面比外壁小，边缘能露出一圈果皮。装饰沿圆周排布，保留中间区域。弹射台则在中心放入双箭头，玩家从斜上方也能辨认。",
+        "id": "fruit4"
+      },
+      {
+        "type": "heading",
+        "text": "32 颗籽怎样避免排成一条线？",
+        "level": 2,
+        "id": "fruit5"
+      },
+      {
+        "type": "paragraph",
+        "text": "奇异果分支每次转过 11.25°，用序号的奇偶性在 1.16 和 1.47 两个半径之间切换。每颗籽跟着角度旋转，内部的浅绿纹理由中心向外延伸。",
+        "id": "fruit6"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/03_Fruit.webp",
+            "caption": "玩家视角 · 水果与平台的尺度"
+          },
+          {
+            "url": "/uploads/candy/03_Jelly.webp",
+            "caption": "果冻近景 · 表面装饰与外轮廓"
+          }
+        ],
+        "id": "fruit7"
+      },
+      {
+        "type": "paragraph",
+        "text": "换成柑橘时，圆周改分 10 瓣，每瓣再生成 6 条细纹。调整密度时只改分瓣数量和角度步长，底座尺寸可以保持不动。",
+        "id": "fruit8"
+      },
+      {
+        "type": "heading",
+        "text": "从一座果冻塔到整组宫殿",
+        "level": 2,
+        "id": "fruit9"
+      },
+      {
+        "type": "paragraph",
+        "text": "mound 用八层截面控制宽底、收腰与顶部。crown 在半径 4 的圆周上每隔 60° 放一座塔，塔高在 3.48 和 4.48 之间交替。",
+        "id": "fruit10"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/FJ_Palace_Wire.webp",
+            "caption": "Blender · 检查塔体轮廓"
+          },
+          {
+            "url": "/uploads/candy/FJ_Palace_Material.webp",
+            "caption": "材质预览 · 同一形体的颜色变体"
+          }
+        ],
+        "id": "fruit11"
+      },
+      {
+        "type": "paragraph",
+        "text": "六座塔循环使用三种配色，顶部浆果跟随塔高一起移动。中央再叠两层塔体，绕上层放十朵花。改塔高时，塔顶装饰和主体需要同步检查。",
+        "id": "fruit12"
+      }
+    ],
+    "links": [
+      {
+        "label": "返回《糖果大逃亡》游戏作品",
+        "url": "/#/project/4"
+      }
+    ],
+    "attachments": [
+      {
+        "name": "《糖果大逃亡》水果平台与果冻宫殿的程序化建模.pdf",
+        "url": "/uploads/candy/fruit.pdf",
+        "type": "pdf"
+      }
+    ],
+    "screenshots": [],
+    "game": {
+      "enabled": false
+    },
+    "pinned": false,
+    "order": 6,
+    "publishedAt": "2026-12-19T16:43:17.801Z"
+  },
+  {
+    "id": "43ed3b49-bd20-4a5f-93d9-ff6a03064701",
+    "title": "《糖果大逃亡》三套主题 HUD 与实时交互反馈",
+    "category": "technical-art",
+    "projectType": "UI 技术美术",
+    "publishStatus": "published",
+    "status": "completed",
+    "summary": "三关共用一套任务逻辑。以工厂开关为例，拆解图集替换、目标计数、提示动画和暂停状态。",
+    "stack": "UE5 / UMG / C++ / 动效",
+    "tags": [
+      "UE5",
+      "UMG",
+      "C++",
+      "动效"
+    ],
+    "cover": "/uploads/candy/02_Unlocked.webp",
+    "role": "独立开发",
+    "blocks": [
+      {
+        "type": "table",
+        "headers": [
+          "反馈",
+          "时间",
+          "触发条件"
+        ],
+        "rows": [
+          [
+            "按键亮起",
+            "0.16 秒",
+            "按下或持续按住"
+          ],
+          [
+            "计数弹跳",
+            "0.36 秒",
+            "新计数大于旧值"
+          ],
+          [
+            "完成对勾",
+            "0.26 秒",
+            "首次满足当前目标"
+          ]
+        ],
+        "id": "hud0"
+      },
+      {
+        "type": "heading",
+        "text": "换场景，保留玩家找信息的位置",
+        "level": 2,
+        "id": "hud1"
+      },
+      {
+        "type": "paragraph",
+        "text": "我将标题、目标、计时、计数、暂停、通知和操作栏挂在同一个画布下。关卡切换时按主题读取贴图，计时仍在顶部中央，任务和计数分居两侧。",
+        "id": "hud2"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/01_Atlas.webp",
+            "caption": "糖果奇境 · 糖果、检查点与按键"
+          },
+          {
+            "url": "/uploads/candy/02_Atlas.webp",
+            "caption": "巧克力工厂 · 齿轮、开关与金属边框"
+          }
+        ],
+        "id": "hud3"
+      },
+      {
+        "type": "paragraph",
+        "text": "工厂里玩家要靠近装置按 E。除了把糖果换成开关图标，我也把目标文本改成操作提示，避免玩家只从装置旁经过。",
+        "id": "hud4"
+      },
+      {
+        "type": "heading",
+        "text": "一次交互如何更新两处计数？",
+        "level": 2,
+        "id": "hud5"
+      },
+      {
+        "type": "paragraph",
+        "text": "界面读取 Count 和 GetGoalRequired()。计数或完成状态发生变化后，先生成一份进度文本，再把它同时写入右上角计数和左侧任务栏。目标数为零时隐藏计数器。",
+        "id": "hud6"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/Binding.webp",
+            "caption": "C++ 节选 · 读取计数与目标要求"
+          },
+          {
+            "url": "/uploads/candy/02_ControlSwitch_3334.webp",
+            "caption": "工厂实机 · 激活第一台装置后"
+          }
+        ],
+        "id": "hud7"
+      },
+      {
+        "type": "paragraph",
+        "text": "第一次显示只填入初值。已有记录且新计数更大时，才把 Ping 归零。完成条件第一次成立会重置 CheckAge，避免对勾每帧从头播放。",
+        "id": "hud8"
+      },
+      {
+        "type": "heading",
+        "text": "把短促的反馈和持续的提示分开",
+        "level": 2,
+        "id": "hud9"
+      },
+      {
+        "type": "paragraph",
+        "text": "计数器用半个正弦周期完成一次弹跳。0.18 秒时达到基准尺寸的 113%，0.36 秒时回到原尺寸。完成对勾用另一条 0.26 秒的计时。",
+        "id": "hud10"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/Animation.webp",
+            "caption": "C++ 节选 · 缩放与淡出计算"
+          },
+          {
+            "url": "/uploads/candy/01_Pause.webp",
+            "caption": "暂停画面 · 提示持续可见"
+          }
+        ],
+        "id": "hud11"
+      },
+      {
+        "type": "paragraph",
+        "text": "普通通知用 0.22 秒进入，在 2.12 秒结束前的 0.26 秒淡出。暂停时把淡出系数固定为 1，让玩家回来后仍能看到当前状态。",
+        "id": "hud12"
+      }
+    ],
+    "links": [
+      {
+        "label": "返回《糖果大逃亡》游戏作品",
+        "url": "/#/project/4"
+      }
+    ],
+    "attachments": [
+      {
+        "name": "《糖果大逃亡》三套主题 HUD 与实时交互反馈.pdf",
+        "url": "/uploads/candy/hud.pdf",
+        "type": "pdf"
+      }
+    ],
+    "screenshots": [],
+    "game": {
+      "enabled": false
+    },
+    "pinned": false,
+    "order": 7,
+    "publishedAt": "2026-12-19T16:43:19.185Z"
+  },
+  {
+    "id": "43ed3b49-bd20-4a5f-93d9-ff6a03064702",
+    "title": "《糖果大逃亡》三关自动通关与逐帧日志分析",
+    "category": "engineering",
+    "projectType": "自动化测试",
+    "publishStatus": "published",
+    "status": "completed",
+    "summary": "核对 5,231 条自动输入记录，追踪九次目标计数、两次切图和最终完成标记。逐帧定位两处缺失记录。",
+    "stack": "UE5 / C++ / 自动化测试 / 日志分析",
+    "tags": [
+      "UE5",
+      "C++",
+      "自动化测试",
+      "日志分析"
+    ],
+    "cover": "/uploads/candy/03_Victory.webp",
+    "role": "独立开发",
+    "blocks": [
+      {
+        "type": "table",
+        "headers": [
+          "关卡",
+          "记录行数",
+          "三次计数增加的全局帧号",
+          "末条关卡计时"
+        ],
+        "rows": [
+          [
+            "糖果奇境",
+            "1,684",
+            "383 / 925 / 1508",
+            "70.125 s"
+          ],
+          [
+            "巧克力工厂",
+            "1,795",
+            "3332 / 3380 / 3429",
+            "74.792 s"
+          ],
+          [
+            "水果果冻秘境",
+            "1,752",
+            "3557 / 4322 / 5116",
+            "70.292 s"
+          ]
+        ],
+        "id": "trace0"
+      },
+      {
+        "type": "heading",
+        "text": "用路线点驱动角色，不直接改坐标",
+        "level": 2,
+        "id": "trace1"
+      },
+      {
+        "type": "paragraph",
+        "text": "测试逻辑按地图名加载路线点，根据角色到目标的距离控制移动、跳跃和滑铲。抵达接收半径后换下一个点。关卡动线图帮助理解路径，实际输入读取独立的路线文件。",
+        "id": "trace2"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/01_Route.webp",
+            "caption": "第一关 · 关卡动线示意"
+          },
+          {
+            "url": "/uploads/candy/01_DoubleJump.webp",
+            "caption": "运行画面 · 空中调整落点"
+          }
+        ],
+        "id": "trace3"
+      },
+      {
+        "type": "paragraph",
+        "text": "第一次跳跃后记录按下帧，达到指定帧差且仍在空中才补第二跳。每帧记录坐标、垂直速度、落地标记、跳跃次数和关卡进度。该逻辑受 WITH_EDITOR 限制。",
+        "id": "trace4"
+      },
+      {
+        "type": "heading",
+        "text": "同一座控制台，比较相隔 13 帧的记录",
+        "level": 2,
+        "id": "trace5"
+      },
+      {
+        "type": "paragraph",
+        "text": "两张图对应的路线索引均为 53。逐行回查，第一条 Count 为 1 的记录出现在第 3332 帧，关卡计时 68.625 秒。截图只能框定区间，日志能把变化定位到具体记录。",
+        "id": "trace6"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/02_ControlSwitch_3321.webp",
+            "caption": "第 3321 帧 · 68.167 秒，计数 0"
+          },
+          {
+            "url": "/uploads/candy/02_ControlSwitch_3334.webp",
+            "caption": "第 3334 帧 · 68.709 秒，计数 1"
+          }
+        ],
+        "id": "trace7"
+      },
+      {
+        "type": "paragraph",
+        "text": "另外两次计数增加在第 3380 和 3429 帧。第 3481 帧进入水果关，计数从零重新开始。用地图名和全局帧号一起定位，可以避免把切关误判成进度丢失。",
+        "id": "trace8"
+      },
+      {
+        "type": "heading",
+        "text": "完成了三关，日志是否连续？",
+        "level": 2,
+        "id": "trace9"
+      },
+      {
+        "type": "paragraph",
+        "text": "第 5168 帧首次记录 Finished = 1，第三关计时 70.292 秒。三关记录中的 Falls 均为零。这说明这条输入路线能走通，不能据此判断玩家首次通关率。",
+        "id": "trace10"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/03_Fruit.webp",
+            "caption": "第三关 · 收集水果"
+          },
+          {
+            "url": "/uploads/candy/03_Victory.webp",
+            "caption": "终点 · 完成状态"
+          }
+        ],
+        "id": "trace11"
+      },
+      {
+        "type": "paragraph",
+        "text": "帧号从 1 到 5233，缺 2950 与 4181。第一个缺口恰好夹在空中与接地之间，只能确定落地发生在区间内。第二个缺口前后仍在上升。统计保留缺口，不补造样本。",
+        "id": "trace12"
+      }
+    ],
+    "links": [
+      {
+        "label": "返回《糖果大逃亡》游戏作品",
+        "url": "/#/project/4"
+      }
+    ],
+    "attachments": [
+      {
+        "name": "《糖果大逃亡》三关自动通关与逐帧日志分析.pdf",
+        "url": "/uploads/candy/trace.pdf",
+        "type": "pdf"
+      }
+    ],
+    "screenshots": [],
+    "game": {
+      "enabled": false
+    },
+    "pinned": false,
+    "order": 8,
+    "publishedAt": "2026-12-19T16:43:20.749Z"
+  },
+  {
+    "id": "43ed3b49-bd20-4a5f-93d9-ff6a03064703",
+    "title": "《糖果大逃亡》检查点重生与出口锁定回归检查",
+    "category": "engineering",
+    "projectType": "功能回归",
+    "publishStatus": "published",
+    "status": "completed",
+    "summary": "同一关卡分别检查重生位置、任务保留、重复交互与出口解锁。将已有实机画面与需要补测的边界条件分开。",
+    "stack": "UE5 / 功能回归 / 状态管理",
+    "tags": [
+      "UE5",
+      "功能回归",
+      "状态管理"
+    ],
+    "cover": "/uploads/candy/02_Checkpoint.webp",
+    "role": "独立开发",
+    "blocks": [
+      {
+        "type": "table",
+        "headers": [
+          "待测操作",
+          "预期计数",
+          "额外检查"
+        ],
+        "rows": [
+          [
+            "激活一次再重复按 E",
+            "1 / 3",
+            "不重复播放成功反馈"
+          ],
+          [
+            "激活两次后重生",
+            "2 / 3",
+            "出生朝向与速度"
+          ],
+          [
+            "激活三次后进入出口",
+            "3 / 3",
+            "进入下一关"
+          ]
+        ],
+        "id": "recovery0"
+      },
+      {
+        "type": "heading",
+        "text": "碰到机关后，哪些状态应该清除？",
+        "level": 2,
+        "id": "recovery1"
+      },
+      {
+        "type": "paragraph",
+        "text": "检查点把复活位置设在自身原点上方 110 厘米，同时记录初始朝向。重生时先清除滑铲、蹲伏、移动基底和速度，再恢复位置与视角。",
+        "id": "recovery2"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/Checkpoint.webp",
+            "caption": "代码节选 · 记录复活点与拾取状态"
+          },
+          {
+            "url": "/uploads/candy/02_Respawn_PIE.webp",
+            "caption": "编辑器运行 · 工厂重生场景"
+          }
+        ],
+        "id": "recovery3"
+      },
+      {
+        "type": "paragraph",
+        "text": "Respawn 增加 Falls，没有清零 Count。建议在激活一个开关后主动触碰压机，逐项核对计数仍为 1、角色没有继承传送带速度、镜头朝向正确。",
+        "id": "recovery4"
+      },
+      {
+        "type": "heading",
+        "text": "未完成任务时，出口必须保持关闭",
+        "level": 2,
+        "id": "recovery5"
+      },
+      {
+        "type": "paragraph",
+        "text": "出口比较当前计数和自身的 Required。数量不足时显示锁定提示并提前返回。目标满足后，前两关切换地图，最后一关设置 Finished。",
+        "id": "recovery6"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/02_Locked_PIE.webp",
+            "caption": "编辑器运行 · 未满足出口条件"
+          },
+          {
+            "url": "/uploads/candy/02_Unlocked.webp",
+            "caption": "运行画面 · 工厂目标已集齐"
+          }
+        ],
+        "id": "recovery7"
+      },
+      {
+        "type": "paragraph",
+        "text": "回归检查应覆盖 2/3 和 3/3 两侧。先漏一个开关走到出口，再返回补齐并重新进门。两张图记录的是不同状态，不能当成一次连续复测。",
+        "id": "recovery8"
+      },
+      {
+        "type": "heading",
+        "text": "长按或反复交互会不会多算？",
+        "level": 2,
+        "id": "recovery9"
+      },
+      {
+        "type": "paragraph",
+        "text": "开关只接受距离小于 295 厘米且未使用的交互。成功后先写入 Used，再隐藏模型并增加计数。控制器随后记录交互时间，触发角色动作。",
+        "id": "recovery10"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/Switch.webp",
+            "caption": "交互逻辑 · 距离与 Used 条件"
+          },
+          {
+            "url": "/uploads/candy/02_Switch.webp",
+            "caption": "实机 · 控制台附近的操作位置"
+          }
+        ],
+        "id": "recovery11"
+      },
+      {
+        "type": "paragraph",
+        "text": "建议用同一开关分别测试 294、295、296 厘米。只有第一种距离应成功。再在范围内重复按 E，计数应保持不变。这里列的是源码推导的预期值。",
+        "id": "recovery12"
+      }
+    ],
+    "links": [
+      {
+        "label": "返回《糖果大逃亡》游戏作品",
+        "url": "/#/project/4"
+      }
+    ],
+    "attachments": [
+      {
+        "name": "《糖果大逃亡》检查点重生与出口锁定回归检查.pdf",
+        "url": "/uploads/candy/recovery.pdf",
+        "type": "pdf"
+      }
+    ],
+    "screenshots": [],
+    "game": {
+      "enabled": false
+    },
+    "pinned": false,
+    "order": 9,
+    "publishedAt": "2026-12-19T16:43:22.202Z"
+  },
+  {
+    "id": "43ed3b49-bd20-4a5f-93d9-ff6a03064704",
+    "title": "《糖果大逃亡》Windows 打包体积与交付检查",
+    "category": "engineering",
+    "projectType": "构建与交付",
+    "publishStatus": "published",
+    "status": "completed",
+    "summary": "盘点 Win64 目录里的 59 个文件，区分启动器、游戏主程序和资源容器，给出下一轮构建可以复查的体积基线。",
+    "stack": "Win64 / UE5 / 打包检查 / 体积分析",
+    "tags": [
+      "Win64",
+      "UE5",
+      "打包检查",
+      "体积分析"
+    ],
+    "cover": "/uploads/candy/02_Win64.webp",
+    "role": "独立开发",
+    "blocks": [
+      {
+        "type": "table",
+        "headers": [
+          "文件或分组",
+          "字节数",
+          "目录占比"
+        ],
+        "rows": [
+          [
+            "candy-Windows.ucas",
+            "401,371,760",
+            "48.95%"
+          ],
+          [
+            "Win64 主程序",
+            "302,369,792",
+            "36.87%"
+          ],
+          [
+            "其余 57 个文件",
+            "116,283,685",
+            "14.18%"
+          ]
+        ],
+        "id": "build0"
+      },
+      {
+        "type": "heading",
+        "text": "两份同名程序，启动时该看哪一个？",
+        "level": 2,
+        "id": "build1"
+      },
+      {
+        "type": "paragraph",
+        "text": "根目录的 candy.exe 是 164,864 字节的启动器。真正的游戏程序位于 candy/Binaries/Win64，大小约 288.36 MiB。只复制根目录程序无法带走资源和依赖。",
+        "id": "build2"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/00_Win64.webp",
+            "caption": "Win64 留档 · 主菜单地图"
+          },
+          {
+            "url": "/uploads/candy/01_Win64.webp",
+            "caption": "Win64 留档 · 糖果奇境"
+          }
+        ],
+        "id": "build3"
+      },
+      {
+        "type": "paragraph",
+        "text": "交付前要单独核对默认地图。资料里的主菜单使用模板角色，演示包说明则从第一关开始。并列截图用于识别这两个场景，不代表启动时会依次出现。",
+        "id": "build4"
+      },
+      {
+        "type": "heading",
+        "text": "下一轮先检查哪两项？",
+        "level": 2,
+        "id": "build5"
+      },
+      {
+        "type": "paragraph",
+        "text": "本次按文件实际字节相加，59 个文件共 820,025,237 字节，约 782.04 MiB。最大的资源容器和主程序合计约占 85.8%。这是目录体积，不是压缩下载大小。",
+        "id": "build6"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/02_Win64.webp",
+            "caption": "Win64 留档 · 巧克力工厂"
+          },
+          {
+            "url": "/uploads/candy/03_Win64.webp",
+            "caption": "Win64 留档 · 水果果冻秘境"
+          }
+        ],
+        "id": "build7"
+      },
+      {
+        "type": "paragraph",
+        "text": "下一轮构建先对照资源清单排查多余引用，再比较相同配置下主程序的变化。容器大小不能说明某张贴图占用了多少空间，也不能推算帧率。",
+        "id": "build8"
+      },
+      {
+        "type": "heading",
+        "text": "保留原包，单独检查交付副本",
+        "level": 2,
+        "id": "build9"
+      },
+      {
+        "type": "paragraph",
+        "text": "当前目录含 11 份 CrashReportClient.ini 和一份 GameUserSettings.ini。配置文件数量不能当作崩溃次数。交付时应从干净目录重新生成副本，避免把本机运行状态带给下一位试玩者。",
+        "id": "build10"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/candy/01_Checkpoint.webp",
+            "caption": "功能抽查点 · 检查点激活"
+          },
+          {
+            "url": "/uploads/candy/03_Victory.webp",
+            "caption": "功能抽查点 · 第三关结束"
+          }
+        ],
+        "id": "build11"
+      },
+      {
+        "type": "paragraph",
+        "text": "待复测顺序为冷启动、首次跳跃、激活检查点、故意跌落、连续切关、终点返回。逐项记录构建号和画面，再比较前后体积。现有截图只作检查位置参考。",
+        "id": "build12"
+      }
+    ],
+    "links": [
+      {
+        "label": "返回《糖果大逃亡》游戏作品",
+        "url": "/#/project/4"
+      }
+    ],
+    "attachments": [
+      {
+        "name": "《糖果大逃亡》Windows 打包体积与交付检查.pdf",
+        "url": "/uploads/candy/build.pdf",
+        "type": "pdf"
+      }
+    ],
+    "screenshots": [],
+    "game": {
+      "enabled": false
+    },
+    "pinned": false,
+    "order": 10,
+    "publishedAt": "2026-12-19T16:43:23.590Z"
   }
 ]

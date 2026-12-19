@@ -15,3 +15,5 @@ export const statuses = {
 };
 
 export const technicalArtTags = ["Shader 材质", "PCG 程序化生成", "实时特效", "渲染技术", "美术工具", "场景技术"];
+
+export const technicalArtTypes = [...technicalArtTags, "角色绑定与动画", "UI 技术美术"];

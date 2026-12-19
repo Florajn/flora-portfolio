@@ -91,13 +91,13 @@ test("公开接口返回已发布内容，包括《烽火邮局》", async () =>
   const projects = await request("/api/projects");
   assert.equal(projects.status, 200);
   assert.equal(projects.json.success, true);
-  assert.deepEqual(projects.json.data.map(item => item.id).sort(), [1, 2, 3]);
+  assert.deepEqual(projects.json.data.map(item => item.id).sort(), [1, 2, 3, 4]);
   assert.equal(projects.json.data.find(item => item.id === 2).title, "烽火邮局");
   assert.equal((await request("/api/projects/2")).json.data.title, "烽火邮局");
-  assert.equal((await request("/api/projects?includeDrafts=1")).json.data.length, 3);
+  assert.equal((await request("/api/projects?includeDrafts=1")).json.data.length, 4);
 
   const articles = await request("/api/design-articles");
-  assert.equal(articles.json.data.length, 7);
+  assert.equal(articles.json.data.length, 8);
   assert.equal((await request("/api/profile")).json.data.name, "傅秀叶");
 });
 
@@ -462,4 +462,16 @@ test("文档附件同时提供预览与下载入口", async () => {
   assert.match(block, />下载</);
 
   assert.equal(renderAttachmentList([{ name: "无地址", url: "" }]), "");
+});
+
+test("TA 项目允许暂存，发布前必须选择有效主分类", async () => {
+  const { normalizeContent } = await import("../server/validate.mjs");
+  const data = { title: "角色动画", category: "technical-art", status: "completed", summary: "步态同步" };
+  const submit = status => normalizeContent("development", { data, status });
+  assert.equal(submit("draft").status, "draft");
+  assert.throws(() => submit("published"), /TA 主分类/);
+  data.projectType = "UE5";
+  assert.throws(() => submit("published"), /TA 主分类/);
+  data.projectType = "角色绑定与动画";
+  assert.equal(submit("published").data.projectType, data.projectType);
 });

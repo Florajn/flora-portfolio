@@ -1,3 +1,4 @@
+import { technicalArtTypes } from "../game-development-taxonomy.js";
 import { BLOCK_TYPES, safeUrl, uid } from "../shared/blocks.js";
 
 export const DESIGN_CATEGORIES = ["concept", "breakdown", "research", "note"];
@@ -294,6 +295,9 @@ export function normalizeContent(kind, input, existing = null) {
   if (kind !== "project") assertNoBannedContent(data);
 
   const status = CONTENT_STATUSES.includes(input.status) ? input.status : existing?.status || "draft";
+  if (kind === "development" && data.category === "technical-art" && status === "published" && !technicalArtTypes.includes(data.projectType)) {
+    fail("请选择 TA 主分类。");
+  }
   const pinned = typeof input.pinned === "boolean" ? input.pinned : Boolean(existing?.pinned);
   const sortOrder = int(input.sortOrder ?? input.order, existing?.sortOrder ?? 0, 0, 1e6);
   const category = kind === "project" ? data.category : data.category;

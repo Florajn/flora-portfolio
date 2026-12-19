@@ -31,6 +31,11 @@ const categoryArt = {
   "technical-art": "/images/game-development/technical-art.svg",
 };
 
+function projectCategoryLabel(project) {
+  const label = publicCategories[categoryGroup(project.category)];
+  return project.category === "technical-art" && project.projectType ? label + " · " + project.projectType : label;
+}
+
 function projectTags(project) {
   return Array.isArray(project?.tags) ? project.tags.filter(Boolean) : [];
 }
@@ -104,6 +109,7 @@ async function getContent(id, signal) {
       status: project.status,
       cover: project.cover,
       pinned: Boolean(project.pinned),
+      projectType: project.projectType || "",
       tags: Array.isArray(project.tags) ? project.tags : [],
       game: project.game,
     })),
@@ -144,7 +150,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
       h("div", { className: "dev-card-media" }, project.cover ? picture(project.cover, "", { width: 640, height: 360, sizes: gridImageSizes }) :
         h("span", { className: "dev-card-placeholder", "aria-hidden": "true" }, "</>")),
       h("div", { className: "dev-card-body" },
-        h("div", { className: "dev-card-meta" }, h("span", null, publicCategories[categoryGroup(project.category)]), badge(project)),
+        h("div", { className: "dev-card-meta" }, h("span", null, projectCategoryLabel(project)), badge(project)),
         h("h2", null, project.title),
         h("p", null, project.summary),
         projectTags(project).length > 0 && h("ul", { className: "dev-card-tech" },
@@ -161,7 +167,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
           h("span", { className: "dev-card-placeholder", "aria-hidden": "true" }, "</>"),
         game.enabled && h("span", { className: "dev-card-play-tag" }, "PLAYABLE")),
       h("div", { className: "dev-card-body" },
-        h("div", { className: "dev-card-meta" }, h("span", null, publicCategories[categoryGroup(project.category)]), badge(project)),
+        h("div", { className: "dev-card-meta" }, h("span", null, projectCategoryLabel(project)), badge(project)),
         h("h2", null, h(Link, { to: detailUrl }, project.title)),
         h("p", null, project.summary),
         h("div", { className: "dev-card-specs" },
@@ -229,7 +235,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
     const canPlay = playable(project);
     return h("article", { className: "dev-wrap dev-detail" },
       h("header", null,
-        h("div", { className: "dev-card-meta" }, h("span", null, publicCategories[categoryGroup(project.category)]), badge(project)),
+        h("div", { className: "dev-card-meta" }, h("span", null, projectCategoryLabel(project)), badge(project)),
         h("h1", null, project.title),
         h("p", { className: "dev-summary" }, project.summary),
         project.stack && h("p", { className: "dev-stack" }, "技术栈 · " + project.stack),

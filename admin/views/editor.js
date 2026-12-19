@@ -25,7 +25,7 @@ import {
   textareaField,
   toggleField,
 } from "../fields.js";
-import { technicalArtTags } from "../../game-development-taxonomy.js";
+import { technicalArtTags, technicalArtTypes } from "../../game-development-taxonomy.js?v=direction1";
 import { blocksEditor } from "../blocks.js";
 import { blocksToMarkdown, renderAttachmentList, renderBlocks, renderMarkdown } from "/shared/blocks.js";
 
@@ -278,6 +278,11 @@ export async function renderEditor(container, { kind, id, defaultCategory = "", 
 
   async function save({ silent = false, label = "保存草稿" } = {}) {
     if (saving) return false;
+    if (kind === "development" && item.category === "technical-art" &&
+        (item.status === "published" || label === "发布") && !technicalArtTypes.includes(item.data.projectType)) {
+      if (!silent) toast("请先选择 TA 主分类。", "error");
+      return false;
+    }
     if (!String(item.data.title || "").trim()) {
       if (!silent) toast("请先填写标题。", "error");
       return false;
@@ -564,6 +569,7 @@ export async function renderEditor(container, { kind, id, defaultCategory = "", 
           item.category = value;
           item.data.category = value;
           touch();
+          if (kind === "development") render();
         }),
         el("div", { class: "cms-grid-3" },
           selectField("状态", item.status, STATUS_OPTIONS, value => {
@@ -579,11 +585,17 @@ export async function renderEditor(container, { kind, id, defaultCategory = "", 
     if (kind === "development") {
       main.append(
         section("项目信息", [
+          ...(item.category === "technical-art" ? [
+            selectField("TA 主分类（发布必选）", item.data.projectType || "", [
+              { value: "", label: "请选择技术方向" },
+              ...technicalArtTypes.map(value => ({ value, label: value })),
+            ], value => { item.data.projectType = value; touch(); }, { hint: "选择一项，显示在卡片和详情页。其他技术可在作品标签中多选。" }),
+          ] : []),
           selectField("开发状态", item.data.status, taxonomy.developmentStatuses, value => { item.data.status = value; touch(); }),
           textareaField("项目简介", item.data.summary, value => { item.data.summary = value; touch(); }, { rows: 3, hint: "列表卡片与详情页摘要，最多 360 字" }),
           textField("技术栈", item.data.stack, value => { item.data.stack = value; touch(); }, { hint: "例如：Unity · C# · Blender" }),
           textField("技术工具", item.data.tools, value => { item.data.tools = value; touch(); }, { hint: "AI 美术工作流页面可填写 GPT / Codex / ComfyUI 等" }),
-          tagChoiceField("作品标签", item.data.tags, technicalArtTags, value => { item.data.tags = value; touch(); }, { hint: "点击选择要显示在作品卡片上的技术标签，可多选" }),
+          tagChoiceField("作品标签", item.data.tags, [...new Set([...technicalArtTags, ...(Array.isArray(item.data.tags) ? item.data.tags : [])])], value => { item.data.tags = value; touch(); }, { hint: "点击选择要显示在作品卡片上的技术标签，可多选" }),
         ]),
         section("封面与媒体", [
           mediaField("封面图", item.data.cover, value => { item.data.cover = value; touch(); }),
