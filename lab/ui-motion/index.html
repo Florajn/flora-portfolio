@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101113" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>EXP-037 · 游戏 UI 动效实验室 — FLORA LAB</title>
+    <link rel="stylesheet" href="./lab.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <a href="/#/development?category=prototype" title="返回可玩技术原型" class="brand"
+          ><svg width="31" height="32" viewBox="0 0 31 32" fill="currentColor">
+            <path d="M8 2H31L27 9H4ZM3 13H23L19 20H0ZM0 24H13L9.5 30H0Z" /></svg
+          ><b>FLORA</b></a
+        >
+        <div class="project"><strong>UI MOTION LAB</strong><span>EXP-037</span></div>
+        <div id="transport" class="inline"></div>
+        <div id="files" class="inline"></div>
+      </header>
+      <aside id="library">
+        <nav id="libraryTabs"></nav>
+        <div id="searchbar"></div>
+        <div id="cases"></div>
+        <section id="objects"></section>
+      </aside>
+      <main>
+        <div class="bar" id="previewTools"></div>
+        <div id="viewport">
+          <canvas id="stage" aria-label="实时动画预览"></canvas>
+          <div class="hud">
+            <div id="live"><i></i> LIVE</div>
+            <div id="resolution"></div>
+            <div id="modes" class="inline"></div>
+            <div id="assist" class="inline"></div>
+            <div class="ticks"></div>
+          </div>
+          <button id="trigger" data-act="trigger"></button>
+        </div>
+      </main>
+      <aside id="inspector">
+        <nav id="tabs"></nav>
+        <div id="fields"></div>
+      </aside>
+      <section id="bottom">
+        <div class="bar" id="timeTools"></div>
+        <div id="timeline"></div>
+      </section>
+      <footer id="stats"></footer>
+    </div>
+    <input id="file" type="file" accept=".json,application/json" hidden />
+    <dialog id="popup"></dialog>
+    <output id="toast" hidden role="status"></output>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
