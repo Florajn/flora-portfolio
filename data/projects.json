@@ -935,15 +935,9 @@
         "title": "关卡设计",
         "text": "糖果奇境和巧克力工厂各有 64 个落点。把两张动线图对齐，从起点到出口，十个主要节点的平面走向与高度几乎完全重合。换掉机关和目标，玩家需要留意的事情就变了。",
         "images": [
-          {
-            "url": "/uploads/candy/01_Route.webp"
-          },
-          {
-            "url": "/uploads/candy/02_Route.webp"
-          },
-          {
-            "url": "/uploads/candy/03_Route.webp"
-          }
+          "/uploads/candy/01_Route.webp",
+          "/uploads/candy/02_Route.webp",
+          "/uploads/candy/03_Route.webp"
         ],
         "docs": [
           {
