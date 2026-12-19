@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>body{margin:0}canvas{width:100vw;height:100vh;display:block}p{position:fixed;top:0;left:1em;background:#222;color:white}</style>
+<canvas></canvas><p>失落山谷 / WASD · Shift · E</p><script type=module>
+import {createView} from './engine.js'
+import * as W from './world.js'
+const view=createView(document.querySelector("canvas"),true),p=W.spawn(),keys=new Set();
+addEventListener("keydown",e=>{keys.add(e.code);if(e.code==="Space")W.jump(p);if(e.code==="KeyE"&&W.interaction(p)==='tower')document.querySelector("p").textContent="观测塔已激活"})
+addEventListener("keyup",e=>keys.delete(e.code))
+addEventListener("mousemove",e=>{if(e.buttons)p.yaw+=e.movementX*.005})
+let last=0
+function loop(t){
+ let dt=Math.min(.1,(t-last)/1000);last=t;
+ for(let rest=dt;rest>0;rest-=.016)W.move(p,keys,Math.min(.016,rest));
+ view.update(p,dt,t/1000);requestAnimationFrame(loop);
+}
+loop(0)
+</script></html>
