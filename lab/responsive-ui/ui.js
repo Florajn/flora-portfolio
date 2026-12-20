@@ -140,7 +140,7 @@ export function ratio(w, h) {
 }
 export function header(s) {
   $('header').innerHTML =
-    '<a href="/#/development?category=prototype" class="brand" title="返回可玩技术原型"><img width="29" src="../extraction/mark.svg" alt=""><h1>FLORALAB</h1></a><nav>' +
+    '<a href="/#/development?category=prototype" class="brand" title="返回可玩技术原型"><img width="29" src="../extraction/mark.svg" alt=""><h1>FLORALAB<span class="lab-subject"><span>｜</span>游戏 UI 多分辨率适配实验室</span></h1></a><nav>' +
     ['编辑', '纯净预览', '多屏对照']
       .map((t, i) => tab('view:' + i, ['mouse-pointer-2', 'play', 'columns-3'][i], t, s.view === i))
       .join('') +

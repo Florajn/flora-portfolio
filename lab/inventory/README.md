@@ -1,4 +1,4 @@
-# FLORALAB
+# FLORALAB｜通用背包与装备系统实验室
 
 项目沿用 FLORA 的原生 ES 模块和 Node.js 测试框架。网站运行时不需要新增 npm 依赖。作品集注册在根目录 game-development.js 的 localLabs 中，入口为 /lab/inventory/。从网站根目录运行 npm start，再打开本地服务的该路径。
 

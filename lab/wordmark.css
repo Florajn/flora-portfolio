@@ -1,0 +1,28 @@
+/* Keep the brand and subject together when there is room for one line. */
+header h1 .lab-subject {
+  font: 600 15px/1.35 "Segoe UI", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: inherit;
+  vertical-align: middle;
+}
+.lab-subject > span {
+  margin-inline: 6px;
+  opacity: .45;
+}
+@media (max-width: 1140px) {
+  header h1 .lab-subject {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .lab-subject > span {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  header h1 .lab-subject {
+    font-size: 10px;
+  }
+}

@@ -2,7 +2,7 @@ export const responsiveUILab = {
   id: '9e5a07ec-1b42-41e8-8da3-460e5ba96036',
   category: 'prototype',
   status: 'experiment',
-  title: 'FLORALAB',
+  title: 'FLORALAB｜游戏 UI 多分辨率适配实验室',
   cover: '/lab/responsive-ui/cover.webp',
   summary:
     '在四套原创游戏界面中拖动控件，调整锚点与安全区域。并排比较三种适配模式，用 13 种屏幕尺寸检查布局问题。',

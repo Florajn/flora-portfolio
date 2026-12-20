@@ -2,7 +2,7 @@ export const inventoryProject = {
   id: 'ae8f17c5-ae8b-4fdc-b81a-6c2158100038',
   category: 'prototype',
   status: 'experiment',
-  title: 'FLORALAB',
+  title: 'FLORALAB｜通用背包与装备系统实验室',
   cover: '/lab/inventory/cover.webp',
   summary:
     '从 48 种物资中选择装备，整理背包，管理网格、负重与补给，在三套规则间切换并观察物品的完整生命周期。',

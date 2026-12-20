@@ -145,6 +145,7 @@
   letter-spacing: .08em;
 }
 .dev-card--prototype .dev-card-body { gap: .45rem; }
+.dev-card--prototype h2 { word-break: keep-all; }
 .dev-card--prototype h2 a { color: inherit; text-decoration: none; }
 .dev-card--prototype h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .dev-card-specs { display: flex; flex-direction: column; gap: .15rem; font-size: .72rem; color: #5c665b; }

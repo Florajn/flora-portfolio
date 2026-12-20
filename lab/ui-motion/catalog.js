@@ -32,7 +32,7 @@ export const motionProject = {
   id: '6746ea4c-5ea9-448d-ab8e-80b4326f7037',
   category: 'prototype',
   status: 'experiment',
-  title: 'FLORALAB',
+  title: 'FLORALAB｜游戏 UI 动效实验室',
   cover: '/lab/ui-motion/cover.webp',
   summary:
     '在按钮反馈、战斗结算等十二个 UI 动效案例中拖动关键帧、调整缓动与粒子，比较同一操作的反馈节奏和性能。',

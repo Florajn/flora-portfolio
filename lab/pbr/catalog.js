@@ -2,7 +2,7 @@ export const pbrProject = {
   id: "b70d9e11-245a-4052-a383-743feebb4010",
   category: "prototype",
   status: "experiment",
-  title: "FLORALAB",
+  title: "FLORALAB｜PBR 实时材质实验室",
   cover: "/lab/pbr/cover.webp",
   summary: "实时编辑氧化铜、拉丝金属与玻璃等 12 种 PBR 材质，在同一光照下分屏检查贴图、反射和几何细节。",
   tags: ["技术美术", "PBR", "GLSL"],

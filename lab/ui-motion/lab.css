@@ -1316,7 +1316,7 @@ td {
     gap: 6px;
   }
 }
-@media (max-width: 595px) {
+@media (max-width: 648px) {
   #app {
     grid-template-rows: 85px 357px 245px auto auto auto;
     grid-template-columns: 100%;
@@ -1338,10 +1338,10 @@ td {
     top: 44px;
     left: 50%;
     transform: translateX(-50%);
-    gap: 4px;
+    gap: 3px;
   }
   header {
-    padding: 0 9px 41px;
+    padding: 0 min(2vw, 9px) 41px;
   }
   #cases {
     display: grid;

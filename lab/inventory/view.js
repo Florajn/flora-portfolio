@@ -82,7 +82,7 @@ const times = (t) => new Date(t).toLocaleTimeString('zh-CN', { hour12: false });
 export function top(s, u) {
   const count = list(s, 'overflow').length;
   return `<header><div class="wrap">
- <a class="logo" href="/#/development?category=prototype" title="返回可玩技术原型"><svg viewBox="0 0 36 32" width="33"><path fill="currentColor" d="M0 29 16 2h18l-4 7H20L8 29zm12 0 9-16h10l-4 7h-3l-5 9z"/></svg><h1>FLORALAB</h1></a>
+ <a class="logo" href="/#/development?category=prototype" title="返回可玩技术原型"><svg viewBox="0 0 36 32" width="33"><path fill="currentColor" d="M0 29 16 2h18l-4 7H20L8 29zm12 0 9-16h10l-4 7h-3l-5 9z"/></svg><h1>FLORALAB<span class="lab-subject"><span>｜</span>通用背包与装备系统实验室</span></h1></a>
  <div class="flex controls">${select('mode', modes, s.mode, 'grid-2x2', '背包模式')}${select('theme', themes, u.theme, 'palette', 'UI 主题')}
  <div class="seg">${btn('play', '游戏', 'gamepad-2', u.dev ? '' : 'on')}${btn('dev', '研发', 'square-terminal', u.dev ? 'on' : '')}</div>
  ${ib('files', 'save', '存档与导入导出')}${ib('help', 'circle-help', '操作与技术说明')}

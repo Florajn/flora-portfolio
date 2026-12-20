@@ -27,6 +27,7 @@ body {
     sans-serif;
   height: 100dvh;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 58px 52px minmax(0, 1fr);
   overflow: hidden;
 }
@@ -1322,5 +1323,16 @@ body.preview #stage {
   }
   #status b {
     font-size: 10px;
+  }
+}
+@media (max-width: 400px) {
+  .brand img {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  header nav button,
+  .files button {
+    padding-inline: 3px;
   }
 }

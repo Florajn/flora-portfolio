@@ -28,7 +28,8 @@ const html = read('index.html')
     'href="/#/development?category=prototype"',
     'href="https://www.flora-fxy.com/#/development?category=prototype"',
   )
-  .replace(/<link rel="stylesheet"[^>]*>/, () => images + '\n<style>' + read('lab.css') + '</style>')
+  .replace(/<link rel="stylesheet" href="([^"]+)" \/>/g, (_, file) => '<style>' + read(file) + '</style>')
+  .replace('</head>', () => images + '\n</head>')
   .replace(
     /<script type="module" src="\.\/main\.js"><\/script>/,
     () =>
@@ -39,7 +40,7 @@ const html = read('index.html')
       ' -->',
   );
 if (!html.includes('motion/main.js') || !html.includes('<style>')) throw Error('入口或样式缺失');
-const dest = path.resolve(process.argv[2] || '.tmp/FLORALAB.html');
+const dest = path.resolve(process.argv[2] || '.tmp/FLORALAB-游戏UI动效实验室.html');
 fs.mkdirSync(path.dirname(dest), { recursive: true });
 fs.writeFileSync(dest, html);
 console.log(dest, Buffer.byteLength(html), 'bytes', createHash('sha256').update(html).digest('hex'));

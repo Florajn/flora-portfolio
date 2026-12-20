@@ -634,13 +634,13 @@ function loadDevelopment() {
   if (!developmentBundle) {
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
-    stylesheet.href = "/game-development.css?v=unity-webgl-4";
+    stylesheet.href = "/game-development.css?v=subjects";
     const stylesReady = new Promise((resolve, reject) => {
       stylesheet.onload = resolve;
       stylesheet.onerror = reject;
     });
     document.head.append(stylesheet);
-    developmentBundle = Promise.all([import("./game-development.js?v=floralab"), stylesReady])
+    developmentBundle = Promise.all([import("./game-development.js?v=subjects"), stylesReady])
       .then(([module]) => module.default)
       .catch(error => {
         stylesheet.remove();

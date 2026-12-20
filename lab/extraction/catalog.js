@@ -2,7 +2,7 @@ export const labProject = {
   id: 'f2010fc9-38ae-41a9-95cb-91b3710a665e',
   category: 'prototype',
   status: 'experiment',
-  title: 'FLORALAB',
+  title: 'FLORALAB｜搜打撤风险收益模拟器',
   cover: '/lab/extraction/cover.webp',
   summary:
     '在雾岬港模拟搜打撤，搜集物资并避开巡逻队。切换到自动实验，比较装备投入与撤离时机对净收益的影响。',

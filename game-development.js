@@ -3,12 +3,12 @@ import { renderBlocks } from "./shared/blocks.js?v=media-3";
 import { isStaticContentHost, publicImageProps } from "./shared/public-media.js?v=1";
 import "./shared/attachment-preview.js?v=media-3";
 
-import { inventoryProject } from "./lab/inventory/catalog.js?v=floralab";
-import { valleyProject } from "./lab/lost-valley/catalog.js?v=floralab";
-import { labProject } from "./lab/extraction/catalog.js?v=floralab";
-import { motionProject } from "./lab/ui-motion/catalog.js?v=floralab";
-import { responsiveUILab } from "./lab/responsive-ui/catalog.js?v=floralab";
-import { pbrProject } from "./lab/pbr/catalog.js?v=floralab";
+import { inventoryProject } from "./lab/inventory/catalog.js?v=subjects";
+import { valleyProject } from "./lab/lost-valley/catalog.js?v=subjects";
+import { labProject } from "./lab/extraction/catalog.js?v=subjects";
+import { motionProject } from "./lab/ui-motion/catalog.js?v=subjects";
+import { responsiveUILab } from "./lab/responsive-ui/catalog.js?v=subjects";
+import { pbrProject } from "./lab/pbr/catalog.js?v=subjects";
 
 const localLabs = [inventoryProject, pbrProject, motionProject, responsiveUILab, valleyProject, labProject];
 const basePath = "/development";
@@ -150,7 +150,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
   react.useEffect(() => {
     if (!id || current?.data?.category !== "prototype") return;
     const previous = document.title;
-    document.title = "FLORALAB";
+    document.title = current.data.title;
     return () => { document.title = previous; };
   }, [id, current]);
 
