@@ -82,12 +82,9 @@ h3,
 p {
   margin: 0;
 }
-h1 {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  border-left: 1px solid #3c4141;
-  padding-left: 22px;
+.brand h1 {
+  font: inherit;
+  letter-spacing: inherit;
 }
 h2 {
   font-size: 16px;
@@ -904,9 +901,6 @@ dialog::backdrop {
     padding: 10px;
   }
   .session {
-    display: none;
-  }
-  h1 {
     display: none;
   }
   .metrics {

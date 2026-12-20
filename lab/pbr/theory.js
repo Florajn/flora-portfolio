@@ -123,7 +123,7 @@ export function notes() {
     ],
   ];
   return (
-    '<a href="#app">↑ 返回编辑器</a><h2>EXP-010　技术说明</h2><section>' +
+    '<a href="#app">↑ 返回编辑器</a><h2>技术说明</h2><section>' +
     entries
       .map(
         ([h, p], i) =>

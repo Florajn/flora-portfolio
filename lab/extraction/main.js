@@ -215,7 +215,7 @@ function layout() {
   ui.watch = guards(q, rng(state.seed));
   ui.track = state.track;
   $('leftTitle').textContent = s ? '行动状态' : auto ? '实验配置' : '战前整备';
-  $('serial').textContent = 'EX–' + String(state.serial).padStart(3, '0');
+  $('serial').textContent = '第 ' + state.serial + ' 组';
   $('status').textContent = worker
     ? '模拟中'
     : s

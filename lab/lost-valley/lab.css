@@ -93,11 +93,6 @@ header {
   gap: 20px;
   background: #111313;
 }
-header strong {
-  letter-spacing: 0.105em;
-  font-size: 13px;
-}
-header small,
 .readout span,
 em,
 h3 > span,
@@ -111,14 +106,6 @@ footer,
   font: 11px var(--mono);
   letter-spacing: 0.08em;
 }
-header small {
-  border: 1px solid #44493e;
-  padding: 4px 7px;
-  border-radius: 3px;
-  color: var(--green);
-  background: #21251c;
-}
-header i,
 .status i {
   width: 1px;
   height: 20px;
@@ -137,9 +124,9 @@ a:hover {
   font-size: 21px;
   font-style: italic;
 }
-.brand span {
-  color: var(--green);
-  margin-left: 5px;
+.brand h1 {
+  font: inherit;
+  letter-spacing: inherit;
 }
 .brand svg {
   width: 31px;
@@ -161,7 +148,13 @@ main {
   padding: 24px 0 18px;
 }
 .title {
-  gap: 15px;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.title b {
+  color: var(--green);
+  font-size: 12px;
 }
 h1,
 h2,
@@ -1066,7 +1059,7 @@ fieldset :focus-visible + b {
   .back {
     margin-left: auto;
   }
-  .title em {
+  .title b {
     display: none;
   }
   .help > div {
@@ -1097,8 +1090,6 @@ fieldset :focus-visible + b {
   .brand svg {
     width: 25px;
   }
-  header i,
-  header strong,
   .coords,
   h2 em {
     display: none;
@@ -1192,9 +1183,7 @@ fieldset :focus-visible + b {
   }
   .head .title {
     width: 47%;
-  }
-  .head h1 {
-    font-size: 24px;
+    font-size: 16px;
   }
   article h3 {
     font-size: 18px;

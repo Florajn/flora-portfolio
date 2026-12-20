@@ -324,21 +324,10 @@ header .wrap {
 .logo svg {
   margin-right: 4px;
 }
-.project {
-  border-left: 1px solid var(--line);
-  padding-left: clamp(18px, 2vw, 44px);
-}
-.project small {
-  display: block;
-  color: var(--accent);
-  letter-spacing: 1.35px;
-  font-size: 11px;
-  margin-bottom: 4px;
-}
-.project i {
-  font-style: normal;
-  color: var(--sub);
-  margin: 0 3px;
+.logo h1 {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
 }
 .controls {
   margin-left: auto;
@@ -1327,12 +1316,6 @@ body:has(dialog[open]) {
   header .wrap {
     gap: 14px !important;
   }
-  .project {
-    padding-left: 14px;
-  }
-  .project small {
-    letter-spacing: 0.5px;
-  }
   .controls .seg button {
     font-size: 0;
     gap: 0;
@@ -1480,13 +1463,6 @@ body:has(dialog[open]) {
   }
   .wrap {
     width: 94%;
-  }
-  .project small {
-    font-size: 9px;
-    letter-spacing: 0.3px;
-  }
-  .project {
-    padding-left: 10px;
   }
   .logo {
     font-size: 17px;
@@ -1681,12 +1657,6 @@ body:has(dialog[open]) {
   .controls select {
     font-size: 11px;
     padding: 4px 14px 4px 3px;
-  }
-  .project small {
-    font-size: 8px;
-  }
-  .project h1 {
-    font-size: 12px;
   }
   .panelhead .flex button {
     padding: 5px;
@@ -1963,9 +1933,6 @@ body[data-theme='sunny'] .link {
 body[data-theme='sunny'] .portrait .empty {
   background: #365875;
   color: #fff;
-}
-body[data-theme='sunny'] .logo em {
-  color: #ec8551;
 }
 body[data-theme='sunny'] button.primary,
 body[data-theme='sunny'] .seg .on {

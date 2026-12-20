@@ -39,7 +39,7 @@ const html = read('index.html')
       ' -->',
   );
 if (!html.includes('motion/main.js') || !html.includes('<style>')) throw Error('入口或样式缺失');
-const dest = path.resolve(process.argv[2] || '.tmp/FLORA-EXP-037.html');
+const dest = path.resolve(process.argv[2] || '.tmp/FLORALAB.html');
 fs.mkdirSync(path.dirname(dest), { recursive: true });
 fs.writeFileSync(dest, html);
 console.log(dest, Buffer.byteLength(html), 'bytes', createHash('sha256').update(html).digest('hex'));

@@ -176,7 +176,7 @@ header {
   gap: 10px;
   color: var(--green);
 }
-.brand b {
+.brand h1 {
   font:
     italic 1000 23px/1 Arial,
     sans-serif;
@@ -186,26 +186,6 @@ header {
 .brand svg {
   width: 26px;
   height: 26px;
-}
-.project {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-left: 18px;
-  border-left: 1px solid #3b3d40;
-}
-.project strong {
-  color: #f4f5f5;
-  font: 800 15px/22px Arial;
-  letter-spacing: 0.45px;
-}
-.project span {
-  font: 11px var(--mono);
-  color: var(--green);
-  border: 1px solid #43572b;
-  border-radius: 4px;
-  padding: 3px 6px;
-  background: #baff3509;
 }
 #transport {
   position: absolute;
@@ -1196,7 +1176,6 @@ td {
   #app {
     grid-template-columns: var(--track) minmax(0, 1fr) 270px;
   }
-  .project span,
   #stats .optional {
     display: none;
   }
@@ -1225,11 +1204,8 @@ td {
   #timeTools .minor {
     display: none;
   }
-  .brand b {
+  .brand h1 {
     font-size: 20px;
-  }
-  .project strong {
-    font-size: 13px;
   }
   #timeRead {
     margin-right: 6px;
@@ -1245,7 +1221,6 @@ td {
   #app {
     grid-template-columns: var(--track) minmax(0, 1fr) 244px;
   }
-  .brand b,
   #files .label,
   #stats .extra,
   #previewTools .title b,
@@ -1317,13 +1292,8 @@ td {
     min-height: 64px;
   }
   #files .sep,
-  #transport .sep,
-  .project strong {
+  #transport .sep {
     display: none;
-  }
-  .project {
-    padding: 0;
-    border: none;
   }
   #files .outline,
   #files .primary {
@@ -1359,8 +1329,7 @@ td {
   #cases {
     container-type: normal;
   }
-  .brand b,
-  .project strong {
+  .brand h1 {
     display: block;
     font-size: 13px;
   }
@@ -1373,9 +1342,6 @@ td {
   }
   header {
     padding: 0 9px 41px;
-  }
-  .project strong {
-    font-size: 11px;
   }
   #cases {
     display: grid;

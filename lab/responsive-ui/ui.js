@@ -140,9 +140,7 @@ export function ratio(w, h) {
 }
 export function header(s) {
   $('header').innerHTML =
-    '<a href="/#/development?category=prototype" class="brand" title="返回可玩技术原型"><img width="29" src="../extraction/mark.svg" alt="">FLORA <em>LAB</em></a>' +
-    sep +
-    '<div class="title"><strong>RESPONSIVE UI LAB</strong><small>EXP-036</small></div><nav>' +
+    '<a href="/#/development?category=prototype" class="brand" title="返回可玩技术原型"><img width="29" src="../extraction/mark.svg" alt=""><h1>FLORALAB</h1></a><nav>' +
     ['编辑', '纯净预览', '多屏对照']
       .map((t, i) => tab('view:' + i, ['mouse-pointer-2', 'play', 'columns-3'][i], t, s.view === i))
       .join('') +
@@ -157,7 +155,7 @@ export function toolbar(s) {
   const { d } = s,
     cur = resolutions.findIndex(([w, h]) => d.w === w && d.h === h);
   $('toolbar').innerHTML =
-    '<div class="identity"><h1>游戏UI多分辨率适配实验室</h1></div><div class="devicebar">' +
+    '<div class="identity"><strong>画布与设备</strong></div><div class="devicebar">' +
     ic('monitor', 18) +
     select(
       'resolution',

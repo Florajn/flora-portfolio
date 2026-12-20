@@ -294,7 +294,7 @@ export function download(rows, format) {
   a.href = URL.createObjectURL(
     new Blob([body], { type: format === 'json' ? 'application/json' : 'text/csv;charset=utf-8' }),
   );
-  a.download = 'FLORA-EXP003-' + new Date().toISOString().slice(0, 10) + '.' + format;
+  a.download = 'FLORALAB-' + new Date().toISOString().slice(0, 10) + '.' + format;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

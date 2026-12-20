@@ -172,7 +172,7 @@ export async function loadFile(ed, file) {
 }
 export function download(name, body, type = 'application/json') {
   const a = document.createElement('a');
-  a.download = 'FLORA-037-' + name;
+  a.download = 'FLORALAB-' + name;
   a.href = URL.createObjectURL(body instanceof Blob ? body : new Blob([body], { type }));
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 3000);

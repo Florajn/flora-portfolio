@@ -880,7 +880,7 @@ function file(accept, fn, multi = false) {
 function download(blob, name) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "FLORA-" + name;
+  a.download = "FLORALAB-" + name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 20000);
 }

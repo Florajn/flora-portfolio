@@ -1,4 +1,4 @@
-# FLORA LAB · EXP-036
+# FLORALAB
 
 游戏 UI 多分辨率适配实验室沿用 FLORA 的独立静态实验目录。网站只在打开游戏开发栏目时导入 catalog.js，编辑器运行在 /lab/responsive-ui/。
 

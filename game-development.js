@@ -3,12 +3,12 @@ import { renderBlocks } from "./shared/blocks.js?v=media-3";
 import { isStaticContentHost, publicImageProps } from "./shared/public-media.js?v=1";
 import "./shared/attachment-preview.js?v=media-3";
 
-import { inventoryProject } from "./lab/inventory/catalog.js";
-import { valleyProject } from "./lab/lost-valley/catalog.js";
-import { labProject } from "./lab/extraction/catalog.js";
-import { motionProject } from "./lab/ui-motion/catalog.js";
-import { responsiveUILab } from "./lab/responsive-ui/catalog.js";
-import { pbrProject } from "./lab/pbr/catalog.js";
+import { inventoryProject } from "./lab/inventory/catalog.js?v=floralab";
+import { valleyProject } from "./lab/lost-valley/catalog.js?v=floralab";
+import { labProject } from "./lab/extraction/catalog.js?v=floralab";
+import { motionProject } from "./lab/ui-motion/catalog.js?v=floralab";
+import { responsiveUILab } from "./lab/responsive-ui/catalog.js?v=floralab";
+import { pbrProject } from "./lab/pbr/catalog.js?v=floralab";
 
 const localLabs = [inventoryProject, pbrProject, motionProject, responsiveUILab, valleyProject, labProject];
 const basePath = "/development";
@@ -147,6 +147,13 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
     return () => controller.abort();
   }, [id, key]);
 
+  react.useEffect(() => {
+    if (!id || current?.data?.category !== "prototype") return;
+    const previous = document.title;
+    document.title = "FLORALAB";
+    return () => { document.title = previous; };
+  }, [id, current]);
+
   function picture(url, alt, { sizes, ...extra } = {}) {
     return h("img", { ...publicImageProps(mediaUrl(url), sizes), alt, loading: "lazy", decoding: "async", ...extra });
   }
@@ -172,6 +179,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
   function prototypeCard(project) {
     const game = project.game || {};
     const detailUrl = basePath + "/" + project.id + query;
+    const summaryId = "prototype-summary-" + project.id;
     return h("article", { key: project.id, className: "dev-card dev-card--prototype" },
       h(Link, { className: "dev-card-media", to: detailUrl, tabIndex: -1, "aria-hidden": "true" },
         project.cover ? picture(project.cover, "", { width: 640, height: 360 }) :
@@ -179,16 +187,16 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
         game.enabled && h("span", { className: "dev-card-play-tag" }, "PLAYABLE")),
       h("div", { className: "dev-card-body" },
         h("div", { className: "dev-card-meta" }, h("span", null, projectCategoryLabel(project)), badge(project)),
-        h("h2", null, h(Link, { to: detailUrl }, project.title)),
-        h("p", null, project.summary),
+        h("h2", null, h(Link, { to: detailUrl, "aria-describedby": summaryId }, project.title)),
+        h("p", { id: summaryId }, project.summary),
         h("div", { className: "dev-card-specs" },
           game.unityVersion && h("span", null, game.unityVersion),
           gameTags(project) && h("span", { className: "dev-card-tags" }, gameTags(project))),
         h("div", { className: "dev-card-actions" },
           playable(project)
-            ? h("a", { className: "dev-play-btn", href: playHref(project) }, h("span", { "aria-hidden": "true" }, "▶"), "在线试玩")
+            ? h("a", { className: "dev-play-btn", href: playHref(project), "aria-describedby": summaryId }, h("span", { "aria-hidden": "true" }, "▶"), "在线试玩")
             : h("span", { className: "dev-play-btn is-disabled", role: "note" }, game.buildId ? "试玩未启用" : "构建待上传"),
-          h(Link, { className: "dev-tech-link", to: detailUrl }, "查看技术解析"))));
+          h(Link, { className: "dev-tech-link", to: detailUrl, "aria-describedby": summaryId }, "查看技术解析"))));
   }
 
   function filters() {

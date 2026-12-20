@@ -2,10 +2,10 @@ export const inventoryProject = {
   id: 'ae8f17c5-ae8b-4fdc-b81a-6c2158100038',
   category: 'prototype',
   status: 'experiment',
-  title: 'FLORA LAB｜通用背包与装备系统实验室',
+  title: 'FLORALAB',
   cover: '/lab/inventory/cover.webp',
   summary:
-    'EXP-038 · INVENTORY SYSTEM LAB。在 48 种物资中选择装备，管理网格、负重与补给，在三套规则间切换并观察物品的完整生命周期。',
+    '从 48 种物资中选择装备，整理背包，管理网格、负重与补给，在三套规则间切换并观察物品的完整生命周期。',
   tags: ['系统策划', '交互设计', '数据一致性'],
   stack: 'JavaScript / Pointer Events / LocalStorage / Node Test',
   game: {
@@ -19,5 +19,5 @@ export const inventoryProject = {
     tech: 'JSON 定义与实例分离，所有容器经过同一事务核心。空间网格采用可旋转 First Fit 启发式整理。支持本地存档迁移及 JSON、CSV 和截图导出。',
   },
   links: [{ label: '查看核心架构与实验说明', url: '/lab/inventory/#guide' }],
-  screenshots: [{ url: '/lab/inventory/lab.webp', caption: 'EXP-038 · 空间网格与角色装备' }],
+  screenshots: [{ url: '/lab/inventory/lab.webp', caption: '空间网格与角色装备' }],
 };

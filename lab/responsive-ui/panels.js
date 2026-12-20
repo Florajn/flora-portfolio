@@ -13,7 +13,7 @@ export function download(data, name, type = 'application/json') {
   const a = document.createElement('a'),
     url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type }));
   a.href = url;
-  a.download = 'EXP036-' + name;
+  a.download = 'FLORALAB-' + name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
@@ -86,7 +86,7 @@ export async function files(s) {
 export function help(d) {
   const rows = sweep(d, measure);
   modal(
-    'EXP-036　游戏UI多分辨率适配实验室',
+    '技术说明',
     '<p>这是网页实现的游戏 UI 布局模拟器。坐标原点在左上，向右、向下为正。计算约定与 Unity UGUI、NGUI、UE5 UMG 存在差异，暂不支持引擎 Prefab 转换。</p>' +
       '<h3>操作</h3><p>点击组件库新建，拖动层级行到父节点完成嵌套。按 Shift 多选，方向键微调，按住 Alt 暂停吸附。选中后拖动绿色手柄缩放，橙色方框表示锚点，白色圆心表示轴心。拖动屏幕边缘改变分辨率。滚轮缩放或滚动列表，空格拖动画布，F 复位。Ctrl+D 复制，Delete 删除，Ctrl+Z 撤销，Ctrl+Shift+Z 重做。纯净预览可操作开关、滑动条和示例按钮。</p>' +
       '<h3>布局计算与组件化</h3><p>先扣除父级 Padding 和子级 Margin。Anchor Min、Max 定义父内容区内的相对坐标。两端相等时，起点 = 锚点 + Position − Size × Pivot。两端分离时用锚点跨度减去两侧边距，Pivot 仍决定旋转与缩放中心。局部变换逐层相乘，点击时使用逆矩阵。横排、竖排和网格由父级分配起点，子级位置用于微调。滚动容器与遮罩逐层裁切。</p>' +

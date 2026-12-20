@@ -61,7 +61,7 @@ export function panel(ed, id) {
   switch (id) {
     case 'help':
       show(
-        'EXP-037 · 游戏 UI 动效实验室',
+        '操作与技术说明',
         '<p>点击中央按钮触发案例。空格播放或暂停，方向键逐帧。展开图层后双击属性轨道添加关键帧，拖动菱形修改时间，选中后在右侧输入数值。按 Delete 删除，Alt 拖动忽略吸附。Ctrl Z 撤销，Ctrl Shift Z 重做，Ctrl S 保存。</p>' +
           notes.map(([name, text]) => '<h3>' + name + '</h3><p>' + text + '</p>').join(''),
       );

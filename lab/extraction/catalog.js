@@ -2,10 +2,10 @@ export const labProject = {
   id: 'f2010fc9-38ae-41a9-95cb-91b3710a665e',
   category: 'prototype',
   status: 'experiment',
-  title: 'FLORA LAB｜搜打撤风险收益模拟器',
+  title: 'FLORALAB',
   cover: '/lab/extraction/cover.webp',
   summary:
-    '在雾岬港搜集物资、对抗巡逻队，带着战利品撤离。切换到自动实验，比较装备投入与撤离时机对净收益的影响。',
+    '在雾岬港模拟搜打撤，搜集物资并避开巡逻队。切换到自动实验，比较装备投入与撤离时机对净收益的影响。',
   tags: ['系统策划', '数值平衡', '资源投放'],
   stack: 'Canvas 2D / JavaScript / Web Worker / ECharts',
   game: {

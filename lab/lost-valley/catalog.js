@@ -2,10 +2,10 @@ export const valleyProject = {
   id: '20bf0d39-d00e-47bf-9f42-f6a97c1e3003',
   category: 'prototype',
   status: 'experiment',
-  title: 'FLORA LAB｜失落山谷',
+  title: 'FLORALAB',
   cover: '/lab/lost-valley/valley.webp',
   summary:
-    '在两条山路之间选择，穿过森林与河谷，寻找山顶的古代观测塔。切换三种引导条件，对照探索轨迹与停留热力图。',
+    '在失落山谷的两条山路之间选择，穿过森林与河谷，寻找山顶的古代观测塔。切换三种引导条件，对照探索轨迹与停留热力图。',
   tags: ['关卡策划', '环境引导', '玩家行为分析'],
   stack: 'Three.js / WebGL 2 / glTF / Web Audio / IndexedDB',
   game: {

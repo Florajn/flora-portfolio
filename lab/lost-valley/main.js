@@ -17,7 +17,6 @@ const keys = new Set(),
   records = S.database(),
   p = W.spawn();
 const blind = document.body.classList.contains('study');
-if (blind) document.title = '失落山谷 · 匿名探索实验';
 const coarse = matchMedia('(pointer:coarse)').matches;
 const help = {
   A: '跟随箭头、距离与地图上的推荐路线前进。',

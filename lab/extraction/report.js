@@ -220,7 +220,7 @@ export function download(data, format) {
   );
   const el = document.createElement('a');
   el.href = url;
-  el.download = 'FLORA-' + Date.now() + '.' + format;
+  el.download = 'FLORALAB-' + Date.now() + '.' + format;
   el.click();
   setTimeout(() => URL.revokeObjectURL(url), 3000);
 }

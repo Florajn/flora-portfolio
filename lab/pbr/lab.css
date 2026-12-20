@@ -150,7 +150,6 @@ header,
 footer,
 nav,
 .brand,
-.title,
 #docktabs,
 #status,
 #numbers,
@@ -191,34 +190,15 @@ header {
   gap: 9px;
   flex-shrink: 0;
 }
-.brand svg,
-.brand em {
+.brand svg {
   color: var(--green);
 }
-.brand strong {
+.brand h1 {
   font:
     italic 900 22px Arial,
     sans-serif;
   letter-spacing: -1.25px;
   color: #f7f9f9;
-}
-.title {
-  gap: 12px;
-}
-.title small {
-  font: 600 12px var(--num);
-  letter-spacing: 0.04em;
-  color: var(--green);
-  padding: 4px 6px;
-  background: #bafa530d;
-  border: 1px solid #bafa533d;
-  border-radius: 4px;
-}
-h1 {
-  font-size: 16px;
-  font-weight: 620;
-  letter-spacing: 0.025em;
-  white-space: nowrap;
 }
 nav {
   margin: auto;
@@ -1101,13 +1081,7 @@ dd {
     gap: 12px;
     padding: 0 12px;
   }
-  .title {
-    gap: 7px;
-  }
-  .title h1 {
-    font-size: 14px;
-  }
-  .brand strong {
+  .brand h1 {
     font-size: 19px;
   }
   nav {
@@ -1151,7 +1125,6 @@ dd {
   }
 }
 @media (max-width: 1080px) {
-  .title h1,
   nav button .ico,
   #numbers span:nth-child(2),
   #docktabs .tab .ico {
@@ -1206,7 +1179,6 @@ dd {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   #numbers span:nth-child(n + 3),
-  .title,
   header .line {
     display: none;
   }
@@ -1234,7 +1206,7 @@ dd {
   #files {
     margin-left: auto;
   }
-  .brand strong {
+  .brand h1 {
     font-size: 17px;
   }
   .brand svg {

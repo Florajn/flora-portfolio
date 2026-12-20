@@ -200,7 +200,6 @@ header,
 .identity,
 .devicebar,
 .brand,
-.title,
 .files,
 nav,
 #tabs,
@@ -237,24 +236,12 @@ header {
   margin-right: 4px;
   border-radius: 3px;
 }
-.brand em {
-  color: var(--lime);
+.brand h1 {
+  font: inherit;
+  letter-spacing: inherit;
 }
 header .sep {
   height: 23px;
-}
-.title {
-  gap: 12px;
-}
-.title strong {
-  font: bold 15px Arial;
-  letter-spacing: 0.02em;
-}
-.title small {
-  border: 1px solid #c8ff0050;
-  color: var(--lime);
-  border-radius: 4px;
-  padding: 3px 5px;
 }
 nav {
   position: absolute;
@@ -1050,9 +1037,6 @@ body.preview #stage {
   .files button span {
     display: none;
   }
-  .title {
-    gap: 7px;
-  }
   header {
     gap: 8px;
   }
@@ -1119,7 +1103,6 @@ body.preview #stage {
   }
 }
 @media (max-width: 1170px) {
-  .title strong,
   .identity {
     display: none;
   }
@@ -1182,11 +1165,9 @@ body.preview #stage {
     flex: none;
   }
   .devicebar button span,
-  .title,
   header .sep,
   .devicebar > .ic,
-  nav button span,
-  .brand em {
+  nav button span {
     display: none;
   }
   .devicebar .primary span {
@@ -1235,7 +1216,7 @@ body.preview #stage {
     padding: 0 6px;
   }
   .brand {
-    font-size: 0;
+    font-size: 14px;
   }
   .devicebar select {
     font-size: 12px;

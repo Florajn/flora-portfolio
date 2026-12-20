@@ -260,7 +260,7 @@ function files() {
 }
 function download(filename, url) {
   const a = document.createElement('a');
-  a.download = 'EXP038-' + filename;
+  a.download = 'FLORALAB-' + filename;
   a.href = url;
   a.click();
   if (url.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(url), 2000);
@@ -364,7 +364,7 @@ function handle(b) {
       files();
       break;
     case 'help':
-      modal('实验说明 · EXP-038', help);
+      modal('实验说明', help);
       break;
     case 'export':
       exportFile(kind);
@@ -777,4 +777,4 @@ save();
 render();
 setInterval(tick, 250);
 if (warning) toast(warning, true);
-if (location.hash === '#guide') modal('实验说明 · EXP-038', help);
+if (location.hash === '#guide') modal('实验说明', help);
