@@ -1008,7 +1008,8 @@
     "responsibilities": "城区白盒与动线设计、医院模块化资产、物资制作、背包交互与撤离结算",
     "designFocus": [
       "关卡设计",
-      "系统设计"
+      "系统设计",
+      "交互设计"
     ],
     "publishStatus": "published",
     "screenshotSet": [
@@ -1118,7 +1119,7 @@
         "id": "dzsystem",
         "key": "system",
         "title": "物品体积如何影响路线",
-        "text": "城区配置了 36 个搜刮点和 36 种物资。一个小型急救包占四格，一只维修工具箱占六格。即使负重允许，玩家也可能需要放弃一件物资，或提前结束搜索。",
+        "text": "城区配置了 20 个补给容器、15 个散落物和 1 个仓库，共涉及 36 种物资。一个小型急救包占四格，一只维修工具箱占六格。即使负重允许，玩家也可能因为找不到连续空格而放弃大件物资。",
         "images": [
           "/uploads/deadzone/frame-72.webp",
           "/uploads/deadzone/frame-76.webp"
@@ -1151,6 +1152,21 @@
       }
     ],
     "documents": [
+      {
+        "name": "《末日封锁：最后撤离》中心城区关卡策划.pdf",
+        "url": "/uploads/deadzone/Level.pdf",
+        "type": "pdf"
+      },
+      {
+        "name": "《末日封锁：最后撤离》搜刮、背包与撤离结算.pdf",
+        "url": "/uploads/deadzone/Inventory.pdf",
+        "type": "pdf"
+      },
+      {
+        "name": "《末日封锁：最后撤离》战术整备与仓库交互.pdf",
+        "url": "/uploads/deadzone/Preparation.pdf",
+        "type": "pdf"
+      },
       {
         "name": "场景与车辆第三方素材署名",
         "url": "/uploads/deadzone/credits.txt",
