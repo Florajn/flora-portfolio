@@ -1,5 +1,186 @@
 [
   {
+    "id": "d3991a3e-0e6f-48b8-a793-cd712ba92fa3",
+    "title": "《末日封锁：最后撤离》战术整备与仓库 UI",
+    "category": "technical-art",
+    "projectType": "UI 技术美术",
+    "publishStatus": "published",
+    "status": "in-progress",
+    "summary": "从角色装备到空仓库，用 UE5 原生 UMG 验证页面切换、批量选择与多种屏幕比例下的布局。",
+    "stack": "UE5 / UMG / C++ / SceneCapture2D",
+    "tags": [
+      "UMG",
+      "C++",
+      "UI 技术美术"
+    ],
+    "cover": "/uploads/deadzone/frame-12.webp",
+    "blocks": [
+      {
+        "id": "dzui0",
+        "type": "heading",
+        "level": 2,
+        "text": "进入城区之前"
+      },
+      {
+        "id": "dzui1",
+        "type": "paragraph",
+        "text": "入口页只保留一个主要动作。进入出生区域选择页后，左侧列出可选和锁定的地点，中间标注范围，右侧给出风险和物资类型。"
+      },
+      {
+        "id": "dzui2",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/frame-1.webp",
+            "caption": "主菜单"
+          },
+          {
+            "url": "/uploads/deadzone/frame-21.webp",
+            "caption": "中心城区 · 出生区域选择"
+          }
+        ]
+      },
+      {
+        "id": "dzui3",
+        "type": "heading",
+        "level": 2,
+        "text": "用两层切换器管理整备界面"
+      },
+      {
+        "id": "dzui4",
+        "type": "paragraph",
+        "text": "顶部导航切换大厅页面，侧栏再切换装备、背包、回收和快捷方案。两层 WidgetSwitcher 分开管理，查看背包时仍能保留顶部的货币和导航信息。"
+      },
+      {
+        "id": "dzui5",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/frame-12.webp",
+            "caption": "装备与角色属性"
+          },
+          {
+            "url": "/uploads/deadzone/frame-9.webp",
+            "caption": "背包管理"
+          },
+          {
+            "url": "/uploads/deadzone/frame-18.webp",
+            "caption": "回收物资选择"
+          },
+          {
+            "url": "/uploads/deadzone/frame-16.webp",
+            "caption": "快捷方案"
+          }
+        ]
+      },
+      {
+        "id": "dzui6",
+        "type": "heading",
+        "level": 2,
+        "text": "同一份状态，几种操作方式"
+      },
+      {
+        "id": "dzui7",
+        "type": "paragraph",
+        "text": "默认网格允许拖动交换或合并。筛选、排序或改用列表后，界面会禁用拖动换位，避免显示顺序与真实槽位不一致。快捷方案记录九个穿戴槽，回收任务凭证的操作受到限制。"
+      },
+      {
+        "id": "dzui8",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/frame-10.webp",
+            "caption": "按钮与组件状态"
+          },
+          {
+            "url": "/uploads/deadzone/frame-11.webp",
+            "caption": "二次确认弹窗"
+          }
+        ]
+      },
+      {
+        "id": "dzui9",
+        "type": "heading",
+        "level": 2,
+        "text": "仓库为空时，哪些操作仍然有效？"
+      },
+      {
+        "id": "dzui10",
+        "type": "paragraph",
+        "text": "选中两个空格后，仓库容量仍是 0 / 600，交易操作保持禁用。测试仓库使用单独的空数组，展示筛选、选择和列表切换。整备原型与局内背包分别保存，尚未接入正式经济系统。"
+      },
+      {
+        "id": "dzui11",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/frame-27.webp",
+            "caption": "批量选中空格"
+          },
+          {
+            "url": "/uploads/deadzone/frame-28.webp",
+            "caption": "品质菜单"
+          },
+          {
+            "url": "/uploads/deadzone/frame-29.webp",
+            "caption": "列表视图"
+          },
+          {
+            "url": "/uploads/deadzone/frame-32.webp",
+            "caption": "格位状态"
+          }
+        ]
+      },
+      {
+        "id": "dzui12",
+        "type": "heading",
+        "level": 2,
+        "text": "在不同屏幕上保留操作区"
+      },
+      {
+        "id": "dzui13",
+        "type": "paragraph",
+        "text": "以 16∶9 为设计比例，其他宽高比居中留边。检查左右两侧的装备栏和详情区时，也要确认底部操作按钮完整可见。"
+      },
+      {
+        "id": "dzui14",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/frame-4.webp",
+            "caption": "1024 × 768"
+          },
+          {
+            "url": "/uploads/deadzone/frame-7.webp",
+            "caption": "2560 × 1080"
+          }
+        ]
+      }
+    ],
+    "attachments": [],
+    "screenshots": [],
+    "game": {
+      "enabled": false
+    },
+    "pinned": false,
+    "order": 0,
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "links": [
+      {
+        "label": "交互与场景图集 · 35 张截图",
+        "url": "/uploads/deadzone/index.html"
+      },
+      {
+        "label": "搜刮、背包与撤离结算",
+        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa0"
+      },
+      {
+        "label": "返回《末日封锁：最后撤离》游戏作品",
+        "url": "/#/project/5"
+      }
+    ]
+  },
+  {
     "id": "d3991a3e-0e6f-48b8-a793-cd712ba92fa0",
     "title": "《末日封锁：最后撤离》搜刮、背包与撤离结算",
     "category": "gameplay",
@@ -13,7 +194,7 @@
       "C++",
       "SaveGame"
     ],
-    "cover": "/uploads/deadzone/UE_09_PIE_Arrival.webp",
+    "cover": "/uploads/deadzone/frame-60.webp",
     "blocks": [
       {
         "id": "dz0b0",
@@ -31,12 +212,12 @@
         "type": "gallery",
         "items": [
           {
-            "url": "/uploads/deadzone/11_StreetView.webp",
+            "url": "/uploads/deadzone/frame-59.webp",
             "caption": "沿街商铺"
           },
           {
-            "url": "/uploads/deadzone/UE_10_PIE_Emergency.webp",
-            "caption": "医院急诊入口"
+            "url": "/uploads/deadzone/frame-60.webp",
+            "caption": "分诊帐篷"
           }
         ]
       },
@@ -87,6 +268,20 @@
         "text": "例如，六个空格散在背包四角，工具箱就放不进去。把零散物资挪到一侧，腾出连续的 2 × 3 区域，再把工具箱旋转一次，就能装下。小型急救包是正方形，旋转也不会省出空间。"
       },
       {
+        "id": "dzfield",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/frame-72.webp",
+            "caption": "搜索货架 · 对照容器和背包"
+          },
+          {
+            "url": "/uploads/deadzone/frame-76.webp",
+            "caption": "急救包占用相邻的四个格位"
+          }
+        ]
+      },
+      {
         "id": "dz0b7",
         "type": "heading",
         "level": 2,
@@ -115,6 +310,10 @@
       {
         "label": "返回《末日封锁：最后撤离》游戏作品",
         "url": "/#/project/5"
+      },
+      {
+        "label": "交互与场景图集 · 35 张截图",
+        "url": "/uploads/deadzone/index.html"
       },
       {
         "label": "36 种搜刮物资的制作",
@@ -207,6 +406,20 @@
         "id": "dz1b7",
         "type": "paragraph",
         "text": "FBX 导入记录中，急救包的三轴尺寸为 22 × 11.25 × 17 厘米，带有两套 UV 和七个材质槽。检查场景比例时看模型尺寸，检查背包交互时看物品表里的 2 × 2 占格、0.65 千克单重和 4 件堆叠上限。"
+      },
+      {
+        "id": "dzmed",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/frame-76.webp",
+            "caption": "局内验证 · 对照背包中的图标与底部快捷栏"
+          },
+          {
+            "url": "/uploads/deadzone/frame-77.webp",
+            "caption": "使用物资时的第一人称画面"
+          }
+        ]
       }
     ],
     "attachments": [],
@@ -221,6 +434,10 @@
       {
         "label": "返回《末日封锁：最后撤离》游戏作品",
         "url": "/#/project/5"
+      },
+      {
+        "label": "交互与场景图集 · 35 张截图",
+        "url": "/uploads/deadzone/index.html"
       },
       {
         "label": "搜刮、背包与撤离结算",
@@ -331,6 +548,34 @@
             "caption": "连廊内的通行视角"
           }
         ]
+      },
+      {
+        "id": "dzlight",
+        "type": "heading",
+        "level": 2,
+        "text": "加上分诊帐篷后，入口还好找吗？"
+      },
+      {
+        "id": "dzcompare",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/frame-36.webp",
+            "caption": "白盒阶段的建筑间距"
+          },
+          {
+            "url": "/uploads/deadzone/frame-38.webp",
+            "caption": "替换医院立面"
+          },
+          {
+            "url": "/uploads/deadzone/frame-40.webp",
+            "caption": "日间分诊区"
+          },
+          {
+            "url": "/uploads/deadzone/frame-44.webp",
+            "caption": "黄昏时的门口照明"
+          }
+        ]
       }
     ],
     "attachments": [],
@@ -345,6 +590,10 @@
       {
         "label": "返回《末日封锁：最后撤离》游戏作品",
         "url": "/#/project/5"
+      },
+      {
+        "label": "交互与场景图集 · 35 张截图",
+        "url": "/uploads/deadzone/index.html"
       },
       {
         "label": "搜刮、背包与撤离结算",

@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>末日封锁：最后撤离 · 交互与场景图集 | FLORA</title>
+<style>
+*{box-sizing:border-box}body{background:#101316;color:#f7f4ed;font:15px/1.6 "Microsoft YaHei",sans-serif;margin:0}main{width:min(1480px,94%);margin:auto;padding:22px 0}header,nav,footer,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer,.line{justify-content:space-between}header{border-bottom:1px solid #34393e;padding-bottom:14px}a{color:inherit;text-decoration:none}b,small,output{font:600 12px/1.5 Consolas,monospace;letter-spacing:2px;color:#ff9e52}h1{font-size:clamp(21px,2.4vw,36px);margin:20px 0 14px;letter-spacing:.03em}h2{margin:14px 0 4px;font-size:23px}p{color:#bcbfc3;margin:6px 0 20px}button{font:inherit;cursor:pointer;color:inherit;background:#1d2329;border:1px solid #383f45;padding:8px 15px;border-radius:3px}button:hover,a:hover{color:#ffab69}button[aria-pressed=true]{background:#ff9e52;color:#151719;border-color:#ff9e52;font-weight:bold}section{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin:20px 0}figure{margin:0;align-self:start}#screen{width:100%;display:block;object-fit:contain;aspect-ratio:16/9;background:#070809;cursor:zoom-in}aside{border-top:2px solid #ff9e52;padding-top:14px}#choices{display:grid;grid-template-columns:1fr 1fr;gap:7px}#choices button{font-size:14px;padding:9px 5px}.line{margin-top:12px}footer{color:#a8afb6;font-size:13px;border-top:1px solid #34393e;padding-top:14px}dialog{background:#090b0c;padding:0;border:none;max-width:98vw;max-height:98vh}dialog::backdrop{background:#000d}dialog img{display:block;max-width:97vw;max-height:96vh;cursor:zoom-out}dialog button{position:absolute;right:4px;top:4px} @media(max-width:900px){section{grid-template-columns:1fr;gap:14px}button{font-size:13px;padding:7px 10px}nav{gap:5px}#choices{grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}p{margin-bottom:12px}header b{letter-spacing:1px}}
+</style>
+<main><header><b>FLORA / DEAD ZONE</b><a href="https://www.flora-fxy.com/#/project/5">返回游戏作品 ↗</a></header>
+<h1>末日封锁：最后撤离</h1><nav aria-label="展示章节"></nav>
+<section><figure><img id="screen" tabindex="0" role="button" aria-label="放大截图"><div class="line"><button id="prev">← 上一张</button><output aria-live="polite"></output><button id="next">下一张 →</button></div></figure>
+<aside><small></small><h2></h2><p></p><div id="choices"></div></aside></section>
+<footer><span>UE 5.7　/　项目截图展示 · 点击图片放大，方向键切换</span><a href="https://www.flora-fxy.com/uploads/deadzone/credits.txt">第三方素材署名 ↗</a></footer></main>
+<dialog><img alt="截图大图"><button>关闭 ×</button></dialog>
+<script>
+const groups=[
+['主菜单','MENU','从标题画面到出生区域','对照默认、悬停与按下三种状态，观察「进入游戏」按钮的边框和亮度。进入区域页后，地图高亮与右侧资源预览共同说明当前选择。',[[1,'标题画面'],[2,'悬停'],[20,'按下'],[21,'区域选择'],[3,'锁定区域']]],
+['战术整备','UMG / PROTOTYPE','出发前的装备取舍','整备大厅是独立原型。左侧选择装备，中间查看角色负重，右侧核对武器参数。切换背包或快捷方案时，顶部导航保持原位。',[[12,'装备配置'],[9,'背包管理'],[16,'快捷方案'],[18,'回收选择'],[11,'确认弹窗'],[10,'组件状态'],[4,'4∶3'],[7,'超宽屏']]],
+['仓库','UMG / PROTOTYPE','空仓库也有选择状态','测试仓库没有导入物资。选中两个空格时，容量仍是 0 / 600。对照品质菜单与列表视图，检查筛选和显示方式切换后的状态。',[[34,'默认网格'],[27,'批量选择'],[28,'品质筛选'],[29,'列表模式'],[32,'格位反馈']]],
+['城区搭建','LEVEL DESIGN','医院入口的四次变化','先用白盒确定建筑间距，再加入玻璃幕墙和急诊标志。分诊帐篷收窄了入口，黄昏灯光将视线引向两个门洞。',[[36,'白盒'],[38,'立面替换'],[40,'分诊帐篷'],[44,'黄昏照明']]],
+['街区实测','PLAY IN EDITOR','步行与驾驶的视线','步行时可以贴近商铺和避难所辨认招牌。驾驶时，镜头抬高到车后，路口、车距和道路宽度成为画面中心。',[[63,'避难所'],[59,'商铺'],[51,'救护车'],[60,'分诊区'],[68,'病区入口'],[54,'检查站'],[56,'轿车'],[57,'SUV']]],
+['局内搜刮','INVENTORY','从货架到随身背包','这组画面来自局内测试。打开容器后，随身背包与容器并排显示。急救包占用连续四格，放入背包后还能在底部快捷栏看到它。',[[71,'货架'],[72,'搜索'],[73,'整理格位'],[76,'急救包'],[77,'使用物品']]]]
+const $=s=>document.querySelector(s),photo=$('#screen'),dialog=$('dialog'),sources={}
+let chapter=0,index=0
+function buttons(parent,items,active,fn){
+ $(parent).replaceChildren(...items.map((label,i)=>{const el=document.createElement('button');el.textContent=label;el.setAttribute('aria-pressed',i===active);el.onclick=()=>{fn(i);$(parent).children[i].focus({preventScroll:true})};return el}))
+}
+function render(c,i){
+ chapter=c;index=i
+ const [name,en,title,desc,frames]=groups[c], [id,label]=frames[i]
+ photo.src=sources[id]||'frame-'+id+'.webp';photo.alt=name+' · '+label
+ $('dialog img').src=photo.src
+ $('small').textContent='0'+(c+1)+' / '+en;$('h2').textContent=title;$('p').textContent=desc
+ $('output').textContent=label+'  '+(i+1)+' / '+frames.length
+ buttons('nav',groups.map(g=>g[0]),c,j=>render(j,0))
+ buttons('#choices',frames.map(f=>f[1]),i,j=>render(c,j))
+}
+function step(n){const l=groups[chapter][4].length;render(chapter,(index+l+n)%l)}
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
+photo.onclick=()=>dialog.showModal();photo.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();photo.click()}}
+dialog.onclick=()=>dialog.close()
+document.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}
+render(0,0)
+</script></html>

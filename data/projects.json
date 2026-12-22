@@ -1002,9 +1002,9 @@
     "status": "开发中",
     "tools": "Unreal Engine 5.7、Blender、C++",
     "tags": "UE5、搜打撤、背包系统、关卡设计",
-    "cover_image": "/uploads/deadzone/UE_09_PIE_Arrival.webp",
+    "cover_image": "/uploads/deadzone/frame-1.webp",
     "subtitle": "绕去医院再找一只急救包，还是带着现有物资直奔撤离点？",
-    "intro": "在封锁城区里，商铺、医院和检查站之间的路线取决于你还缺什么，以及背包还能装下什么。成功撤离才能把本局搜集的物资带回仓库。",
+    "intro": "在封锁城区里，商铺、医院和检查站之间的路线取决于你还缺什么，以及背包还能装下什么。成功撤离才能把本局搜集的物资带回仓库。 战术整备大厅作为独立 UI 原型展示，尚未接入射击关卡。",
     "responsibilities": "城区白盒与动线设计、医院模块化资产、物资制作、背包交互与撤离结算",
     "designFocus": [
       "关卡设计",
@@ -1013,38 +1013,63 @@
     "publishStatus": "published",
     "screenshotSet": [
       {
-        "url": "/uploads/deadzone/04_Avenue.webp"
+        "url": "/uploads/deadzone/frame-21.webp"
       },
       {
-        "url": "/uploads/deadzone/UE_10_PIE_Emergency.webp"
+        "url": "/uploads/deadzone/frame-12.webp"
       },
       {
-        "url": "/uploads/deadzone/UE_11_PIE_Link.webp"
+        "url": "/uploads/deadzone/frame-60.webp"
       },
       {
-        "url": "/uploads/deadzone/08_Checkpoint.webp"
+        "url": "/uploads/deadzone/frame-54.webp"
       },
       {
-        "url": "/uploads/deadzone/09_Exit.webp"
+        "url": "/uploads/deadzone/frame-57.webp"
       }
     ],
     "visualGroups": [
       {
-        "id": "dzscene",
-        "key": "scene",
-        "title": "封锁城区",
+        "id": "dzui",
+        "key": "ui",
+        "title": "主菜单与战术整备原型",
         "items": [
           {
-            "url": "/uploads/deadzone/10_Aerial.webp"
+            "url": "/uploads/deadzone/frame-1.webp"
           },
           {
-            "url": "/uploads/deadzone/11_StreetView.webp"
+            "url": "/uploads/deadzone/frame-21.webp"
           },
           {
-            "url": "/uploads/deadzone/UE_09_PIE_Arrival.webp"
+            "url": "/uploads/deadzone/frame-12.webp"
           },
           {
-            "url": "/uploads/deadzone/UE_11_PIE_Link.webp"
+            "url": "/uploads/deadzone/frame-9.webp"
+          }
+        ]
+      },
+      {
+        "id": "dzscene",
+        "key": "scene",
+        "title": "封锁城区 · 关卡实测",
+        "items": [
+          {
+            "url": "/uploads/deadzone/frame-63.webp"
+          },
+          {
+            "url": "/uploads/deadzone/frame-59.webp"
+          },
+          {
+            "url": "/uploads/deadzone/frame-51.webp"
+          },
+          {
+            "url": "/uploads/deadzone/frame-54.webp"
+          },
+          {
+            "url": "/uploads/deadzone/frame-56.webp"
+          },
+          {
+            "url": "/uploads/deadzone/frame-57.webp"
           }
         ]
       }
@@ -1081,9 +1106,9 @@
         "text": "先用主路串起安全屋、商铺、住宅与医院，再用导航网格检查路口和建筑周围的可行走区域。替换建筑后，从街面重新观察检查站和出口，确认玩家在接近时能看到通道。",
         "images": [
           "/uploads/deadzone/04_12_Player_Routes.webp",
-          "/uploads/deadzone/04_13_NavMesh.webp",
-          "/uploads/deadzone/08_Checkpoint.webp",
-          "/uploads/deadzone/09_Exit.webp"
+          "/uploads/deadzone/frame-36.webp",
+          "/uploads/deadzone/frame-38.webp",
+          "/uploads/deadzone/frame-44.webp"
         ],
         "docs": [],
         "flow": "",
@@ -1095,8 +1120,8 @@
         "title": "物品体积如何影响路线",
         "text": "城区配置了 36 个搜刮点和 36 种物资。一个小型急救包占四格，一只维修工具箱占六格。即使负重允许，玩家也可能需要放弃一件物资，或提前结束搜索。",
         "images": [
-          "/uploads/deadzone/PBR_Medical.webp",
-          "/uploads/deadzone/PBR_Tools.webp"
+          "/uploads/deadzone/frame-72.webp",
+          "/uploads/deadzone/frame-76.webp"
         ],
         "docs": [],
         "flow": "",
@@ -1104,6 +1129,14 @@
       }
     ],
     "developmentLinks": [
+      {
+        "label": "交互与场景图集 · 35 张截图",
+        "url": "/uploads/deadzone/index.html"
+      },
+      {
+        "label": "战术整备与仓库 UI",
+        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa3"
+      },
       {
         "label": "搜刮、背包与撤离结算",
         "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa0"
