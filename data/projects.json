@@ -1014,19 +1014,22 @@
     "publishStatus": "published",
     "screenshotSet": [
       {
-        "url": "/uploads/deadzone/frame-21.webp"
+        "url": "/uploads/deadzone/frame-68.webp"
       },
       {
-        "url": "/uploads/deadzone/frame-12.webp"
+        "url": "/uploads/deadzone/frame-63.webp"
+      },
+      {
+        "url": "/uploads/deadzone/frame-80.webp"
+      },
+      {
+        "url": "/uploads/deadzone/frame-81.webp"
       },
       {
         "url": "/uploads/deadzone/frame-60.webp"
       },
       {
-        "url": "/uploads/deadzone/frame-54.webp"
-      },
-      {
-        "url": "/uploads/deadzone/frame-57.webp"
+        "url": "/uploads/deadzone/frame-77.webp"
       }
     ],
     "visualGroups": [
@@ -1052,11 +1055,8 @@
       {
         "id": "dzscene",
         "key": "scene",
-        "title": "封锁城区 · 关卡实测",
+        "title": "第一人称实机与驾驶测试",
         "items": [
-          {
-            "url": "/uploads/deadzone/frame-63.webp"
-          },
           {
             "url": "/uploads/deadzone/frame-59.webp"
           },
@@ -1065,6 +1065,9 @@
           },
           {
             "url": "/uploads/deadzone/frame-54.webp"
+          },
+          {
+            "url": "/uploads/deadzone/frame-71.webp"
           },
           {
             "url": "/uploads/deadzone/frame-56.webp"

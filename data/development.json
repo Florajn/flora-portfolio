@@ -194,7 +194,7 @@
       "C++",
       "SaveGame"
     ],
-    "cover": "/uploads/deadzone/frame-60.webp",
+    "cover": "/uploads/deadzone/frame-77.webp",
     "blocks": [
       {
         "id": "dz0b0",
@@ -273,11 +273,11 @@
         "items": [
           {
             "url": "/uploads/deadzone/frame-72.webp",
-            "caption": "搜索货架 · 对照容器和背包"
+            "caption": "第七阶段搜刮测试 · 对照容器和背包"
           },
           {
             "url": "/uploads/deadzone/frame-76.webp",
-            "caption": "急救包占用相邻的四个格位"
+            "caption": "第七阶段背包测试 · 急救包占四格"
           }
         ]
       },
@@ -413,11 +413,11 @@
         "items": [
           {
             "url": "/uploads/deadzone/frame-76.webp",
-            "caption": "局内验证 · 对照背包中的图标与底部快捷栏"
+            "caption": "第七阶段背包测试 · 图标与底部快捷栏"
           },
           {
             "url": "/uploads/deadzone/frame-77.webp",
-            "caption": "使用物资时的第一人称画面"
+            "caption": "分诊帐篷中的医疗物资 · 第八阶段实机"
           }
         ]
       }
