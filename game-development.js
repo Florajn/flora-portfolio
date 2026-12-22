@@ -162,9 +162,16 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
     return h("span", { className: "dev-badge", "data-status": project.status }, statuses[project.status]);
   }
 
+  function coverButton(project) {
+    return project.cover && h("button", { type:"button", className:"flora-magnify",
+      "data-cover":mediaUrl(project.cover), "aria-label":"放大封面："+project.title, title:"放大封面" });
+  }
+
   function listCard(project) {
     if (project.category === "prototype") return prototypeCard(project);
-    return h(Link, { key: project.id, className: "dev-card", to: basePath + "/" + project.id + query },
+    return h("article", {key:project.id, className:"dev-card"},
+      coverButton(project),
+      h(Link, {className:"flora-card-link", to: basePath + "/" + project.id + query },
       h("div", { className: "dev-card-media" }, project.cover ? picture(project.cover, "", { width: 640, height: 360, sizes: gridImageSizes }) :
         h("span", { className: "dev-card-placeholder", "aria-hidden": "true" }, "</>")),
       h("div", { className: "dev-card-body" },
@@ -173,14 +180,14 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
         h("p", null, project.summary),
         projectTags(project).length > 0 && h("ul", { className: "dev-card-tech" },
           projectTags(project).map(name => h("li", { key: name }, name))),
-        h("span", { className: "dev-card-link", "aria-hidden": "true" }, "查看项目 →")));
+        h("span", { className: "dev-card-link", "aria-hidden": "true" }, "查看项目 →"))));
   }
 
   function prototypeCard(project) {
     const game = project.game || {};
     const detailUrl = basePath + "/" + project.id + query;
     const summaryId = "prototype-summary-" + project.id;
-    return h("article", { key: project.id, className: "dev-card dev-card--prototype" },
+    return h("article", { key: project.id, className: "dev-card dev-card--prototype" }, coverButton(project),
       h(Link, { className: "dev-card-media", to: detailUrl, tabIndex: -1, "aria-hidden": "true" },
         project.cover ? picture(project.cover, "", { width: 640, height: 360 }) :
           h("span", { className: "dev-card-placeholder", "aria-hidden": "true" }, "</>"),

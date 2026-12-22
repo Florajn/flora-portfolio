@@ -7,7 +7,7 @@
 <section><figure><img id="screen" tabindex="0" role="button" aria-label="放大截图"><div class="line"><button id="prev">← 上一张</button><output aria-live="polite"></output><button id="next">下一张 →</button></div></figure>
 <aside><small></small><h2></h2><p></p><div id="choices"></div></aside></section>
 <footer><span>UE 5.7　/　项目截图展示 · 点击图片放大，方向键切换</span><a href="https://www.flora-fxy.com/uploads/deadzone/credits.txt">第三方素材署名 ↗</a></footer></main>
-<dialog><img alt="截图大图"><button>关闭 ×</button></dialog>
+<link rel="stylesheet" href="/shared/viewer.css?v=1"><script defer src="/shared/viewer.js?v=1"></script>
 <script>
 const groups=[
 ['主菜单','MENU','从标题画面到出生区域','对照默认、悬停与按下三种状态，观察「进入游戏」按钮的边框和亮度。进入区域页后，地图高亮与右侧资源预览共同说明当前选择。',[[1,'标题画面'],[2,'悬停'],[20,'按下'],[21,'区域选择'],[3,'锁定区域']]],
@@ -16,7 +16,7 @@ const groups=[
 ['城区搭建','LEVEL DESIGN','医院入口的四次变化','先用白盒确定建筑间距，再加入玻璃幕墙和急诊标志。分诊帐篷收窄了入口，黄昏灯光将视线引向两个门洞。',[[36,'白盒'],[38,'立面替换'],[40,'分诊帐篷'],[44,'黄昏照明']]],
 ['街区实测','PLAY IN EDITOR','步行与驾驶的视线','步行时可以贴近商铺和避难所辨认招牌。驾驶时，镜头抬高到车后，路口、车距和道路宽度成为画面中心。',[[63,'避难所'],[59,'商铺'],[51,'救护车'],[60,'分诊区'],[68,'病区入口'],[54,'检查站'],[56,'轿车'],[57,'SUV']]],
 ['局内搜刮','INVENTORY','从货架到随身背包','这组画面来自局内测试。打开容器后，随身背包与容器并排显示。急救包占用连续四格，放入背包后还能在底部快捷栏看到它。',[[71,'货架'],[72,'搜索'],[73,'整理格位'],[76,'急救包'],[77,'使用物品']]]]
-const $=s=>document.querySelector(s),photo=$('#screen'),dialog=$('dialog'),sources={}
+const $=s=>document.querySelector(s),photo=$('#screen'),sources={}
 let chapter=0,index=0
 function buttons(parent,items,active,fn){
  $(parent).replaceChildren(...items.map((label,i)=>{const el=document.createElement('button');el.textContent=label;el.setAttribute('aria-pressed',i===active);el.onclick=()=>{fn(i);$(parent).children[i].focus({preventScroll:true})};return el}))
@@ -25,7 +25,7 @@ function render(c,i){
  chapter=c;index=i
  const [name,en,title,desc,frames]=groups[c], [id,label]=frames[i]
  photo.src=sources[id]||'frame-'+id+'.webp';photo.alt=name+' · '+label
- $('dialog img').src=photo.src
+
  $('small').textContent='0'+(c+1)+' / '+en;$('h2').textContent=title;$('p').textContent=desc
  $('output').textContent=label+'  '+(i+1)+' / '+frames.length
  buttons('nav',groups.map(g=>g[0]),c,j=>render(j,0))
@@ -33,8 +33,13 @@ function render(c,i){
 }
 function step(n){const l=groups[chapter][4].length;render(chapter,(index+l+n)%l)}
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
-photo.onclick=()=>dialog.showModal();photo.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();photo.click()}}
-dialog.onclick=()=>dialog.close()
+photo.onclick=()=>{
+ const slides=groups.flatMap(([name,,,,frames],c)=>frames.map(([id,label],i)=>({
+   src:sources[id]||'frame-'+id+'.webp',caption:name+' · '+label,c,i
+ })))
+ window.openFloraViewer(slides,slides.findIndex(s=>s.c===chapter&&s.i===index),n=>render(slides[n].c,slides[n].i))
+};photo.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();photo.click()}}
+
 document.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}
 render(0,0)
 </script></html>
