@@ -1,5 +1,362 @@
 [
   {
+    "id": "d3991a3e-0e6f-48b8-a793-cd712ba92fa0",
+    "title": "《末日封锁：最后撤离》搜刮、背包与撤离结算",
+    "category": "gameplay",
+    "projectType": "搜刮、背包与撤离结算",
+    "publishStatus": "published",
+    "status": "in-progress",
+    "summary": "背包还剩六格，为什么装不下一个六格的工具箱？从一次拾取看 UE5 如何检查空间、负重和撤离结果。",
+    "stack": "UE5 / C++ / SaveGame",
+    "tags": [
+      "UE5",
+      "C++",
+      "SaveGame"
+    ],
+    "cover": "/uploads/deadzone/UE_09_PIE_Arrival.webp",
+    "blocks": [
+      {
+        "id": "dz0b0",
+        "type": "heading",
+        "level": 2,
+        "text": "药柜和货架里有什么？"
+      },
+      {
+        "id": "dz0b1",
+        "type": "paragraph",
+        "text": "我给城区配置了 36 个搜刮点。便利店把即食食品、饮品和零食分到不同货架，医院则把物资分到门诊药柜、急诊医疗箱和护士站。玩家可以根据缺少的补给选择下一站。"
+      },
+      {
+        "id": "dz0b2",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/11_StreetView.webp",
+            "caption": "沿街商铺"
+          },
+          {
+            "url": "/uploads/deadzone/UE_10_PIE_Emergency.webp",
+            "caption": "医院急诊入口"
+          }
+        ]
+      },
+      {
+        "id": "dz0b3",
+        "type": "heading",
+        "level": 2,
+        "text": "能拿多重，能放在哪？"
+      },
+      {
+        "id": "dz0b4",
+        "type": "table",
+        "headers": [
+          "物资",
+          "占格",
+          "单件重量（kg）",
+          "堆叠上限"
+        ],
+        "rows": [
+          [
+            "午餐肉罐头",
+            "1 × 1",
+            "0.40",
+            "6"
+          ],
+          [
+            "小型急救包",
+            "2 × 2",
+            "0.65",
+            "4"
+          ],
+          [
+            "维修工具箱",
+            "3 × 2",
+            "2.80",
+            "1"
+          ]
+        ]
+      },
+      {
+        "id": "dz0b5",
+        "type": "paragraph",
+        "text": "物品从容器转入背包时，先把这批物品的重量加到当前负重上。超重就停止转移。通过检查后，手动拖放会检查目标格，自动收入则会寻找可用位置。"
+      },
+      {
+        "id": "dz0b6",
+        "type": "paragraph",
+        "text": "例如，六个空格散在背包四角，工具箱就放不进去。把零散物资挪到一侧，腾出连续的 2 × 3 区域，再把工具箱旋转一次，就能装下。小型急救包是正方形，旋转也不会省出空间。"
+      },
+      {
+        "id": "dz0b7",
+        "type": "heading",
+        "level": 2,
+        "text": "如果仓库只装得下一半呢？"
+      },
+      {
+        "id": "dz0b8",
+        "type": "paragraph",
+        "text": "撤离结算前，ResolveRun 会备份物品列表，再逐件把随身物资转进仓库。只要有一件放不下，就恢复整份列表并返回失败，避免同一批战利品分散在两个位置。未能撤离时，系统清除背包中的物品，保留仓库库存。"
+      },
+      {
+        "id": "dz0b9",
+        "type": "paragraph",
+        "text": "局内存档单独处理。读档时先检查存档版本，再校验物品数据。校验失败就恢复读取前的状态。"
+      }
+    ],
+    "attachments": [],
+    "screenshots": [],
+    "game": {
+      "enabled": false
+    },
+    "pinned": false,
+    "order": 0,
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "links": [
+      {
+        "label": "返回《末日封锁：最后撤离》游戏作品",
+        "url": "/#/project/5"
+      },
+      {
+        "label": "36 种搜刮物资的制作",
+        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa1"
+      },
+      {
+        "label": "从医院白盒到可通行的连廊",
+        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa2"
+      }
+    ]
+  },
+  {
+    "id": "d3991a3e-0e6f-48b8-a793-cd712ba92fa1",
+    "title": "《末日封锁：最后撤离》36 种搜刮物资的制作",
+    "category": "art-workflow",
+    "projectType": "36 种搜刮物资的制作",
+    "publishStatus": "published",
+    "status": "in-progress",
+    "summary": "以小型急救包为例，展示同一件物品怎样对应场景模型、包装贴图、背包图标和玩法数据。",
+    "stack": "Blender / PBR / FBX / UE5",
+    "tags": [
+      "Blender",
+      "PBR",
+      "FBX",
+      "UE5"
+    ],
+    "cover": "/uploads/deadzone/PBR_Medical.webp",
+    "blocks": [
+      {
+        "id": "dz1b0",
+        "type": "heading",
+        "level": 2,
+        "text": "先看轮廓，再看包装"
+      },
+      {
+        "id": "dz1b1",
+        "type": "paragraph",
+        "text": "罐头和饮料都接近圆柱形，缩小后主要靠标签色块区分。医疗物资里，急救包有提手和硬壳，药板则靠扁平轮廓和重复排列的药粒辨认。把同类物品放在一张图里，最容易找出外形过于相似的两件。"
+      },
+      {
+        "id": "dz1b2",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/PBR_Food.webp",
+            "caption": "食品与饮料"
+          },
+          {
+            "url": "/uploads/deadzone/PBR_Tools.webp",
+            "caption": "工具与电子物资"
+          }
+        ]
+      },
+      {
+        "id": "dz1b3",
+        "type": "heading",
+        "level": 2,
+        "text": "拆开看一只急救包"
+      },
+      {
+        "id": "dz1b4",
+        "type": "paragraph",
+        "text": "急救包沿用 Med 这个物品编号。模型上保留提手、搭扣和箱体分缝，印刷信息集中在包装贴图上。缩成背包图标后，红色箱体、黑色提手和白十字仍然清晰。"
+      },
+      {
+        "id": "dz1b5",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/Wire_Med.webp",
+            "caption": "箱体与提手的造型"
+          },
+          {
+            "url": "/uploads/deadzone/T_LZ_Med.webp",
+            "caption": "Print_Med 包装贴图"
+          },
+          {
+            "url": "/uploads/deadzone/I_LZ_Med.webp",
+            "caption": "I_LZ_Med 背包图标"
+          }
+        ]
+      },
+      {
+        "id": "dz1b6",
+        "type": "heading",
+        "level": 2,
+        "text": "导入后核对两种尺寸"
+      },
+      {
+        "id": "dz1b7",
+        "type": "paragraph",
+        "text": "FBX 导入记录中，急救包的三轴尺寸为 22 × 11.25 × 17 厘米，带有两套 UV 和七个材质槽。检查场景比例时看模型尺寸，检查背包交互时看物品表里的 2 × 2 占格、0.65 千克单重和 4 件堆叠上限。"
+      }
+    ],
+    "attachments": [],
+    "screenshots": [],
+    "game": {
+      "enabled": false
+    },
+    "pinned": false,
+    "order": 1,
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "links": [
+      {
+        "label": "返回《末日封锁：最后撤离》游戏作品",
+        "url": "/#/project/5"
+      },
+      {
+        "label": "搜刮、背包与撤离结算",
+        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa0"
+      },
+      {
+        "label": "从医院白盒到可通行的连廊",
+        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa2"
+      }
+    ]
+  },
+  {
+    "id": "d3991a3e-0e6f-48b8-a793-cd712ba92fa2",
+    "title": "《末日封锁：最后撤离》从医院白盒到可通行的连廊",
+    "category": "art-workflow",
+    "projectType": "从医院白盒到可通行的连廊",
+    "publishStatus": "published",
+    "status": "in-progress",
+    "summary": "用医院入口和二层连廊串起关卡白盒、模块拆分、材质制作与 UE5 第一人称检查。",
+    "stack": "Blender / UV / PBR / UE5",
+    "tags": [
+      "Blender",
+      "UV",
+      "PBR",
+      "UE5"
+    ],
+    "cover": "/uploads/deadzone/05_Hero.webp",
+    "blocks": [
+      {
+        "id": "dz2b0",
+        "type": "heading",
+        "level": 2,
+        "text": "先确定玩家从哪里进入"
+      },
+      {
+        "id": "dz2b1",
+        "type": "paragraph",
+        "text": "白盒阶段先留出门厅、走廊和房间开口。替换建筑时，我把幕墙、入口雨棚、标识和机电设备拆开，重复的外墙单元沿楼层排列，门诊和急诊用不同的入口标志区分。"
+      },
+      {
+        "id": "dz2b2",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/04_08_Hospital_Cutaway.webp",
+            "caption": "医院白盒剖视"
+          },
+          {
+            "url": "/uploads/deadzone/09_Kit.webp",
+            "caption": "立面、标识和设备模块"
+          }
+        ]
+      },
+      {
+        "id": "dz2b3",
+        "type": "heading",
+        "level": 2,
+        "text": "从单元回到整栋楼"
+      },
+      {
+        "id": "dz2b4",
+        "type": "paragraph",
+        "text": "先在装配视图里看立面节奏，再单独检查窗框边线和 UV 排布。回到材质预览时，重点看深色玻璃、浅色框架和红色急诊标识能否拉开明度差。"
+      },
+      {
+        "id": "dz2b5",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/BL_01_Assembly.webp",
+            "caption": "Blender 装配"
+          },
+          {
+            "url": "/uploads/deadzone/BL_02_Wireframe.webp",
+            "caption": "窗框线框"
+          },
+          {
+            "url": "/uploads/deadzone/BL_03_PackedUV.webp",
+            "caption": "UV 排布"
+          },
+          {
+            "url": "/uploads/deadzone/BL_04_PBR.webp",
+            "caption": "材质预览"
+          }
+        ]
+      },
+      {
+        "id": "dz2b6",
+        "type": "heading",
+        "level": 2,
+        "text": "把相机降到玩家视线"
+      },
+      {
+        "id": "dz2b7",
+        "type": "paragraph",
+        "text": "从街道靠近时，雨棚会遮住部分立面，入口上方的字比楼顶轮廓更有用。走进连廊后，连续窗框把视线引向另一端。下面两张图来自 UE5 编辑器内运行测试。"
+      },
+      {
+        "id": "dz2b8",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/UE_09_PIE_Arrival.webp",
+            "caption": "门诊入口的第一人称视角"
+          },
+          {
+            "url": "/uploads/deadzone/UE_11_PIE_Link.webp",
+            "caption": "连廊内的通行视角"
+          }
+        ]
+      }
+    ],
+    "attachments": [],
+    "screenshots": [],
+    "game": {
+      "enabled": false
+    },
+    "pinned": false,
+    "order": 2,
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "links": [
+      {
+        "label": "返回《末日封锁：最后撤离》游戏作品",
+        "url": "/#/project/5"
+      },
+      {
+        "label": "搜刮、背包与撤离结算",
+        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa0"
+      },
+      {
+        "label": "36 种搜刮物资的制作",
+        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa1"
+      }
+    ]
+  },
+  {
     "title": "Unity｜房车载具控制与交互系统开发",
     "category": "gameplay",
     "status": "completed",

@@ -991,5 +991,143 @@
     "updated_at": "2026-12-19T15:00:00Z",
     "team_type": "个人",
     "responsibilities": "个人开发。我在 Blender 中整理角色骨骼和场景模型，在 UE5 中搭建三关，用 C++ 控制动作切换、机关和任务计数，并为三关制作不同主题的 HUD。"
+  },
+  {
+    "id": 5,
+    "title": "末日封锁：最后撤离",
+    "category": "独立开发",
+    "project_type": "第一人称搜打撤",
+    "engine": "UE5",
+    "platform": "PC",
+    "status": "开发中",
+    "tools": "Unreal Engine 5.7、Blender、C++",
+    "tags": "UE5、搜打撤、背包系统、关卡设计",
+    "cover_image": "/uploads/deadzone/UE_09_PIE_Arrival.webp",
+    "subtitle": "绕去医院再找一只急救包，还是带着现有物资直奔撤离点？",
+    "intro": "在封锁城区里，商铺、医院和检查站之间的路线取决于你还缺什么，以及背包还能装下什么。成功撤离才能把本局搜集的物资带回仓库。",
+    "responsibilities": "城区白盒与动线设计、医院模块化资产、物资制作、背包交互与撤离结算",
+    "designFocus": [
+      "关卡设计",
+      "系统设计"
+    ],
+    "publishStatus": "published",
+    "screenshotSet": [
+      {
+        "url": "/uploads/deadzone/04_Avenue.webp"
+      },
+      {
+        "url": "/uploads/deadzone/UE_10_PIE_Emergency.webp"
+      },
+      {
+        "url": "/uploads/deadzone/UE_11_PIE_Link.webp"
+      },
+      {
+        "url": "/uploads/deadzone/08_Checkpoint.webp"
+      },
+      {
+        "url": "/uploads/deadzone/09_Exit.webp"
+      }
+    ],
+    "visualGroups": [
+      {
+        "id": "dzscene",
+        "key": "scene",
+        "title": "封锁城区",
+        "items": [
+          {
+            "url": "/uploads/deadzone/10_Aerial.webp"
+          },
+          {
+            "url": "/uploads/deadzone/11_StreetView.webp"
+          },
+          {
+            "url": "/uploads/deadzone/UE_09_PIE_Arrival.webp"
+          },
+          {
+            "url": "/uploads/deadzone/UE_11_PIE_Link.webp"
+          }
+        ]
+      }
+    ],
+    "videoItems": [],
+    "gameplayModules": [
+      {
+        "name": "选择目的地",
+        "intro": "缺少食物时搜索便利店货架，需要医疗物资时前往门诊药柜或急诊医疗箱。",
+        "id": "dzm0",
+        "media": [],
+        "flow": ""
+      },
+      {
+        "name": "整理背包",
+        "intro": "罐头可以堆叠，工具箱需要连续六格。调整摆放方向后，还要给下一件物资留出负重。",
+        "id": "dzm1",
+        "media": [],
+        "flow": ""
+      },
+      {
+        "name": "带出物资",
+        "intro": "成功撤离后，背包物资转入仓库。撤离失败会损失本局随身物资。",
+        "id": "dzm2",
+        "media": [],
+        "flow": ""
+      }
+    ],
+    "designModules": [
+      {
+        "id": "dzlevel",
+        "key": "level",
+        "title": "从街区白盒到撤离出口",
+        "text": "先用主路串起安全屋、商铺、住宅与医院，再用导航网格检查路口和建筑周围的可行走区域。替换建筑后，从街面重新观察检查站和出口，确认玩家在接近时能看到通道。",
+        "images": [
+          "/uploads/deadzone/04_12_Player_Routes.webp",
+          "/uploads/deadzone/04_13_NavMesh.webp",
+          "/uploads/deadzone/08_Checkpoint.webp",
+          "/uploads/deadzone/09_Exit.webp"
+        ],
+        "docs": [],
+        "flow": "",
+        "table": ""
+      },
+      {
+        "id": "dzsystem",
+        "key": "system",
+        "title": "物品体积如何影响路线",
+        "text": "城区配置了 36 个搜刮点和 36 种物资。一个小型急救包占四格，一只维修工具箱占六格。即使负重允许，玩家也可能需要放弃一件物资，或提前结束搜索。",
+        "images": [
+          "/uploads/deadzone/PBR_Medical.webp",
+          "/uploads/deadzone/PBR_Tools.webp"
+        ],
+        "docs": [],
+        "flow": "",
+        "table": ""
+      }
+    ],
+    "developmentLinks": [
+      {
+        "label": "搜刮、背包与撤离结算",
+        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa0"
+      },
+      {
+        "label": "36 种搜刮物资的制作",
+        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa1"
+      },
+      {
+        "label": "从医院白盒到可通行的连廊",
+        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa2"
+      }
+    ],
+    "documents": [
+      {
+        "name": "场景与车辆第三方素材署名",
+        "url": "/uploads/deadzone/credits.txt",
+        "type": "txt"
+      }
+    ],
+    "sections": "[]",
+    "created_at": "2026-12-22T10:00:00Z",
+    "updated_at": "2026-12-22T10:00:00Z",
+    "pinned": false,
+    "order": 4
   }
 ]

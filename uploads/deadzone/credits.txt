@@ -1,0 +1,40 @@
+# DeadZone · Phase 06 · Third-party model credits
+
+## Realistic Cars by vinish.dev
+[Realistic Cars](https://vinish.dev/free-3d-models/realistic-cars) by [vinish.dev](https://vinish.dev/), licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+
+Luxury SUV, Executive Sedan, Hot Hatchback, Electric Fastback, Boxy Off-Roader. Modified for DeadZone with Blender conversion, UE materials and placement. The SUV and sedan use separate wheel pivots, a custom controller and collision. Original authors do not endorse these modifications. Retain the attribution, source, license and change notice in any release.
+
+- [boxy-off-roader](https://models.vinish.dev/realistic-cars/boxy-off-roader.glb)
+- [electric-fastback](https://models.vinish.dev/realistic-cars/electric-fastback.glb)
+- [executive-sedan](https://models.vinish.dev/realistic-cars/executive-sedan.glb)
+- [hot-hatchback](https://models.vinish.dev/realistic-cars/hot-hatchback.glb)
+- [luxury-suv](https://models.vinish.dev/realistic-cars/luxury-suv.glb)
+
+## 3DAssets.dev · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [estate-boot-open](https://3dassets.dev/assets/car-park-and-road-vehicle-fleet-estate-boot-open-f812f9bd) · 3DAssets.dev · CC0 1.0 · GLB → Blender → FBX, adapted scale and materials.
+- [panel-van-doors-open](https://3dassets.dev/assets/car-park-and-road-vehicle-fleet-panel-van-doors-open-046fd90f) · 3DAssets.dev · CC0 1.0 · GLB → Blender → FBX, adapted scale and materials.
+- [police-car](https://3dassets.dev/assets/car-park-and-road-vehicle-fleet-police-car-39c206c9) · 3DAssets.dev · CC0 1.0 · GLB → Blender → FBX, adapted scale and materials.
+- [grocery](https://3dassets.dev/assets/fresh-produce-and-groceries-weekly-shop-unpacked-25462abc) · 3DAssets.dev · CC0 1.0 · GLB → Blender → FBX, adapted scale and materials.
+
+## Poly Haven · [CC0](https://polyhaven.com/license)
+
+- [bleach_bottle](https://polyhaven.com/a/bleach_bottle)
+- [cardboard_box_01](https://polyhaven.com/a/cardboard_box_01)
+- [covered_car](https://polyhaven.com/a/covered_car)
+- [fire_hydrant](https://polyhaven.com/a/fire_hydrant)
+- [hand_truck](https://polyhaven.com/a/hand_truck)
+- [metal_trash_can](https://polyhaven.com/a/metal_trash_can)
+- [old_military_crate](https://polyhaven.com/a/old_military_crate)
+- [old_tyre](https://polyhaven.com/a/old_tyre)
+- [painted_wooden_bench](https://polyhaven.com/a/painted_wooden_bench)
+- [plastic_container](https://polyhaven.com/a/plastic_container)
+- [plastic_crate_01](https://polyhaven.com/a/plastic_crate_01)
+- [plastic_jerrycan](https://polyhaven.com/a/plastic_jerrycan)
+- [plastic_monobloc_chair_01](https://polyhaven.com/a/plastic_monobloc_chair_01)
+- [portable_generator](https://polyhaven.com/a/portable_generator)
+- [trashbag](https://polyhaven.com/a/trashbag)
+- [vintage_suitcase](https://polyhaven.com/a/vintage_suitcase)
+- [wheelchair_01](https://polyhaven.com/a/wheelchair_01)
+
