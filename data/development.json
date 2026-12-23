@@ -1,5 +1,104 @@
 [
   {
+    "id": "d3991a3e-0e6f-48b8-a793-cd712ba92fa4",
+    "title": "《末日封锁：最后撤离》模块化建筑资产制作文档",
+    "category": "art-workflow",
+    "projectType": "模块化建筑资产",
+    "publishStatus": "published",
+    "status": "completed",
+    "summary": "医院、便利店和住宅街区共用哪些构件？从一排 3.25 米开间的窗框讲起，附 24 页制作文档和 132 个模块的参数清单。",
+    "stack": "Blender / UE5 / LOD / 双 UV",
+    "tags": [
+      "Blender",
+      "UE5",
+      "LOD",
+      "双 UV"
+    ],
+    "cover": "/uploads/deadzone/09_Kit.webp",
+    "blocks": [
+      {
+        "id": "dzkit-0",
+        "type": "paragraph",
+        "text": "文末可预览或下载完整 PDF。第 6 页是幕墙装配算例，第 17–22 页按模块列出尺寸、材质槽和各级 LOD 的三角面数，最后两页可按建筑查找源文件。"
+      },
+      {
+        "id": "dzkit-1",
+        "type": "heading",
+        "text": "3 米窗框怎样装进 3.25 米开间",
+        "level": 2
+      },
+      {
+        "id": "dzkit-2",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/09_Kit.webp",
+            "caption": "市立医院拆件图"
+          },
+          {
+            "url": "/uploads/deadzone/Curtain.jpg",
+            "caption": "幕墙近景，检查窗框与玻璃的搭接"
+          }
+        ]
+      },
+      {
+        "id": "dzkit-3",
+        "type": "paragraph",
+        "text": "医院主楼相邻两扇窗的中心相距 3.25 米。将标准窗框沿局部 Y 轴缩放到 1.08333 倍，窗下板和玻璃沿用同一比例。原宽 2.93 米的玻璃装配后约宽 3.174 米，两边各比窗框窄约 38 毫米。这个差值能否被框料遮住，还要从侧面检查。"
+      },
+      {
+        "id": "dzkit-4",
+        "type": "heading",
+        "text": "便利店的门头和货架怎样拆分",
+        "level": 2
+      },
+      {
+        "id": "dzkit-5",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/NovaKit.jpg",
+            "caption": "NOVA 便利店的门头、货架和设备"
+          },
+          {
+            "url": "/uploads/deadzone/NovaStore.jpg",
+            "caption": "封锁状态下的便利店外立面"
+          }
+        ]
+      },
+      {
+        "id": "dzkit-6",
+        "type": "paragraph",
+        "text": "便利店的灯箱沿街角转折，货架按室内通道排列。第 10 页把这两组构件分开列出，并对照引擎中的门头和入口。屋顶设备与医院共用，修改后需要回到两处检查底座是否贴合屋面。"
+      }
+    ],
+    "attachments": [
+      {
+        "name": "《末日封锁：最后撤离》模块化建筑资产制作文档.pdf",
+        "url": "/uploads/deadzone/ModularAssets.pdf",
+        "type": "pdf",
+        "size": "24 页 · 2.1 MB"
+      }
+    ],
+    "screenshots": [],
+    "game": {
+      "enabled": false
+    },
+    "pinned": false,
+    "order": 0,
+    "publishedAt": "2026-12-23T06:05:00Z",
+    "links": [
+      {
+        "label": "医院入口搭建与连廊通行测试",
+        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa2"
+      },
+      {
+        "label": "返回游戏项目",
+        "url": "/#/project/5"
+      }
+    ]
+  },
+  {
     "id": "d3991a3e-0e6f-48b8-a793-cd712ba92fa3",
     "title": "《末日封锁：最后撤离》整备大厅的配装与物资管理",
     "category": "technical-art",
