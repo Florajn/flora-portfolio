@@ -42,13 +42,13 @@
 @media(prefers-reduced-motion:reduce) {
  .channel-card { transition:none; }
 }
-.channel-card.arcade-games .channel-art { background:linear-gradient(90deg,#10291bd9,#10291b24),url("/images/home-cabinet.webp") center 41% / 132% auto; }
-.channel-card.arcade-lab .channel-art { background:linear-gradient(90deg,#182644d9,#18264415),url("/images/design-lab/category-art.webp") left 38% / cover,#263d64; }
+.channel-card.arcade-games .channel-art { background:linear-gradient(90deg,#10291bd9,#10291b24),url("/images/optimized/home-home-cabinet.webp") center 41% / 132% auto; }
+.channel-card.arcade-lab .channel-art { background:linear-gradient(90deg,#182644d9,#18264415),url("/images/optimized/home-category-art.webp") left 38% / cover,#263d64; }
 .channel-card.arcade-development .channel-art {
   background:repeating-linear-gradient(0deg,#284032 0 1px,transparent 1px 18px),var(--panel);
 }
 .channel-card.arcade-development .channel-art span { font-size:clamp(.78rem,1.8vw,1.35rem); }
-.channel-card.arcade-resume .channel-art { background:linear-gradient(90deg,#392132e8,#39213225),url("/resume-interactive/envelope-front.webp?v=clean") 70% 48% / auto 185% no-repeat,#533349; }
+.channel-card.arcade-resume .channel-art { background:linear-gradient(90deg,#392132e8,#39213225),url("/images/optimized/home-envelope-front.webp") 70% 48% / auto 185% no-repeat,#533349; }
 .channel-art span { background:#101626dc; }
 .cabinet-bay { display:grid; place-items:center; min-width:0; }
 .cabinet-model-controls { position:absolute; inset:auto 0 0; display:flex; justify-content:center; align-items:center; gap:10px; color:#d5decb; font-size:.79rem; pointer-events:none; }

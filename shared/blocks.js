@@ -1,4 +1,4 @@
-import { cardImageSizes, publicImageProps, publicVideoPoster } from "./public-media.js?v=1";
+import { cardImageSizes, publicImageProps, publicVideoPoster } from "./public-media.js?v=img2";
 
 /**
  * FLORA CMS 共享内容渲染器

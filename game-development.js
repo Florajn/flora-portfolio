@@ -1,6 +1,6 @@
 import { categories, statuses } from "./game-development-taxonomy.js";
-import { renderBlocks } from "./shared/blocks.js?v=media-3";
-import { isStaticContentHost, publicImageProps } from "./shared/public-media.js?v=1";
+import { renderBlocks } from "./shared/blocks.js?v=img2";
+import { isStaticContentHost, publicImageProps } from "./shared/public-media.js?v=img2";
 import "./shared/attachment-preview.js?v=media-3";
 
 import { inventoryProject } from "./lab/inventory/catalog.js?v=subjects";
@@ -189,7 +189,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
     const summaryId = "prototype-summary-" + project.id;
     return h("article", { key: project.id, className: "dev-card dev-card--prototype" }, coverButton(project),
       h(Link, { className: "dev-card-media", to: detailUrl, tabIndex: -1, "aria-hidden": "true" },
-        project.cover ? picture(project.cover, "", { width: 640, height: 360 }) :
+        project.cover ? picture(project.cover, "", { width: 640, height: 360, sizes: gridImageSizes }) :
           h("span", { className: "dev-card-placeholder", "aria-hidden": "true" }, "</>"),
         game.enabled && h("span", { className: "dev-card-play-tag" }, "PLAYABLE")),
       h("div", { className: "dev-card-body" },
@@ -235,7 +235,7 @@ export default function Development({ react, Link, Hero, Video, id, requestedCat
               h("span", { className: "gdl-card-number" }, String(index + 1).padStart(2, "0")),
               h("span", { className: "gdl-card-label" }, english)),
             h("div", { className: "gdl-card-art", "aria-hidden": "true" },
-              picture(categoryArt[value] || "/images/game-development/" + value + ".webp", "", { width: 480, height: 320 })),
+              picture(categoryArt[value] || "/images/game-development/" + value + ".webp", "", { width: 480, height: 320, sizes: gridImageSizes })),
             h("div", { className: "gdl-card-copy" },
               h("div", { className: "gdl-card-heading" },
                 h("h2", null, label), h("span", { className: "gdl-card-link", "aria-hidden": "true" }, "➜")),

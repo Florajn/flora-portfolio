@@ -1,4 +1,4 @@
-import { imageVariants } from "./public-image-variants.js?v=1";
+import { imageVariants } from "./public-image-variants.js?v=img2";
 
 export const cardImageSizes = "(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) 46vw, 425px";
 export const detailImageSizes = "(max-width: 1170px) calc(100vw - 40px), 1130px";
@@ -29,6 +29,7 @@ export function publicImageProps(src, sizes = detailImageSizes) {
   const sources = imageSources(src);
   if (!sources) return { src };
   return {
+    "data-original": src,
     srcSet: sources.map(({ url, width }) => url + " " + width + "w").join(", "),
     sizes,
     src: sources[0].url,

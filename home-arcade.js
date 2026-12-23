@@ -1,7 +1,7 @@
 const channels = [
-  { title: "在线简历", label: "RESUME", href: "#/resume", theme: "resume", description: "傅秀叶的项目经历与专业能力", image: "/resume-interactive/envelope-front.webp?v=clean" },
-  { title: "游戏作品", label: "GAMES", href: "#/projects", theme: "games", description: "游戏项目与开发实录", image: "/images/home-cabinet.webp" },
-  { title: "游戏策划", label: "DESIGN LAB", href: "#/teardown", theme: "lab", description: "玩法设计、系统研究与作品拆解", image: "/images/design-lab/category-art.webp" },
+  { title: "在线简历", label: "RESUME", href: "#/resume", theme: "resume", description: "傅秀叶的项目经历与专业能力", image: "/images/optimized/home-envelope-front.webp" },
+  { title: "游戏作品", label: "GAMES", href: "#/projects", theme: "games", description: "游戏项目与开发实录", image: "/images/optimized/home-home-cabinet.webp" },
+  { title: "游戏策划", label: "DESIGN LAB", href: "#/teardown", theme: "lab", description: "玩法设计、系统研究与作品拆解", image: "/images/optimized/home-category-art.webp" },
   { title: "游戏开发", label: "GAME DEVELOPMENT", href: "#/development", theme: "development", description: "功能实现、技术原型与开发复盘" },
 ];
 
@@ -39,7 +39,7 @@ export function mountArcade(root) {
             <div class="cabinet-model">
               <img class="cabinet-preview" src="/images/cabinet-preview.webp" width="572" height="690" alt="" fetchpriority="high">
               <canvas tabindex="0" aria-label="3D 街机。拖动机身旋转，方向键选频道，Enter 确认，Escape 返回"></canvas>
-              <p class="cabinet-render-status" role="status">正在加载 3D 街机…</p>
+              <p class="cabinet-render-status" role="status">点击或拖动开启 3D 街机</p>
               <div class="cabinet-model-controls"><span>拖动机身平转</span><button type="button" class="cabinet-reset">重置视角</button></div>
             </div>
             <div class="cabinet-key-guide" aria-label="街机操作提示"></div>
@@ -92,7 +92,6 @@ export function mountArcade(root) {
   let info = false;
   let viewer;
   let viewerLoad;
-  let previewTimer;
   let previewDrag;
   let queuedTurn = 0;
   let previewTurn = 0;
@@ -184,6 +183,7 @@ export function mountArcade(root) {
   }
 
   function action(name) {
+    startViewer();
     switch (name) {
       case "previous":
         move(-1, 0);
@@ -228,6 +228,7 @@ export function mountArcade(root) {
 
   function startViewer() {
     if (viewer || viewerLoad) return;
+    renderStatus.textContent = "正在加载 3D 街机…";
     viewerLoad = import("./cabinet-viewer.js?v=development-1").then(({ createCabinetViewer }) => {
       if (disposed) return;
       viewer = createCabinetViewer(modelHost, channels, { action, move, openChannel, showChannels, motion });
@@ -312,15 +313,10 @@ export function mountArcade(root) {
   window.addEventListener("keydown", onKey);
   window.addEventListener("hashchange", syncView);
   syncView();
-  if (!isExhibit() && !navigator.connection?.saveData) {
-    void preview.decode().catch(() => {}).then(() => {
-      if (!disposed) previewTimer = setTimeout(startViewer, 500);
-    });
-  }
+  canvas.addEventListener("focus", startViewer, { signal: pointers.signal });
   update();
   return () => {
     disposed = true;
-    clearTimeout(previewTimer);
     pointers.abort();
     viewer?.dispose();
     clearTimeout(confirmTimer);
