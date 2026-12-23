@@ -1,12 +1,12 @@
 [
   {
     "id": "d3991a3e-0e6f-48b8-a793-cd712ba92fa3",
-    "title": "《末日封锁：最后撤离》战术整备与仓库 UI",
+    "title": "《末日封锁：最后撤离》整备大厅的配装与物资管理",
     "category": "technical-art",
     "projectType": "UI 技术美术",
     "publishStatus": "published",
     "status": "in-progress",
-    "summary": "从角色装备到空仓库，用 UE5 原生 UMG 验证页面切换、批量选择与多种屏幕比例下的布局。",
+    "summary": "一键换装时，旧装备也需要放回背包。这里用一次满背包换装说明九个装备槽如何一起提交。",
     "stack": "UE5 / UMG / C++ / SceneCapture2D",
     "tags": [
       "UMG",
@@ -16,81 +16,73 @@
     "cover": "/uploads/deadzone/frame-12.webp",
     "blocks": [
       {
-        "id": "dzui0",
         "type": "heading",
+        "text": "换头盔，同时卸下护甲",
         "level": 2,
-        "text": "进入城区之前"
+        "id": "dz3-0"
       },
       {
-        "id": "dzui1",
         "type": "paragraph",
-        "text": "入口页只保留一个主要动作。进入出生区域选择页后，左侧列出可选和锁定的地点，中间标注范围，右侧给出风险和物资类型。"
+        "text": "假设背包已满。拿出新头盔能空出一格，旧头盔和护甲却要占两格。如果先换头盔再处理护甲，就可能只完成半套方案。",
+        "id": "dz3-1"
       },
       {
-        "id": "dzui2",
-        "type": "gallery",
-        "items": [
-          {
-            "url": "/uploads/deadzone/frame-1.webp",
-            "caption": "主菜单"
-          },
-          {
-            "url": "/uploads/deadzone/frame-21.webp",
-            "caption": "中心城区 · 出生区域选择"
-          }
-        ]
-      },
-      {
-        "id": "dzui3",
-        "type": "heading",
-        "level": 2,
-        "text": "用两层切换器管理整备界面"
-      },
-      {
-        "id": "dzui4",
-        "type": "paragraph",
-        "text": "顶部导航切换大厅页面，侧栏再切换装备、背包、回收和快捷方案。两层 WidgetSwitcher 分开管理，查看背包时仍能保留顶部的货币和导航信息。"
-      },
-      {
-        "id": "dzui5",
         "type": "gallery",
         "items": [
           {
             "url": "/uploads/deadzone/frame-12.webp",
-            "caption": "装备与角色属性"
-          },
-          {
-            "url": "/uploads/deadzone/frame-9.webp",
-            "caption": "背包管理"
-          },
-          {
-            "url": "/uploads/deadzone/frame-18.webp",
-            "caption": "回收物资选择"
+            "caption": "装备配置。左栏是穿戴槽，右栏显示当前武器。"
           },
           {
             "url": "/uploads/deadzone/frame-16.webp",
-            "caption": "快捷方案"
+            "caption": "快捷方案保存九个槽位的装备编号。"
           }
-        ]
+        ],
+        "id": "dz3-2"
       },
       {
-        "id": "dzui6",
-        "type": "heading",
-        "level": 2,
-        "text": "同一份状态，几种操作方式"
-      },
-      {
-        "id": "dzui7",
         "type": "paragraph",
-        "text": "默认网格允许拖动交换或合并。筛选、排序或改用列表后，界面会禁用拖动换位，避免显示顺序与真实槽位不一致。快捷方案记录九个穿戴槽，回收任务凭证的操作受到限制。"
+        "text": "应用方案时，UPrepView::Apply 先复制背包和装备数据。检查完缺件、槽位兼容性和旧装备的去处，才把两份副本写回。任一条件不满足，保留原来的配装。",
+        "id": "dz3-3"
       },
       {
-        "id": "dzui8",
+        "type": "heading",
+        "text": "筛选后为什么不能拖动",
+        "level": 2,
+        "id": "dz3-4"
+      },
+      {
+        "type": "paragraph",
+        "text": "按重量排序后，屏幕上排在第一位的物品不一定在背包第一格。当前版本只在默认网格开放拖动。拖动途中若数据发生变化，落下时还会核对版本号，拒绝过期操作。",
+        "id": "dz3-5"
+      },
+      {
         "type": "gallery",
         "items": [
           {
-            "url": "/uploads/deadzone/frame-10.webp",
-            "caption": "按钮与组件状态"
+            "url": "/uploads/deadzone/frame-9.webp",
+            "caption": "默认网格可交换或合并同类物品。"
+          },
+          {
+            "url": "/uploads/deadzone/frame-27.webp",
+            "caption": "仓库选中了两个空格，库存仍是 0 / 600。"
+          }
+        ],
+        "id": "dz3-6"
+      },
+      {
+        "type": "heading",
+        "text": "回收确认还缺一项信息",
+        "level": 2,
+        "id": "dz3-7"
+      },
+      {
+        "id": "dz3-8",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/frame-18.webp",
+            "caption": "回收预览中，急救包角标为 2。"
           },
           {
             "url": "/uploads/deadzone/frame-11.webp",
@@ -99,51 +91,23 @@
         ]
       },
       {
-        "id": "dzui9",
-        "type": "heading",
-        "level": 2,
-        "text": "仓库为空时，哪些操作仍然有效？"
-      },
-      {
-        "id": "dzui10",
         "type": "paragraph",
-        "text": "选中两个空格后，仓库容量仍是 0 / 600，交易操作保持禁用。测试仓库使用单独的空数组，展示筛选、选择和列表切换。整备原型与局内背包分别保存，尚未接入正式经济系统。"
+        "text": "回收页选中的是一组物资，弹窗只写组数。下一版准备把物品名和实际件数带进确认框，例如“回收小型急救包 × 2”。玩家不用关掉弹窗再数一次。",
+        "id": "dz3-9"
       },
       {
-        "id": "dzui11",
-        "type": "gallery",
-        "items": [
-          {
-            "url": "/uploads/deadzone/frame-27.webp",
-            "caption": "批量选中空格"
-          },
-          {
-            "url": "/uploads/deadzone/frame-28.webp",
-            "caption": "品质菜单"
-          },
-          {
-            "url": "/uploads/deadzone/frame-29.webp",
-            "caption": "列表视图"
-          },
-          {
-            "url": "/uploads/deadzone/frame-32.webp",
-            "caption": "格位状态"
-          }
-        ]
-      },
-      {
-        "id": "dzui12",
         "type": "heading",
+        "text": "当前验证范围",
         "level": 2,
-        "text": "在不同屏幕上保留操作区"
+        "id": "dz3-10"
       },
       {
-        "id": "dzui13",
         "type": "paragraph",
-        "text": "以 16∶9 为设计比例，其他宽高比居中留边。检查左右两侧的装备栏和详情区时，也要确认底部操作按钮完整可见。"
+        "text": "整备验收记录中有 15 项自动检查通过，包括换装拒绝、物资合并、任务物品保护与存档回读。大厅仍用独立存档，空仓测试不能说明满仓性能或跨关卡入库已经完成。",
+        "id": "dz3-11"
       },
       {
-        "id": "dzui14",
+        "id": "dz3-12",
         "type": "gallery",
         "items": [
           {
@@ -167,27 +131,27 @@
     "publishedAt": "2026-12-22T10:00:00Z",
     "links": [
       {
-        "label": "交互与场景图集 · 35 张截图",
-        "url": "/uploads/deadzone/index.html"
+        "label": "返回游戏项目",
+        "url": "/#/project/5"
       },
       {
-        "label": "搜刮、背包与撤离结算",
+        "label": "背包转移与撤离结算",
         "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa0"
       },
       {
-        "label": "返回《末日封锁：最后撤离》游戏作品",
-        "url": "/#/project/5"
+        "label": "关卡、物资与整备策划文档",
+        "url": "/#/design/9"
       }
     ]
   },
   {
     "id": "d3991a3e-0e6f-48b8-a793-cd712ba92fa0",
-    "title": "《末日封锁：最后撤离》搜刮、背包与撤离结算",
+    "title": "《末日封锁：最后撤离》背包转移与撤离结算",
     "category": "gameplay",
     "projectType": "搜刮、背包与撤离结算",
     "publishStatus": "published",
     "status": "in-progress",
-    "summary": "背包还剩六格，为什么装不下一个六格的工具箱？从一次拾取看 UE5 如何检查空间、负重和撤离结果。",
+    "summary": "自动收入一批罐头时，系统要先确认剩下的罐头有地方放，再修改已有堆叠。这个顺序也用在撤离结算里。",
     "stack": "UE5 / C++ / SaveGame",
     "tags": [
       "UE5",
@@ -197,38 +161,62 @@
     "cover": "/uploads/deadzone/frame-77.webp",
     "blocks": [
       {
-        "id": "dz0b0",
         "type": "heading",
+        "text": "背包里已有 5 罐，货架上还有 3 罐",
         "level": 2,
-        "text": "药柜和货架里有什么？"
+        "id": "dz0-0"
       },
       {
-        "id": "dz0b1",
         "type": "paragraph",
-        "text": "我给城区配置了 36 个搜刮点。便利店把即食食品、饮品和零食分到不同货架，医院则把物资分到门诊药柜、急诊医疗箱和护士站。玩家可以根据缺少的补给选择下一站。"
+        "text": "午餐肉每格最多放 6 罐。假设负重足够，背包里只有一堆午餐肉。自动收入时，程序先记下可以合并 1 罐，接着为余下的 2 罐找位置。找不到空格就取消这次转移，背包仍有 5 罐，货架上仍有 3 罐。",
+        "id": "dz0-1"
       },
       {
-        "id": "dz0b2",
+        "type": "table",
+        "headers": [
+          "操作前",
+          "操作结果",
+          "背包",
+          "货架"
+        ],
+        "rows": [
+          [
+            "有一个空格",
+            "收入成功",
+            "6 罐和 2 罐，各占一格",
+            "空"
+          ],
+          [
+            "没有空格",
+            "取消整次转移",
+            "5 罐",
+            "3 罐"
+          ]
+        ],
+        "id": "dz0-2"
+      },
+      {
         "type": "gallery",
         "items": [
           {
-            "url": "/uploads/deadzone/frame-59.webp",
-            "caption": "沿街商铺"
+            "url": "/uploads/deadzone/frame-72.webp",
+            "caption": "左侧是背包，右侧是即食食品架。"
           },
           {
-            "url": "/uploads/deadzone/frame-60.webp",
-            "caption": "分诊帐篷"
+            "url": "/uploads/deadzone/frame-73.webp",
+            "caption": "食品转入背包后，右侧两格留给了水瓶。"
           }
-        ]
+        ],
+        "id": "dz0-3"
       },
       {
-        "id": "dz0b3",
         "type": "heading",
+        "text": "空间和负重分开判断",
         "level": 2,
-        "text": "能拿多重，能放在哪？"
+        "id": "dz0-4"
       },
       {
-        "id": "dz0b4",
+        "id": "dz0-5",
         "type": "table",
         "headers": [
           "物资",
@@ -258,44 +246,57 @@
         ]
       },
       {
-        "id": "dz0b5",
         "type": "paragraph",
-        "text": "物品从容器转入背包时，先把这批物品的重量加到当前负重上。超重就停止转移。通过检查后，手动拖放会检查目标格，自动收入则会寻找可用位置。"
+        "text": "背包默认 6 列、8 行，上限 22 kg。工具箱重 2.8 kg，在已有负重 19.2 kg 时刚好能带走。自动放置先找 3 × 2 的空间，找不到再旋转。手动拖动只检查指定位置，失败后恢复原朝向。",
+        "id": "dz0-6"
       },
       {
-        "id": "dz0b6",
-        "type": "paragraph",
-        "text": "例如，六个空格散在背包四角，工具箱就放不进去。把零散物资挪到一侧，腾出连续的 2 × 3 区域，再把工具箱旋转一次，就能装下。小型急救包是正方形，旋转也不会省出空间。"
-      },
-      {
-        "id": "dzfield",
-        "type": "gallery",
-        "items": [
-          {
-            "url": "/uploads/deadzone/frame-72.webp",
-            "caption": "第七阶段搜刮测试 · 对照容器和背包"
-          },
-          {
-            "url": "/uploads/deadzone/frame-76.webp",
-            "caption": "第七阶段背包测试 · 急救包占四格"
-          }
-        ]
-      },
-      {
-        "id": "dz0b7",
         "type": "heading",
+        "text": "仓库只剩一个空位",
         "level": 2,
-        "text": "如果仓库只装得下一半呢？"
+        "id": "dz0-7"
       },
       {
-        "id": "dz0b8",
         "type": "paragraph",
-        "text": "撤离结算前，ResolveRun 会备份物品列表，再逐件把随身物资转进仓库。只要有一件放不下，就恢复整份列表并返回失败，避免同一批战利品分散在两个位置。未能撤离时，系统清除背包中的物品，保留仓库库存。"
+        "text": "假设背包有两堆物资。ResolveRun 先备份物品列表，再逐堆入库。第二堆失败时，第一堆也回到背包。这里保护的是本次内存操作，存档写入失败或游戏异常退出还要单独测。",
+        "id": "dz0-8"
       },
       {
-        "id": "dz0b9",
+        "type": "heading",
+        "text": "第七阶段的测试记录",
+        "level": 2,
+        "id": "dz0-9"
+      },
+      {
         "type": "paragraph",
-        "text": "局内存档单独处理。读档时先检查存档版本，再校验物品数据。校验失败就恢复读取前的状态。"
+        "text": "在编辑器内跑过便利店、分诊帐篷和安全屋这条路线。Playtest.json 记录了取消使用后数量不变、超重拒绝、读档恢复快捷键和撤离结算。上面的罐头和仓库余量是按代码推演的边界例子。",
+        "id": "dz0-10"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "晶核拾取",
+          "交互对象",
+          "记录结果"
+        ],
+        "rows": [
+          [
+            "FirstAttempt.json",
+            "地面物品 Loose_31_Core",
+            "未选中目标，拾取失败"
+          ],
+          [
+            "Playtest.json",
+            "急救箱 Case",
+            "取出成功，未发现重复生成"
+          ]
+        ],
+        "id": "dz0-11"
+      },
+      {
+        "type": "paragraph",
+        "text": "待复测时保留地面晶核，固定角色站位，分别记录准星指向、交互距离和遮挡命中。现有记录无法判定是哪一项造成失败。",
+        "id": "dz0-12"
       }
     ],
     "attachments": [],
@@ -308,31 +309,27 @@
     "publishedAt": "2026-12-22T10:00:00Z",
     "links": [
       {
-        "label": "返回《末日封锁：最后撤离》游戏作品",
+        "label": "返回游戏项目",
         "url": "/#/project/5"
       },
       {
-        "label": "交互与场景图集 · 35 张截图",
-        "url": "/uploads/deadzone/index.html"
-      },
-      {
-        "label": "36 种搜刮物资的制作",
+        "label": "急救包模型、图标与物品表",
         "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa1"
       },
       {
-        "label": "从医院白盒到可通行的连廊",
-        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa2"
+        "label": "关卡、物资与整备策划文档",
+        "url": "/#/design/9"
       }
     ]
   },
   {
     "id": "d3991a3e-0e6f-48b8-a793-cd712ba92fa1",
-    "title": "《末日封锁：最后撤离》36 种搜刮物资的制作",
+    "title": "《末日封锁：最后撤离》小型急救包的模型与物品配置",
     "category": "art-workflow",
     "projectType": "36 种搜刮物资的制作",
     "publishStatus": "published",
     "status": "in-progress",
-    "summary": "以小型急救包为例，展示同一件物品怎样对应场景模型、包装贴图、背包图标和玩法数据。",
+    "summary": "场景模型按厘米定尺寸，背包按格子计算空间。小型急救包用同一个 Med 编号关联模型、贴图和图标。",
     "stack": "Blender / PBR / FBX / UE5",
     "tags": [
       "Blender",
@@ -343,43 +340,18 @@
     "cover": "/uploads/deadzone/PBR_Medical.webp",
     "blocks": [
       {
-        "id": "dz1b0",
         "type": "heading",
+        "text": "从背包图标到快捷栏",
         "level": 2,
-        "text": "先看轮廓，再看包装"
+        "id": "dz1-0"
       },
       {
-        "id": "dz1b1",
         "type": "paragraph",
-        "text": "罐头和饮料都接近圆柱形，缩小后主要靠标签色块区分。医疗物资里，急救包有提手和硬壳，药板则靠扁平轮廓和重复排列的药粒辨认。把同类物品放在一张图里，最容易找出外形过于相似的两件。"
+        "text": "背包里能看到提手和箱体分缝，到了快捷栏，印刷小字已经读不清。红色箱体、黑色提手和白十字是两个尺寸下都能保留的识别特征。",
+        "id": "dz1-1"
       },
       {
-        "id": "dz1b2",
-        "type": "gallery",
-        "items": [
-          {
-            "url": "/uploads/deadzone/PBR_Food.webp",
-            "caption": "食品与饮料"
-          },
-          {
-            "url": "/uploads/deadzone/PBR_Tools.webp",
-            "caption": "工具与电子物资"
-          }
-        ]
-      },
-      {
-        "id": "dz1b3",
-        "type": "heading",
-        "level": 2,
-        "text": "拆开看一只急救包"
-      },
-      {
-        "id": "dz1b4",
-        "type": "paragraph",
-        "text": "急救包沿用 Med 这个物品编号。模型上保留提手、搭扣和箱体分缝，印刷信息集中在包装贴图上。缩成背包图标后，红色箱体、黑色提手和白十字仍然清晰。"
-      },
-      {
-        "id": "dz1b5",
+        "id": "dz1-2",
         "type": "gallery",
         "items": [
           {
@@ -397,29 +369,76 @@
         ]
       },
       {
-        "id": "dz1b6",
-        "type": "heading",
-        "level": 2,
-        "text": "导入后核对两种尺寸"
-      },
-      {
-        "id": "dz1b7",
-        "type": "paragraph",
-        "text": "FBX 导入记录中，急救包的三轴尺寸为 22 × 11.25 × 17 厘米，带有两套 UV 和七个材质槽。检查场景比例时看模型尺寸，检查背包交互时看物品表里的 2 × 2 占格、0.65 千克单重和 4 件堆叠上限。"
-      },
-      {
-        "id": "dzmed",
         "type": "gallery",
         "items": [
           {
             "url": "/uploads/deadzone/frame-76.webp",
-            "caption": "第七阶段背包测试 · 图标与底部快捷栏"
+            "caption": "背包中占四格，下方快捷栏只保留一枚小图标。"
+          }
+        ],
+        "id": "dz1-3"
+      },
+      {
+        "type": "heading",
+        "text": "同一件物品的两套尺寸",
+        "level": 2,
+        "id": "dz1-4"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "检查对象",
+          "急救包配置",
+          "用途"
+        ],
+        "rows": [
+          [
+            "FBX 导入尺寸",
+            "22 × 11.25 × 17 cm",
+            "核对货架和箱体的比例"
+          ],
+          [
+            "表面",
+            "2 套 UV，7 个材质槽",
+            "分开处理包装印刷与箱体材质"
+          ],
+          [
+            "背包",
+            "2 × 2 格，单件 0.65 kg",
+            "每堆最多 4 件，满堆重 2.6 kg"
+          ]
+        ],
+        "id": "dz1-5"
+      },
+      {
+        "type": "paragraph",
+        "text": "物品表里还有 2 × 3 格的战术医疗包。两者的图标都带医疗标识，占格和使用时间却不同。小型急救包耗时 3.8 秒，恢复 60 点生命。战术医疗包耗时 4.2 秒，恢复 95 点。",
+        "id": "dz1-6"
+      },
+      {
+        "type": "heading",
+        "text": "批量核对 36 种物资",
+        "level": 2,
+        "id": "dz1-7"
+      },
+      {
+        "id": "dz1-8",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/PBR_Food.webp",
+            "caption": "食品与饮料"
           },
           {
-            "url": "/uploads/deadzone/frame-77.webp",
-            "caption": "分诊帐篷中的医疗物资 · 第八阶段实机"
+            "url": "/uploads/deadzone/PBR_Tools.webp",
+            "caption": "工具与电子物资"
           }
         ]
+      },
+      {
+        "type": "paragraph",
+        "text": "将 Items.json 的编号逐一对照 FBX_import.json 和 Nodes.json，36 个编号都有导入记录，也都能在至少一个资源池里找到。这里核对的是配置引用，模型是否穿过货架还要逐个看场景。",
+        "id": "dz1-9"
       }
     ],
     "attachments": [],
@@ -432,31 +451,27 @@
     "publishedAt": "2026-12-22T10:00:00Z",
     "links": [
       {
-        "label": "返回《末日封锁：最后撤离》游戏作品",
+        "label": "返回游戏项目",
         "url": "/#/project/5"
       },
       {
-        "label": "交互与场景图集 · 35 张截图",
-        "url": "/uploads/deadzone/index.html"
-      },
-      {
-        "label": "搜刮、背包与撤离结算",
+        "label": "背包转移与撤离结算",
         "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa0"
       },
       {
-        "label": "从医院白盒到可通行的连廊",
-        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa2"
+        "label": "关卡、物资与整备策划文档",
+        "url": "/#/design/9"
       }
     ]
   },
   {
     "id": "d3991a3e-0e6f-48b8-a793-cd712ba92fa2",
-    "title": "《末日封锁：最后撤离》从医院白盒到可通行的连廊",
+    "title": "《末日封锁：最后撤离》医院入口搭建与连廊通行测试",
     "category": "art-workflow",
     "projectType": "从医院白盒到可通行的连廊",
     "publishStatus": "published",
     "status": "in-progress",
-    "summary": "用医院入口和二层连廊串起关卡白盒、模块拆分、材质制作与 UE5 第一人称检查。",
+    "summary": "医院入口换成正式模型后，在 UE5 中复测门诊坡道、急诊坡道和二层连廊。最长一段约 142 米，测试角色全程没有跳跃。",
     "stack": "Blender / UV / PBR / UE5",
     "tags": [
       "Blender",
@@ -467,18 +482,13 @@
     "cover": "/uploads/deadzone/05_Hero.webp",
     "blocks": [
       {
-        "id": "dz2b0",
         "type": "heading",
+        "text": "白盒阶段先留出入口和走廊",
         "level": 2,
-        "text": "先确定玩家从哪里进入"
+        "id": "dz2-0"
       },
       {
-        "id": "dz2b1",
-        "type": "paragraph",
-        "text": "白盒阶段先留出门厅、走廊和房间开口。替换建筑时，我把幕墙、入口雨棚、标识和机电设备拆开，重复的外墙单元沿楼层排列，门诊和急诊用不同的入口标志区分。"
-      },
-      {
-        "id": "dz2b2",
+        "id": "dz2-1",
         "type": "gallery",
         "items": [
           {
@@ -492,18 +502,12 @@
         ]
       },
       {
-        "id": "dz2b3",
-        "type": "heading",
-        "level": 2,
-        "text": "从单元回到整栋楼"
-      },
-      {
-        "id": "dz2b4",
         "type": "paragraph",
-        "text": "先在装配视图里看立面节奏，再单独检查窗框边线和 UV 排布。回到材质预览时，重点看深色玻璃、浅色框架和红色急诊标识能否拉开明度差。"
+        "text": "医院外立面由窗框、玻璃、雨棚和标识等模块拼装。门诊和急诊共用同类幕墙，入口分别用白色门诊字标和红色急诊雨棚区分。",
+        "id": "dz2-2"
       },
       {
-        "id": "dz2b5",
+        "id": "dz2-3",
         "type": "gallery",
         "items": [
           {
@@ -525,38 +529,13 @@
         ]
       },
       {
-        "id": "dz2b6",
         "type": "heading",
+        "text": "把分诊区放回玩家视线里",
         "level": 2,
-        "text": "把相机降到玩家视线"
+        "id": "dz2-4"
       },
       {
-        "id": "dz2b7",
-        "type": "paragraph",
-        "text": "从街道靠近时，雨棚会遮住部分立面，入口上方的字比楼顶轮廓更有用。走进连廊后，连续窗框把视线引向另一端。下面两张图来自 UE5 编辑器内运行测试。"
-      },
-      {
-        "id": "dz2b8",
-        "type": "gallery",
-        "items": [
-          {
-            "url": "/uploads/deadzone/UE_09_PIE_Arrival.webp",
-            "caption": "门诊入口的第一人称视角"
-          },
-          {
-            "url": "/uploads/deadzone/UE_11_PIE_Link.webp",
-            "caption": "连廊内的通行视角"
-          }
-        ]
-      },
-      {
-        "id": "dzlight",
-        "type": "heading",
-        "level": 2,
-        "text": "加上分诊帐篷后，入口还好找吗？"
-      },
-      {
-        "id": "dzcompare",
+        "id": "dz2-5",
         "type": "gallery",
         "items": [
           {
@@ -576,6 +555,66 @@
             "caption": "黄昏时的门口照明"
           }
         ]
+      },
+      {
+        "type": "paragraph",
+        "text": "从街对面能看见楼上的红十字。靠近以后，帐篷和救护车挡住了部分立面，玩家要靠帐篷门头和雨棚上的字判断入口。下面两张是编辑器运行时的视角。",
+        "id": "dz2-6"
+      },
+      {
+        "id": "dz2-7",
+        "type": "gallery",
+        "items": [
+          {
+            "url": "/uploads/deadzone/UE_09_PIE_Arrival.webp",
+            "caption": "门诊入口的第一人称视角"
+          },
+          {
+            "url": "/uploads/deadzone/UE_11_PIE_Link.webp",
+            "caption": "连廊内的通行视角"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "连廊与出口复测",
+        "level": 2,
+        "id": "dz2-8"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "测试路线",
+          "路径点",
+          "行走距离",
+          "离地帧"
+        ],
+        "rows": [
+          [
+            "门诊坡道",
+            "8",
+            "34.0 m",
+            "0"
+          ],
+          [
+            "急诊坡道",
+            "7",
+            "28.9 m",
+            "0"
+          ],
+          [
+            "楼层、连廊与出口",
+            "22",
+            "141.9 m",
+            "0"
+          ]
+        ],
+        "id": "dz2-9"
+      },
+      {
+        "type": "paragraph",
+        "text": "数据取自医院工程的 PIE.json 和 PIE_LinkRetest.json。连廊路线共记录 1,775 帧，角色全程接地。下一步要让没看过地图的玩家从门诊走到出口，记录第一次走错的路口。",
+        "id": "dz2-10"
       }
     ],
     "attachments": [],
@@ -588,20 +627,16 @@
     "publishedAt": "2026-12-22T10:00:00Z",
     "links": [
       {
-        "label": "返回《末日封锁：最后撤离》游戏作品",
+        "label": "返回游戏项目",
         "url": "/#/project/5"
       },
       {
-        "label": "交互与场景图集 · 35 张截图",
-        "url": "/uploads/deadzone/index.html"
-      },
-      {
-        "label": "搜刮、背包与撤离结算",
+        "label": "背包转移与撤离结算",
         "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa0"
       },
       {
-        "label": "36 种搜刮物资的制作",
-        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa1"
+        "label": "关卡、物资与整备策划文档",
+        "url": "/#/design/9"
       }
     ]
   },

@@ -996,16 +996,16 @@
     "id": 5,
     "title": "末日封锁：最后撤离",
     "category": "独立开发",
-    "project_type": "第一人称搜打撤",
+    "project_type": "第一人称生存射击原型",
     "engine": "UE5",
     "platform": "PC",
     "status": "开发中",
     "tools": "Unreal Engine 5.7、Blender、C++",
-    "tags": "UE5、搜打撤、背包系统、关卡设计",
-    "cover_image": "/uploads/deadzone/frame-1.webp",
-    "subtitle": "高烧退去，你在废弃医院醒来。走廊里传来感染者的脚步声，你的异能也在此刻觉醒。",
-    "intro": "在封锁城区里，商铺、医院和检查站之间的路线取决于你还缺什么，以及背包还能装下什么。成功撤离才能把本局搜集的物资带回仓库。 战术整备大厅作为独立 UI 原型展示，尚未接入射击关卡。",
-    "responsibilities": "城区白盒与动线设计、医院模块化资产、物资制作、背包交互与撤离结算",
+    "tags": "UE5、关卡设计、物品系统、UMG",
+    "cover_image": "/uploads/deadzone/frame-68.webp",
+    "subtitle": "从便利店穿过主路去医院，背包里得给急救包留出一块 2 × 2 的空位。",
+    "intro": "玩家从便利店搜到食物，穿过主路去医院找药。背包只有 48 格，能不能再带走一件物资，取决于它的形状、重量和现有堆叠。当前版本已在编辑器内测试搜刮、使用、存读档和撤离结算。整备大厅单独运行。",
+    "responsibilities": "城区白盒与通行测试、物资配置、背包逻辑和整备 UI（AI 辅助开发）",
     "designFocus": [
       "关卡设计",
       "系统设计",
@@ -1014,66 +1014,35 @@
     "publishStatus": "published",
     "screenshotSet": [
       {
-        "url": "/uploads/deadzone/frame-68.webp"
+        "url": "/uploads/deadzone/frame-59.webp",
+        "title": "便利店入口"
       },
       {
-        "url": "/uploads/deadzone/frame-63.webp"
+        "url": "/uploads/deadzone/frame-71.webp",
+        "title": "货架上的散落物"
       },
       {
-        "url": "/uploads/deadzone/frame-80.webp"
-      },
-      {
-        "url": "/uploads/deadzone/frame-81.webp"
-      },
-      {
-        "url": "/uploads/deadzone/frame-60.webp"
-      },
-      {
-        "url": "/uploads/deadzone/frame-77.webp"
+        "url": "/uploads/deadzone/frame-60.webp",
+        "title": "医院分诊区"
       }
     ],
     "visualGroups": [
       {
-        "id": "dzui",
-        "key": "ui",
-        "title": "主菜单与战术整备原型",
-        "items": [
-          {
-            "url": "/uploads/deadzone/frame-1.webp"
-          },
-          {
-            "url": "/uploads/deadzone/frame-21.webp"
-          },
-          {
-            "url": "/uploads/deadzone/frame-12.webp"
-          },
-          {
-            "url": "/uploads/deadzone/frame-9.webp"
-          }
-        ]
-      },
-      {
         "id": "dzscene",
         "key": "scene",
-        "title": "第一人称实机与驾驶测试",
+        "title": "街道与医院 · UE5 运行截图",
         "items": [
           {
-            "url": "/uploads/deadzone/frame-59.webp"
+            "url": "/uploads/deadzone/frame-63.webp",
+            "title": "主路视线"
           },
           {
-            "url": "/uploads/deadzone/frame-51.webp"
+            "url": "/uploads/deadzone/frame-51.webp",
+            "title": "急诊入口"
           },
           {
-            "url": "/uploads/deadzone/frame-54.webp"
-          },
-          {
-            "url": "/uploads/deadzone/frame-71.webp"
-          },
-          {
-            "url": "/uploads/deadzone/frame-56.webp"
-          },
-          {
-            "url": "/uploads/deadzone/frame-57.webp"
+            "url": "/uploads/deadzone/frame-81.webp",
+            "title": "楼间通道"
           }
         ]
       }
@@ -1081,38 +1050,48 @@
     "videoItems": [],
     "gameplayModules": [
       {
-        "name": "选择目的地",
-        "intro": "缺少食物时搜索便利店货架，需要医疗物资时前往门诊药柜或急诊医疗箱。",
         "id": "dzm0",
-        "media": [],
-        "flow": ""
+        "name": "从货架取物",
+        "intro": "矿泉水可以直接捡起。打开旁边的食品架，容器和背包并排显示，玩家可以逐件移动，也可以让系统自动合并。",
+        "media": [
+          {
+            "url": "/uploads/deadzone/frame-72.webp",
+            "title": "打开即食食品架"
+          },
+          {
+            "url": "/uploads/deadzone/frame-73.webp",
+            "title": "整理后，水瓶占用右下方两格"
+          }
+        ]
       },
       {
-        "name": "整理背包",
-        "intro": "罐头可以堆叠，工具箱需要连续六格。调整摆放方向后，还要给下一件物资留出负重。",
         "id": "dzm1",
-        "media": [],
-        "flow": ""
+        "name": "给急救包留四格",
+        "intro": "小型急救包要占连续的 2 × 2 格。四个分散的空位不够用。整理完背包，还可以把急救包绑到快捷栏，受伤后不用再打开物品界面。",
+        "media": [
+          {
+            "url": "/uploads/deadzone/frame-76.webp",
+            "title": "急救包已绑定到快捷位 2"
+          }
+        ]
       },
       {
-        "name": "带出物资",
-        "intro": "成功撤离后，背包物资转入仓库。撤离失败会损失本局随身物资。",
         "id": "dzm2",
-        "media": [],
-        "flow": ""
+        "name": "撤离结算",
+        "intro": "成功撤离时，系统把随身物资转入局内仓库。只要有一堆放不下，整批物资就留在原处。关卡中的车辆撤离倒计时仍是策划方案，当前测试直接调用结算逻辑。",
+        "media": []
       }
     ],
     "designModules": [
       {
         "id": "dzlevel",
         "key": "level",
-        "title": "从街区白盒到撤离出口",
-        "text": "先用主路串起安全屋、商铺、住宅与医院，再用导航网格检查路口和建筑周围的可行走区域。替换建筑后，从街面重新观察检查站和出口，确认玩家在接近时能看到通道。",
+        "title": "医院入口与二层连廊",
+        "text": "白盒阶段先确定门厅和走廊的宽度，换上幕墙、雨棚和分诊帐篷后，再用角色走一遍。医院楼层、连廊和出口这条测试路线长约 142 米。22 个路径点全部通过，途中没有使用跳跃。这个结果只说明路线可走，玩家能否自己找到出口还需要观察。",
         "images": [
-          "/uploads/deadzone/04_12_Player_Routes.webp",
           "/uploads/deadzone/frame-36.webp",
-          "/uploads/deadzone/frame-38.webp",
-          "/uploads/deadzone/frame-44.webp"
+          "/uploads/deadzone/frame-40.webp",
+          "/uploads/deadzone/UE_11_PIE_Link.webp"
         ],
         "docs": [],
         "flow": "",
@@ -1121,37 +1100,47 @@
       {
         "id": "dzsystem",
         "key": "system",
-        "title": "物品体积如何影响路线",
-        "text": "城区配置了 20 个补给容器、15 个散落物和 1 个仓库，共涉及 36 种物资。一个小型急救包占四格，一只维修工具箱占六格。即使负重允许，玩家也可能因为找不到连续空格而放弃大件物资。",
+        "title": "分诊帐篷里两种不同的拾取方式",
+        "text": "分诊帐篷里的晶核有两种取法。第一次测试瞄准地面晶核时，交互目标为空。后一次测试从急救箱里取到了晶核，也确认了重复开箱不会多生成一份。两次走的是不同的交互路径，地面拾取仍需原位复测。",
         "images": [
-          "/uploads/deadzone/frame-72.webp",
-          "/uploads/deadzone/frame-76.webp"
+          "/uploads/deadzone/frame-77.webp"
         ],
         "docs": [],
         "flow": "",
         "table": ""
+      },
+      {
+        "id": "dzui",
+        "key": "interaction",
+        "title": "整备大厅与局内背包",
+        "text": "整备大厅负责配装和物资管理，局内背包负责搜刮与结算。两边的仓库都是 600 格，但使用不同的存档。大厅目前只验证空仓的选择、筛选与滚动，尚未接收局内战利品。",
+        "images": [
+          "/uploads/deadzone/frame-12.webp",
+          "/uploads/deadzone/frame-27.webp"
+        ],
+        "docs": []
       }
     ],
     "developmentLinks": [
       {
-        "label": "交互与场景图集 · 35 张截图",
-        "url": "/uploads/deadzone/index.html"
-      },
-      {
-        "label": "战术整备与仓库 UI",
-        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa3"
-      },
-      {
-        "label": "搜刮、背包与撤离结算",
+        "label": "背包转移与撤离结算",
         "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa0"
       },
       {
-        "label": "36 种搜刮物资的制作",
+        "label": "医院搭建与连廊通行测试",
+        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa2"
+      },
+      {
+        "label": "整备 UI 与换装失败处理",
+        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa3"
+      },
+      {
+        "label": "急救包模型、图标与物品表",
         "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa1"
       },
       {
-        "label": "从医院白盒到可通行的连廊",
-        "url": "/#/development/d3991a3e-0e6f-48b8-a793-cd712ba92fa2"
+        "label": "查看完整实机与原型图集",
+        "url": "/uploads/deadzone/index.html"
       }
     ],
     "documents": [
