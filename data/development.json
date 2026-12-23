@@ -615,9 +615,21 @@
         "type": "paragraph",
         "text": "数据取自医院工程的 PIE.json 和 PIE_LinkRetest.json。连廊路线共记录 1,775 帧，角色全程接地。下一步要让没看过地图的玩家从门诊走到出口，记录第一次走错的路口。",
         "id": "dz2-10"
+      },
+      {
+        "type": "paragraph",
+        "text": "医院主楼有一排 3.25 米宽的开间，标准窗框只有 3 米。附件第 6 页记录了窗框、玻璃和窗下板怎样一起调整。附录列出医院和街区共 132 个模块的尺寸、材质槽和三角面数。",
+        "id": "dz2-11"
       }
     ],
-    "attachments": [],
+    "attachments": [
+      {
+        "name": "《末日封锁：最后撤离》模块化建筑资产制作文档.pdf",
+        "url": "/uploads/deadzone/ModularAssets.pdf",
+        "type": "pdf",
+        "size": "24 页 · 2.1 MB"
+      }
+    ],
     "screenshots": [],
     "game": {
       "enabled": false
